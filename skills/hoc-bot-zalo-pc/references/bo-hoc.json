@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "courseVersion": "0.1.0-course.preview.1",
+  "codeVersion": "0.1.0-advanced.preview.39",
+  "repository": "https://github.com/unicorereal/bot-zalo-pc",
+  "site": "https://unicorereal.github.io/bot-zalo-pc/",
+  "publicationStatus": "prepared-not-published",
+  "model": "gpt-6-luna",
+  "runtime": {
+    "path": "downloads/bot-zalo-pc-preview39.zip",
+    "sha256": "0d6a7e89b463bcdf057e0bd9d72a6b61f860b1ac27b89857ca888ef4923175c3"
+  },
+  "warehouseTemplate": {
+    "path": "downloads/kho-thu.zip",
+    "sha256": "b28f4fc6edde232777918d0121cf2f04df206f222d2c1e14b9fada5f7270c5a3"
+  },
+  "skill": {
+    "path": "skills/hoc-bot-zalo-pc",
+    "archive": "downloads/hoc-bot-zalo-pc.zip"
+  },
+  "lessons": [
+    {
+      "id": "bat-dau",
+      "title": "Bắt đầu từ đây",
+      "reference": "docs/bat-dau.md"
+    },
+    {
+      "id": "tao-kho",
+      "title": "Bài 1 · Tạo bộ riêng của bạn",
+      "reference": "docs/tao-kho.md"
+    },
+    {
+      "id": "cai-bot",
+      "title": "Bài 2 · Chuẩn bị bot trên máy",
+      "reference": "docs/cai-bot.md"
+    },
+    {
+      "id": "noi-zalo",
+      "title": "Bài 3 · Nối tài khoản Zalo",
+      "reference": "docs/noi-zalo.md"
+    },
+    {
+      "id": "thu-chu",
+      "title": "Bài 4 · Hỏi thử bằng tài khoản chủ",
+      "reference": "docs/thu-chu.md"
+    },
+    {
+      "id": "thu-khach",
+      "title": "Bài 5 · Thử tài khoản khách",
+      "reference": "docs/thu-khach.md"
+    },
+    {
+      "id": "nguon-that",
+      "title": "Bài 6 · Thêm thông tin thật",
+      "reference": "docs/nguon-that.md"
+    },
+    {
+      "id": "mo-dung",
+      "title": "Bài 7 · Mở cho khách sử dụng",
+      "reference": "docs/mo-dung.md"
+    },
+    {
+      "id": "hang-ngay",
+      "title": "Bài 8 · Dùng hằng ngày",
+      "reference": "docs/hang-ngay.md"
+    },
+    {
+      "id": "tuy-chon",
+      "title": "Các phần dùng khi cần",
+      "reference": "docs/tuy-chon.md"
+    },
+    {
+      "id": "tiep-tuc",
+      "title": "Tiếp tục việc đang dở",
+      "reference": "docs/tiep-tuc.md"
+    },
+    {
+      "id": "su-co",
+      "title": "Khi gặp vướng mắc",
+      "reference": "docs/su-co.md"
+    }
+  ],
+  "limits": {
+    "fileBytes": 300000000,
+    "projectFileBytes": 524288,
+    "projectExtensions": [
+      ".md",
+      ".txt",
+      ".json",
+      ".csv"
+    ]
+  }
+}
