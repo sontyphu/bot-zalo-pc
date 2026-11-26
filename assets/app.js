@@ -1,1 +1,85 @@
-(()=>{const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('[data-page]')],key='bot-zalo-pc-progress-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}const checks=[...document.querySelectorAll('[data-done]')];function update(){let n=0;for(const c of checks){c.checked=!!saved[c.dataset.done];if(c.checked)n++;document.querySelector('[data-page="'+c.dataset.done+'"]').classList.toggle('done',c.checked)}document.getElementById('progress-text').textContent=n?'Đã đánh dấu '+n+' / '+checks.length+' phần':'Chưa đánh dấu bài nào';document.getElementById('progress-fill').style.width=(n/checks.length*100)+'%'}function route(){let id=location.hash.slice(1)||'bat-dau';if(!pages.some(p=>p.id===id))id='bat-dau';for(const p of pages)p.hidden=p.id!==id;for(const a of nav){const active=a.dataset.page===id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}document.getElementById('sidebar').classList.remove('open');document.getElementById('menu-toggle').setAttribute('aria-expanded','false');document.title=pages.find(p=>p.id===id).querySelector('h1').textContent+' · Bot Zalo PC';window.scrollTo(0,0)}for(const c of checks)c.addEventListener('change',()=>{saved[c.dataset.done]=c.checked;try{localStorage.setItem(key,JSON.stringify(saved))}catch{}update()});document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const text=document.getElementById(b.dataset.copy).textContent;const state=b.parentElement.querySelector('.copy-state');try{await navigator.clipboard.writeText(text);b.textContent='Đã copy';state.textContent='Dán vào đúng cuộc chat ở bước này.'}catch{const selection=window.getSelection(),range=document.createRange();range.selectNodeContents(document.getElementById(b.dataset.copy));selection.removeAllRanges();selection.addRange(range);state.textContent='Đã chọn nội dung. Bấm Ctrl+C để copy.'}setTimeout(()=>{b.textContent='Copy';state.textContent=''},2500)});document.getElementById('menu-toggle').addEventListener('click',e=>{const open=document.getElementById('sidebar').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(open))});window.addEventListener('hashchange',route);update();route()})();
+const menu = document.querySelector('.menu');
+const navLinks = [...document.querySelectorAll('.side-links a')];
+const checks = [...document.querySelectorAll('[data-check]')];
+const progress = document.querySelector('.progress');
+const progressText = document.querySelector('#tien-do');
+const progressFill = progress.querySelector('i');
+const storageKey = 'zalo-pc-codex-tien-do';
+let saved = {};
+
+function setMenu(open) {
+  document.body.classList.toggle('menu-open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+
+menu.addEventListener('click', () => {
+  setMenu(menu.getAttribute('aria-expanded') !== 'true');
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+});
+
+function markCurrentLesson() {
+  const currentHash = location.hash || '#lo-trinh';
+  for (const link of navLinks) {
+    const active = link.hash === currentHash;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+for (const link of navLinks) {
+  link.addEventListener('click', () => setMenu(false));
+}
+window.addEventListener('hashchange', markCurrentLesson);
+markCurrentLesson();
+
+try {
+  saved = JSON.parse(localStorage.getItem(storageKey)) || {};
+} catch {
+  // Bài học vẫn dùng được nếu trình duyệt chặn lưu tiến độ.
+}
+
+function updateProgress() {
+  const done = checks.filter((check) => check.checked).length;
+  progressFill.style.width = `${100 * done / checks.length}%`;
+  progress.setAttribute('aria-valuenow', String(done));
+  progressText.textContent = `${done}/${checks.length} bài đã đánh dấu`;
+}
+
+for (const check of checks) {
+  check.checked = saved[check.dataset.check] === true;
+  check.addEventListener('change', () => {
+    saved[check.dataset.check] = check.checked;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(saved));
+    } catch {
+      // Dấu vẫn hiển thị cho tới khi tải lại trang.
+    }
+    updateProgress();
+  });
+}
+updateProgress();
+
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.setAttribute('aria-live', 'polite');
+  button.addEventListener('click', async () => {
+    const command = document.getElementById(button.dataset.copy);
+    try {
+      await navigator.clipboard.writeText(command.textContent);
+      button.textContent = 'Đã sao chép';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(command);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = 'Đã chọn. Nhấn Ctrl+C';
+    }
+  });
+}

@@ -1,0 +1,32 @@
+#lo-trinh .panel h2,
+.lesson > h2 {
+  margin-top: 0;
+}
+
+.lesson {
+  scroll-margin-top: 85px;
+}
+
+.lesson-nav {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 800px) {
+  .lesson-sidebar {
+    visibility: hidden;
+    width: min(285px, 88vw);
+  }
+
+  body.menu-open .lesson-sidebar {
+    visibility: visible;
+    top: 58px;
+  }
+
+  .topbar {
+    gap: 10px;
+  }
+
+  .topbar span {
+    display: none;
+  }
+}

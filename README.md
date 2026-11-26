@@ -1,11 +1,10 @@
-# Bộ học bot Zalo PC
+# Trang học Bot Zalo PC
 
-Trang học: https://unicorereal.github.io/bot-zalo-pc/
-File giao riêng ban đầu: [KHOI-TAO-BOT-ZALO-PC.md](KHOI-TAO-BOT-ZALO-PC.md).
-Skill học viên: [hoc-bot-zalo-pc](skills/hoc-bot-zalo-pc/SKILL.md).
+Trang dành cho học viên Windows dùng Codex CLI. Người hướng dẫn gửi riêng một file `khoitao.md`. Học viên nhờ Codex đọc file. Codex tự lấy bộ chạy PC Codex CLI `0.1.0-pc-codex.preview.48` từ trang này khi khởi tạo, rồi học viên mở các bài trên trang học.
 
-Học viên bắt đầu từ trang học, nhận file khởi tạo nhỏ, cài skill nếu cần rồi làm từng bài cùng AI. Bộ chạy tải ở Bài 2, không nhúng trong file khởi tạo. Nội dung riêng và phiên đăng nhập do học viên tự tạo trên máy, không có trong repo này.
+## Đưa trang lên GitHub Pages
 
-Bộ học 0.1.0-course.preview.1, mã chạy 0.1.0-advanced.preview.39. Đây là bản xem trước; chưa nghiệm thu trọn trên máy học viên. Xem bo-hoc.json để đối chiếu gói/mã kiểm. Thư viện Zalo không chính thức; máy phải bật để bot chạy. Không tự chuyển sang API trả phí.
-
-Chủ kho bật GitHub Pages: Deploy from a branch / main / root. Giữ .nojekyll. Không đưa thư mục bot đang dùng hoặc dữ liệu học viên vào kho. Trang chỉ lưu dấu học cục bộ trên trình duyệt, không đồng bộ hồ sơ.
+1. Giải nén gói web. Đưa **nội dung đã giải nén** vào gốc repo [unicorereal/bot-zalo-pc](https://github.com/unicorereal/bot-zalo-pc), để `index.html` và `.nojekyll` ở gốc cùng các thư mục `assets`, `docs` và `downloads`.
+2. Trong repo chọn **Settings → Pages → Deploy from a branch → main → /(root) → Save**.
+3. Mở [trang học PC](https://unicorereal.github.io/bot-zalo-pc/) sau khi GitHub báo đã xuất bản. Kiểm liên kết trang chuẩn bị, nút sao chép và tiến độ. Thử mở một thư mục mới chỉ có `khoitao.md` và bảo Codex đọc. Đạt khi Codex tự lấy được bộ chạy và báo đúng đường dẫn trước khi sang Bài 1.
+4. Gửi riêng `khoitao.md` cho học viên. Giữ tệp đã điền dữ liệu, tệp phiên, QR và bản sao lưu trên máy của người dùng.

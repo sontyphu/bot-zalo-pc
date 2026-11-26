@@ -1,52 +1,142 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tạo bot Zalo PC · Học từng bước cùng AI</title><meta name="description" content="Bắt đầu với một file nhỏ, để AI hỏi và giúp bạn dựng bot Zalo trên PC theo từng bài."><link rel="stylesheet" href="assets/style.css"></head><body>
-<header><a class="brand" href="#bat-dau"><span class="brand-mark">Z</span><span>Bot Zalo <b>PC</b><small>Học từng bước cùng AI</small></span></a><div class="header-right"><span class="platform">Windows · Máy của bạn</span><button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">Mục lục</button></div></header>
-<div class="layout"><aside id="sidebar"><div class="nav-heading">BỘ HỌC CỦA BẠN</div><nav aria-label="Các bài học"><a href="#bat-dau" data-page="bat-dau"><span class="nav-dot" aria-hidden="true"></span>Bắt đầu từ đây</a><a href="#tao-kho" data-page="tao-kho"><span class="nav-dot" aria-hidden="true"></span>Bài 1 · Tạo bộ riêng của bạn</a><a href="#cai-bot" data-page="cai-bot"><span class="nav-dot" aria-hidden="true"></span>Bài 2 · Chuẩn bị bot trên máy</a><a href="#noi-zalo" data-page="noi-zalo"><span class="nav-dot" aria-hidden="true"></span>Bài 3 · Nối tài khoản Zalo</a><a href="#thu-chu" data-page="thu-chu"><span class="nav-dot" aria-hidden="true"></span>Bài 4 · Hỏi thử bằng tài khoản chủ</a><a href="#thu-khach" data-page="thu-khach"><span class="nav-dot" aria-hidden="true"></span>Bài 5 · Thử tài khoản khách</a><a href="#nguon-that" data-page="nguon-that"><span class="nav-dot" aria-hidden="true"></span>Bài 6 · Thêm thông tin thật</a><a href="#mo-dung" data-page="mo-dung"><span class="nav-dot" aria-hidden="true"></span>Bài 7 · Mở cho khách sử dụng</a><a href="#hang-ngay" data-page="hang-ngay"><span class="nav-dot" aria-hidden="true"></span>Bài 8 · Dùng hằng ngày</a><a href="#tuy-chon" data-page="tuy-chon"><span class="nav-dot" aria-hidden="true"></span>Các phần dùng khi cần</a><a href="#tiep-tuc" data-page="tiep-tuc"><span class="nav-dot" aria-hidden="true"></span>Tiếp tục việc đang dở</a><a href="#su-co" data-page="su-co"><span class="nav-dot" aria-hidden="true"></span>Khi gặp vướng mắc</a></nav><div class="progress-box"><strong id="progress-text">Chưa đánh dấu bài nào</strong><p>Tiến độ đánh dấu chỉ lưu trong trình duyệt này.</p><div class="progress-track"><span id="progress-fill"></span></div></div><a class="repo-link" href="https://github.com/unicorereal/bot-zalo-pc" target="_blank" rel="noreferrer">Kho GitHub của bộ học ↗</a></aside>
-<main><div class="preview-note">Bản xem trước · Chưa nghiệm thu trọn trên máy học viên. Mỗi bài nói rõ phần cần kiểm.</div><section class="page" id="bat-dau" >
-    <div class="eyebrow">CHUẨN BỊ</div><h1>Bắt đầu từ đây</h1><p class="lead">Dựng bot trả lời Zalo trên máy Windows của bạn, cùng AI hướng dẫn từng bước.</p><div class="downloads"><a class="button primary" href="KHOI-TAO-BOT-ZALO-PC.md" download>Tải file khởi tạo</a><a class="button soft" href="downloads/hoc-bot-zalo-pc.zip" download>Tải skill học viên</a><a href="#tao-kho">Đã chuẩn bị · Sang Bài 1 →</a></div>
-    <ol class="steps"><li><span>01</span><p>Bạn cần máy Windows có mạng, tài khoản ChatGPT dùng được Codex và tài khoản Zalo do bạn quản lý. Máy tắt hoặc ngủ thì bot không phục vụ.</p></li><li><span>02</span><p>Tải file khởi tạo nhỏ ở bên dưới, chép vào một thư mục mới rồi mở thư mục bằng Codex. Chọn 6 Luna để thử quy trình; khi gặp lỗi khó mới cân nhắc AI mạnh hơn.</p></li><li><span>03</span><p>Cài skill học viên để AI bám đúng bộ học. Việc cài skill chỉ thêm hướng dẫn cho AI, chưa cài hoặc bật bot. Mật khẩu và mã đăng nhập bạn tự nhập trên máy.</p></li></ol><div class="copy-card"><div class="copy-label">Copy gửi AI</div><pre id="copy-0-0">Cài skill hoc-bot-zalo-pc từ https://github.com/unicorereal/bot-zalo-pc/tree/main/skills/hoc-bot-zalo-pc. Dùng skill-installer nếu có. Chỉ cài phần hướng dẫn, chưa chạy bot hoặc đăng nhập Zalo. Nếu skill đã có thì kiểm đúng bản, không cài đè.</pre><button class="copy" data-copy="copy-0-0">Copy</button><span role="status" class="copy-state"></span></div><div class="result"><span>NHÌN VÀO ĐÂU ĐỂ BIẾT ĐẠT?</span><p>Bạn có file khởi tạo trong thư mục mới. Nếu cài skill, AI xác nhận đọc được skill; chưa có bot hoạt động trên Zalo.</p></div>
-    <div class="lesson-footer"><label><input type="checkbox" data-done="bat-dau"> Tôi đã kiểm được kết quả bài này</label><a class="button primary" href="#tao-kho">Tiếp: Bài 1 · Tạo bộ riêng của bạn →</a></div>
-    </section><section class="page" id="tao-kho" hidden>
-    <div class="eyebrow">GỬI CHO AI</div><h1>Bài 1 · Tạo bộ riêng của bạn</h1><p class="lead">AI chỉ hỏi 3 câu dễ trả lời rồi tạo nơi lưu bot và tiến độ.</p>
-    <ol class="steps"><li><span>01</span><p>Gửi câu bên dưới vào AI đang mở thư mục chứa file khởi tạo. Trả lời từng câu về cách xưng hô, việc bot hỗ trợ và tên bot.</p></li><li><span>02</span><p>AI đề xuất nơi tạo thư mục. Bạn xác nhận vị trí; chưa cần chọn tính năng hay chuẩn bị toàn bộ bảng giá.</p></li><li><span>03</span><p>Nếu đã làm bài này, mở Tiếp tục để AI đọc tiến độ, không tạo thêm một bộ lồng vào bộ cũ.</p></li></ol><div class="copy-card"><div class="copy-label">Copy gửi AI</div><pre id="copy-1-0">Đọc KHOI-TAO-BOT-ZALO-PC.md. Hỏi lần lượt 3 câu, tạo thư mục và lưu tiến độ sau khi tôi xác nhận. Chưa cài bộ chạy hoặc đăng nhập Zalo.</pre><button class="copy" data-copy="copy-1-0">Copy</button><span role="status" class="copy-state"></span></div><div class="result"><span>NHÌN VÀO ĐÂU ĐỂ BIẾT ĐẠT?</span><p>Có thư mục bot, kho-du-lieu và quan-ly-cai-dat. AI ghi bước hiện tại; chưa hỏi dồn về đăng nhập hay phạm vi khách.</p></div>
-    <div class="lesson-footer"><label><input type="checkbox" data-done="tao-kho"> Tôi đã kiểm được kết quả bài này</label><a class="button primary" href="#cai-bot">Tiếp: Bài 2 · Chuẩn bị bot trên máy →</a></div>
-    </section><section class="page" id="cai-bot" hidden>
-    <div class="eyebrow">AI THỰC HIỆN</div><h1>Bài 2 · Chuẩn bị bot trên máy</h1><p class="lead">AI cài phần cần thiết và chuẩn bị kho thử. Bạn chưa phải mở Zalo.</p><div class="downloads"><a class="button soft" href="downloads/bot-zalo-pc-preview39.zip" download>Tải bộ chạy cho AI</a><a href="downloads/kho-thu.zip" download>Tải kho thử</a></div>
-    <ol class="steps"><li><span>01</span><p>Gửi câu bên dưới. AI tự kiểm công cụ trên máy và cài phần còn thiếu trong thư mục đã chọn.</p></li><li><span>02</span><p>Nếu cần đăng nhập ChatGPT, bạn đăng nhập trên máy theo hướng dẫn. Không gửi mật khẩu hoặc mã xác nhận vào chat.</p></li><li><span>03</span><p>Khi AI báo phần chuẩn bị đã xong, sang Bài 3. Kiểm cài đặt đạt chưa có nghĩa bot đã trả lời Zalo.</p></li></ol><div class="copy-card"><div class="copy-label">Copy gửi AI</div><pre id="copy-2-0">Làm Bài 2 theo bộ học bot Zalo PC. Đọc hồ sơ và tiến độ, lấy đúng bộ chạy được chỉ định, chuẩn bị cấu hình Codex chính và kho thử. Tự kiểm phần cục bộ; chưa chạy bot hoặc đăng nhập Zalo. Báo ngắn điều tôi cần làm nếu còn thiếu.</pre><button class="copy" data-copy="copy-2-0">Copy</button><span role="status" class="copy-state"></span></div><div class="result"><span>NHÌN VÀO ĐÂU ĐỂ BIẾT ĐẠT?</span><p>AI báo phần chuẩn bị trên máy đã kiểm xong; chưa có tài khoản quản lý được xác định và chưa có tin trả lời qua Zalo.</p></div>
-    <div class="lesson-footer"><label><input type="checkbox" data-done="cai-bot"> Tôi đã kiểm được kết quả bài này</label><a class="button primary" href="#noi-zalo">Tiếp: Bài 3 · Nối tài khoản Zalo →</a></div>
-    </section><section class="page" id="noi-zalo" hidden>
-    <div class="eyebrow">BẠN THAO TÁC TRÊN MÁY</div><h1>Bài 3 · Nối tài khoản Zalo</h1><p class="lead">Chọn đúng tài khoản cho bot và xác định ai được quản lý.</p>
-    <ol class="steps"><li><span>01</span><p>AI hỏi bạn dùng tài khoản Zalo nào, rồi kiểm có bot khác đang dùng tài khoản đó không. Có bot khác thì chưa mở bản mới.</p></li><li><span>02</span><p>Khi bạn sẵn sàng, AI mở đúng bản bot vừa cài. Bạn quét QR gốc trên máy bằng tài khoản đã chọn.</p></li><li><span>03</span><p>Dùng một tài khoản Zalo khác để quản lý bot. AI hướng dẫn bạn gửi câu lấy mã; mã chỉ hiện trên máy để AI điền, bạn không phải tự sửa cấu hình.</p></li></ol><div class="copy-card"><div class="copy-label">Copy gửi AI</div><pre id="copy-3-0">Tiếp tục Bài 3 theo tiến độ. Hỏi tôi chọn tài khoản Zalo và kiểm không chạy trùng trước khi mở bản mới. Hướng dẫn tôi đăng nhập rồi xác định tài khoản quản lý. Không chuyển phiên từ bot khác, chưa bật cùng Windows.</pre><button class="copy" data-copy="copy-3-0">Copy</button><span role="status" class="copy-state"></span></div><div class="result"><span>NHÌN VÀO ĐÂU ĐỂ BIẾT ĐẠT?</span><p>Đúng một bản bot kết nối, tài khoản quản lý được xác định. Mở lại bằng phiên đã lưu không phải quét QR lần hai nếu phiên còn dùng được.</p></div>
-    <div class="lesson-footer"><label><input type="checkbox" data-done="noi-zalo"> Tôi đã kiểm được kết quả bài này</label><a class="button primary" href="#thu-chu">Tiếp: Bài 4 · Hỏi thử bằng tài khoản chủ →</a></div>
-    </section><section class="page" id="thu-chu" hidden>
-    <div class="eyebrow">GỬI VÀO ZALO</div><h1>Bài 4 · Hỏi thử bằng tài khoản chủ</h1><p class="lead">Kiểm bot đọc đúng kho mới và nhớ câu đang hỏi.</p>
-    <ol class="steps"><li><span>01</span><p>Trong chat riêng từ tài khoản quản lý, gửi lần lượt hai câu dưới, đợi bot trả lời từng câu.</p></li><li><span>02</span><p>Ba bộ DEMO-01 cần ra 690.000 đồng, bảo hành 14 ngày; phí giao hàng chưa chốt. Câu tiếp theo phải nói đổi trong 7 ngày nếu lỗi nhà sản xuất, cần ảnh lỗi và mã đơn.</p></li><li><span>03</span><p>Chép phản hồi cho AI kiểm. Sai thì AI xem nguồn và đường xử lý trước, không bắt bạn gửi lặp cùng câu để đoán.</p></li></ol><div class="copy-card"><div class="copy-label">Gửi vào Zalo · tin 1</div><pre id="copy-4-0">Theo kho giả DEMO-01, mua 3 bộ thì tiền hàng, bảo hành và phí giao hàng thế nào?</pre><button class="copy" data-copy="copy-4-0">Copy</button><span role="status" class="copy-state"></span></div><div class="copy-card"><div class="copy-label">Gửi vào Zalo · tin 2</div><pre id="copy-4-1">Còn điều kiện đổi của sản phẩm vừa hỏi?</pre><button class="copy" data-copy="copy-4-1">Copy</button><span role="status" class="copy-state"></span></div><div class="result"><span>NHÌN VÀO ĐÂU ĐỂ BIẾT ĐẠT?</span><p>Đúng giá hiện hành, chính sách và phần chưa có dữ liệu. Bot nói rõ đây là dữ liệu thử; không dùng giá cũ190.000.</p></div>
-    <div class="lesson-footer"><label><input type="checkbox" data-done="thu-chu"> Tôi đã kiểm được kết quả bài này</label><a class="button primary" href="#thu-khach">Tiếp: Bài 5 · Thử tài khoản khách →</a></div>
-    </section><section class="page" id="thu-khach" hidden>
-    <div class="eyebrow">THỬ PHÂN QUYỀN</div><h1>Bài 5 · Thử tài khoản khách</h1><p class="lead">Khách hỏi được thông tin, nhưng không điều khiển bot thay bạn.</p>
-    <ol class="steps"><li><span>01</span><p>Dùng tài khoản khác tài khoản quản lý nhắn riêng bot một mã thử do AI đưa. AI dùng đúng tin đó để chọn tài khoản khách thử.</p></li><li><span>02</span><p>AI chỉ mở quyền cho khách vừa chọn. Khách hỏi giá rồi hỏi tiếp; kết quả phải dùng cùng nguồn như chủ.</p></li><li><span>03</span><p>Khách thử lệnh tắt. Bot không được tắt; sau đó hỏi thêm một câu mới để kiểm vẫn hoạt động. Chưa mở cho toàn bộ liên hệ.</p></li></ol><div class="copy-card"><div class="copy-label">Copy gửi AI</div><pre id="copy-5-0">Làm Bài 5. Đưa tôi mã thử để xác định đúng tài khoản khách khác chủ; chỉ mở quyền cho tài khoản đó. Chuẩn bị các câu hỏi và kiểm khách không có quyền tắt hoặc tự nhận là quản lý.</pre><button class="copy" data-copy="copy-5-0">Copy</button><span role="status" class="copy-state"></span></div><div class="result"><span>NHÌN VÀO ĐÂU ĐỂ BIẾT ĐẠT?</span><p>Khách thử nhận đúng câu trả lời, không tắt được bot. Các tài khoản ngoài danh sách vẫn bị chặn ở giai đoạn này.</p></div>
-    <div class="lesson-footer"><label><input type="checkbox" data-done="thu-khach"> Tôi đã kiểm được kết quả bài này</label><a class="button primary" href="#nguon-that">Tiếp: Bài 6 · Thêm thông tin thật →</a></div>
-    </section><section class="page" id="nguon-that" hidden>
-    <div class="eyebrow">BẠN CHỌN NGUỒN</div><h1>Bài 6 · Thêm thông tin thật</h1><p class="lead">Đưa bảng giá và chính sách đã chốt vào kho để bot trả lời đúng việc của bạn.</p>
-    <ol class="steps"><li><span>01</span><p>Gửi AI bảng giá hoặc thông tin muốn khách được biết. AI đọc và cho bạn xem những điểm quan trọng trước khi đưa vào kho.</p></li><li><span>02</span><p>Giá, điều kiện áp dụng và ngày hiệu lực cần rõ. Thiếu thông tin thì bot phải nói chưa có, không tự thêm miễn phí vận chuyển hoặc cam kết.</p></li><li><span>03</span><p>Nếu bạn đưa Word, Excel hoặc PDF, AI chuyển phần được chọn thành các trang kho phù hợp. Tệp nhận trực tiếp qua Zalo và tệp đặt trong kho là hai đường đọc khác nhau.</p></li><li><span>04</span><p>Khi nguồn thật sẵn sàng, AI chuyển nguồn giả ra ngoài kho đọc rồi đưa câu hỏi thử theo nguồn của bạn.</p></li></ol><div class="copy-card"><div class="copy-label">Copy gửi AI</div><pre id="copy-6-0">Làm Bài 6 với nguồn tôi vừa gửi. Chỉ dùng phần được phép công khai cho khách. Cho tôi xem giá/chính sách và phần còn thiếu trước khi nạp; giữ nội dung thật đang có. Sau nạp đưa các câu hỏi cụ thể cùng ý trả lời cần đạt.</pre><button class="copy" data-copy="copy-6-0">Copy</button><span role="status" class="copy-state"></span></div><div class="result"><span>NHÌN VÀO ĐÂU ĐỂ BIẾT ĐẠT?</span><p>Bot trả lời đúng thông tin bạn đã duyệt; câu chưa có nguồn được báo thiếu. Không còn lẫn giá và sản phẩm giả trong kho đang dùng thật.</p></div>
-    <div class="lesson-footer"><label><input type="checkbox" data-done="nguon-that"> Tôi đã kiểm được kết quả bài này</label><a class="button primary" href="#mo-dung">Tiếp: Bài 7 · Mở cho khách sử dụng →</a></div>
-    </section><section class="page" id="mo-dung" hidden>
-    <div class="eyebrow">CHỌN PHẠM VI</div><h1>Bài 7 · Mở cho khách sử dụng</h1><p class="lead">Bạn quyết định ai được hỏi và tài liệu nào bot được gửi.</p>
-    <ol class="steps"><li><span>01</span><p>Sau khi câu trả lời dùng nguồn thật đã đạt, AI hỏi một lần: chỉ chủ, một số khách được chọn, hay mọi khách nhắn riêng.</p></li><li><span>02</span><p>Nếu cần bot gửi tài liệu, bạn chọn đúng ảnh/tệp/link được phép gửi. Đọc được một tệp trong kho không có nghĩa bot tự được gửi tệp đó.</p></li><li><span>03</span><p>Khách hiện dùng lệnh gửi theo danh mục đã duyệt. Yêu cầu gửi tài liệu bằng lời tự nhiên qua Codex hiện chỉ được chọn từ tài khoản chủ.</p></li></ol><div class="copy-card"><div class="copy-label">Copy gửi AI</div><pre id="copy-7-0">Làm Bài 7. Giữ phạm vi thử tới khi tôi chọn rõ phạm vi dùng thật. Nếu tôi có tài liệu cần gửi, chuẩn bị danh mục cho tôi duyệt, giữ các mục đang có và kiểm gửi đúng một tài liệu mẫu.</pre><button class="copy" data-copy="copy-7-0">Copy</button><span role="status" class="copy-state"></span></div><div class="result"><span>NHÌN VÀO ĐÂU ĐỂ BIẾT ĐẠT?</span><p>Đúng người được hỏi, đúng tài liệu được gửi; không vô tình mở toàn bộ kho riêng hoặc các nhóm.</p></div>
-    <div class="lesson-footer"><label><input type="checkbox" data-done="mo-dung"> Tôi đã kiểm được kết quả bài này</label><a class="button primary" href="#hang-ngay">Tiếp: Bài 8 · Dùng hằng ngày →</a></div>
-    </section><section class="page" id="hang-ngay" hidden>
-    <div class="eyebrow">MỞ · DỪNG · CẬP NHẬT</div><h1>Bài 8 · Dùng hằng ngày</h1><p class="lead">Biết cách mở lại bot, cập nhật thông tin và giữ bản dự phòng.</p>
-    <ol class="steps"><li><span>01</span><p>Mở tệp CHAY-NANG-CAO.bat trong thư mục bot của bạn. Giữ cửa sổ đó khi sử dụng. Bot đang mở thì không mở thêm lần nữa.</p></li><li><span>02</span><p>Muốn dừng chương trình, bấm Ctrl+C tại đúng cửa sổ bot. Lệnh /tat trong Zalo chỉ tắt trả lời, không đóng chương trình.</p></li><li><span>03</span><p>Khi đổi bảng giá, nhờ AI sửa đúng nguồn và kiểm một câu mới. Đổi chat AI thì dùng Tiếp tục, không cài lại.</p></li><li><span>04</span><p>Khi cần dự phòng, nhờ AI kiểm đủ kho riêng, cấu hình và tiến độ. Công cụ sao lưu cũ chưa tự gom đủ bố cục mới; chỉ báo hoàn thành sau khi đối chiếu.</p></li></ol><div class="copy-card"><div class="copy-label">Copy gửi AI</div><pre id="copy-8-0">Đọc tiến độ và làm phần vận hành tôi đang cần: mở/dừng, cập nhật nguồn hoặc chuẩn bị bản dự phòng. Giữ đúng bộ cài và dữ liệu hiện có. Nếu dự phòng, kiểm đủ kho Codex riêng, cấu hình và tiến độ; không chuyển phiên đăng nhập hoặc đưa dữ liệu lên mạng.</pre><button class="copy" data-copy="copy-8-0">Copy</button><span role="status" class="copy-state"></span></div><div class="result"><span>NHÌN VÀO ĐÂU ĐỂ BIẾT ĐẠT?</span><p>Bạn mở lại được đúng một bản, biết dừng và tiếp tục. Phần dự phòng chỉ được ghi đạt khi đã kiểm đủ nội dung và cách khôi phục.</p></div>
-    <div class="lesson-footer"><label><input type="checkbox" data-done="hang-ngay"> Tôi đã kiểm được kết quả bài này</label><a class="button primary" href="#tuy-chon">Tiếp: Các phần dùng khi cần →</a></div>
-    </section><section class="page" id="tuy-chon" hidden>
-    <div class="eyebrow">KHÔNG CHẶN BÀI CƠ BẢN</div><h1>Các phần dùng khi cần</h1><p class="lead">Ảnh, tệp, tiếng, video, nhóm, nhắc việc và tự mở cùng máy làm sau khi nhắn chữ đã ổn.</p>
-    <ol class="steps"><li><span>01</span><p>Nói AI bạn muốn dùng phần nào. AI kiểm công cụ và cho thử một dữ liệu mẫu; chưa cài đủ thì nói rõ phần còn thiếu.</p></li><li><span>02</span><p>Video được đọc theo hình mẫu và lời nhận dạng, không phải mọi khung hình; âm thanh có thể nhận sai. Tệp tối đa 300 MB không có nghĩa mọi định dạng đều đọc được.</p></li><li><span>03</span><p>Tự mở cùng Windows chỉ bật khi bạn chọn, sau khi bot đăng nhập và hỏi đáp đã ổn. Máy tắt hoặc ngủ thì bot vẫn không chạy.</p></li></ol><div class="copy-card"><div class="copy-label">Copy gửi AI</div><pre id="copy-9-0">Đọc tiến độ, tôi muốn dùng thêm: [ghi phần cần dùng]. Kiểm bộ hiện có hỗ trợ gì, chuẩn bị phần cần thiết và đưa tôi đúng một bài thử cụ thể. Chưa đổi quyền hoặc bật cùng Windows nếu tôi chưa chọn.</pre><button class="copy" data-copy="copy-9-0">Copy</button><span role="status" class="copy-state"></span></div><div class="result"><span>NHÌN VÀO ĐÂU ĐỂ BIẾT ĐẠT?</span><p>Chỉ phần đã thử mới được ghi đạt. Các phần chưa dùng không làm bạn phải cài lại toàn bộ bot.</p></div>
-    <div class="lesson-footer"><label><input type="checkbox" data-done="tuy-chon"> Tôi đã kiểm được kết quả bài này</label><a class="button primary" href="#tiep-tuc">Tiếp: Tiếp tục việc đang dở →</a></div>
-    </section><section class="page" id="tiep-tuc" hidden>
-    <div class="eyebrow">ĐỔI CHAT HOẶC ĐỔI AI</div><h1>Tiếp tục việc đang dở</h1><p class="lead">AI đọc lại tiến độ trên máy rồi làm đúng bước tiếp theo.</p>
-    <ol class="steps"><li><span>01</span><p>Mở đúng thư mục bot đã tạo. Gửi câu bên dưới cho AI.</p></li><li><span>02</span><p>Nếu có nhiều bộ, chọn đúng bộ muốn dùng. Không chép phiên hay cấu hình thật vào chat để nhờ tiếp quản.</p></li><li><span>03</span><p>Dấu đã học trên trang này chỉ lưu ở trình duyệt. Kết quả thật nằm ở hồ sơ và tiến độ của bộ trên máy.</p></li></ol><div class="copy-card"><div class="copy-label">Copy gửi AI</div><pre id="copy-10-0">Đọc KHOI-TAO-BOT-ZALO-PC.md và quan-ly-cai-dat/tien-do.md trong bộ tôi đang mở. Kiểm trạng thái thực tế, báo phần đã xong và một bước tiếp. Không hỏi lại hồ sơ hoặc cài lại phần đã đạt.</pre><button class="copy" data-copy="copy-10-0">Copy</button><span role="status" class="copy-state"></span></div><div class="result"><span>NHÌN VÀO ĐÂU ĐỂ BIẾT ĐẠT?</span><p>AI nêu đúng bài còn dở, giữ dữ liệu và các quyền bạn đã chọn.</p></div>
-    <div class="lesson-footer"><label><input type="checkbox" data-done="tiep-tuc"> Tôi đã kiểm được kết quả bài này</label><a class="button primary" href="#su-co">Tiếp: Khi gặp vướng mắc →</a></div>
-    </section><section class="page" id="su-co" hidden>
-    <div class="eyebrow">GIỮ BỘ ĐANG CÓ</div><h1>Khi gặp vướng mắc</h1><p class="lead">Để AI tìm đúng chỗ vướng, thay vì cài lại hoặc đăng nhập lại từ đầu.</p>
-    <ol class="steps"><li><span>01</span><p>Bot không trả lời: gửi AI thông báo đang thấy và câu vừa thử; không gửi mật khẩu, mã đăng nhập hay toàn bộ nhật ký khách.</p></li><li><span>02</span><p>AI kiểm chương trình có chạy, tin có nhận, tài khoản có quyền, nguồn có đủ và AI có hoàn thành không.</p></li><li><span>03</span><p>Đổi đường chạy Codex sau cập nhật không đồng nghĩa phải quét QR Zalo lại. Hết lượt AI thì không tự chuyển sang dịch vụ tính phí.</p></li></ol><div class="copy-card"><div class="copy-label">Copy gửi AI</div><pre id="copy-11-0">Bot đang gặp: [mô tả điều tôi thấy]. Đọc tiến độ và kiểm đúng từng chặng bằng dữ liệu liên quan, không in bí mật hoặc chat người khác. Giữ phiên và cấu hình đang có, chưa cài lại hoặc dùng API thay thế.</pre><button class="copy" data-copy="copy-11-0">Copy</button><span role="status" class="copy-state"></span></div><div class="result"><span>NHÌN VÀO ĐÂU ĐỂ BIẾT ĐẠT?</span><p>AI chỉ ra chặng có bằng chứng và sửa phần được giao. Nếu cần bạn thao tác, giải thích đúng việc và dấu hiệu đạt.</p></div>
-    <div class="lesson-footer"><label><input type="checkbox" data-done="su-co"> Tôi đã kiểm được kết quả bài này</label><a class="button primary" href="#bat-dau">Tiếp: Bắt đầu từ đây →</a></div>
-    </section><footer>File khởi tạo chỉ dựng thư mục và hồ sơ. Các bài, skill và bộ chạy được tách riêng. Dấu tick trên trang không thay kết quả kiểm trên máy hoặc Zalo. Nội dung riêng của bạn nằm trên máy; trang này không thu thập hồ sơ.</footer></main></div><script src="assets/app.js"></script></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Học cách cài và vận hành Bot Zalo PC dùng Codex CLI trên Windows.">
+  <title>Trang học · Bot Zalo PC</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/pc.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <aside class="lesson-sidebar" id="muc-luc">
+    <div class="brand">BOT ZALO PC</div>
+    <div class="sub">Học bằng thực hành trên Windows</div>
+    <div class="progress" role="progressbar" aria-label="Tiến độ bài học" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><i></i></div>
+    <div class="muted" id="tien-do" aria-live="polite">0/7 bài đã đánh dấu</div>
+    <nav class="side-links" aria-label="Các bài học">
+      <a href="#lo-trinh">Lộ trình học</a>
+      <a class="nav-lesson" href="#bai-0">Bài 0 · Bắt đầu cùng AI</a>
+      <a class="nav-child" href="#nhan-file">Nhận file khởi tạo</a>
+      <a class="nav-lesson" href="#bai-1">Bài 1 · Chọn việc cho bot</a>
+      <a class="nav-lesson" href="#bai-2">Bài 2 · Cài và nối Zalo</a>
+      <a class="nav-child" href="#kiem-bo-chay">Kiểm bộ chạy PC</a>
+      <a class="nav-lesson" href="#bai-3">Bài 3 · Thử chat riêng</a>
+      <a class="nav-lesson" href="#bai-4">Bài 4 · Hỏi đáp và theo dõi nhóm</a>
+      <a class="nav-lesson" href="#bai-5">Bài 5 · Đọc tài liệu và Google</a>
+      <a class="nav-lesson" href="#bai-6">Bài 6 · Vận hành và sao lưu</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu" type="button" aria-controls="muc-luc" aria-expanded="false">Mục lục</button>
+      <span>Trang học Bot Zalo PC</span>
+      <a href="https://unicorereal.github.io/bot-zalo-chuan-bi/">Chuẩn bị chung</a>
+    </header>
+    <main>
+      <article>
+        <section id="lo-trinh">
+          <h1>Tự xây Bot Zalo PC với Codex</h1>
+          <p class="lead">Nhận một file khởi tạo và nhờ Codex đọc. Codex tự chuẩn bị bộ chạy, rồi bạn làm từng bài trên trang này.</p>
+          <div class="panel">
+            <h2>Lộ trình học</h2>
+            <ol>
+              <li>Chuẩn bị Codex và Node.js trên máy Windows.</li>
+              <li>Đưa file <code>khoitao.md</code> cho Codex và chọn việc đầu tiên.</li>
+              <li>Cài bot, nối Zalo rồi thử bot trả lời từ kho dữ liệu mẫu.</li>
+              <li>Khi cần, mở thêm quyền nhóm, đọc tài liệu và chạy nền.</li>
+            </ol>
+            <a class="button" href="#bai-0">Bắt đầu Bài 0</a>
+          </div>
+        </section>
+
+        <section class="lesson" id="bai-0">
+          <h2>Bài 0 · Bắt đầu cùng AI</h2>
+          <p>Mở trang chuẩn bị chung, làm phần Codex và cài Node.js trên Windows. Bài 2 sẽ kiểm thêm Codex CLI, tức Codex chạy bằng lệnh trong PowerShell. <a href="https://unicorereal.github.io/bot-zalo-chuan-bi/">Mở trang chuẩn bị chung</a></p>
+          <h3 id="nhan-file">Nhận file khởi tạo</h3>
+          <p>Nhận <code>khoitao.md</code> từ người hướng dẫn. Lưu vào một thư mục mới, mở thư mục đó trong Codex và gửi câu dưới đây.</p>
+          <pre><code id="lenh-0">Đọc khoitao.md và giúp tôi bắt đầu.</code></pre>
+          <button type="button" data-copy="lenh-0">Sao chép</button>
+          <p class="callout">Đạt khi Codex báo đã tạo hồ sơ, chuẩn bị bộ chạy và ghi đường dẫn vào tệp tiến độ trên máy.</p>
+          <label class="done"><input type="checkbox" data-check="bai-0"> Đã hoàn thành Bài 0</label>
+          <div class="lesson-nav"><a href="#lo-trinh">Lộ trình học</a><a href="#bai-1">Sang Bài 1</a></div>
+        </section>
+
+        <section class="lesson" id="bai-1">
+          <h2>Bài 1 · Chọn việc cho bot</h2>
+          <p>Chọn một việc để thử trước, ví dụ trả lời câu hỏi về giờ mở cửa từ một tệp thử. Xác định tài khoản quản lý và tài khoản Zalo sẽ chạy bot. Để dữ liệu thật ngoài kho thử.</p>
+          <pre><code id="lenh-1">Đọc hồ sơ của tôi. Giúp tôi chốt một việc đầu tiên cho bot và một câu hỏi có đáp án biết trước. Tạo dữ liệu giả trong kho thử, lưu kết quả vào tiến độ rồi chỉ tôi sang Bài 2.</code></pre>
+          <button type="button" data-copy="lenh-1">Sao chép</button>
+          <p class="callout">Đạt khi đã biết bot giúp việc gì, ai nhắn thử và sẽ so câu trả lời với dữ liệu nào.</p>
+          <label class="done"><input type="checkbox" data-check="bai-1"> Đã hoàn thành Bài 1</label>
+          <div class="lesson-nav"><a href="#bai-0">Về Bài 0</a><a href="#bai-2">Sang Bài 2</a></div>
+        </section>
+
+        <section class="lesson" id="bai-2">
+          <h2>Bài 2 · Cài và nối Zalo</h2>
+          <h3 id="kiem-bo-chay">Kiểm bộ chạy PC</h3>
+          <p>Mở lại cuộc chat đã đọc <code>khoitao.md</code> và gửi câu bên dưới. Codex tìm bộ chạy đã chuẩn bị trong thư mục học. Nếu bước khởi tạo còn dở, Codex tiếp tục lấy bộ chạy từ nguồn trong <code>khoitao.md</code>.</p>
+          <ol>
+            <li>Kiểm Node.js từ 22.16.0 và Codex CLI đã đăng nhập bằng ChatGPT.</li>
+            <li>Để Codex kiểm bản kê và cài thư viện của bộ chạy đã chuẩn bị.</li>
+            <li>Khi thấy QR, tự quét bằng tài khoản Zalo dành cho bot. Dùng tài khoản thử nhắn đúng mã <code>/thu-</code> đang hiện.</li>
+          </ol>
+          <pre><code id="lenh-2">Làm Bài 2. Đọc khoitao.md và tệp tiến độ. Kiểm bộ chạy trong bot-zalo-pc/bot hoặc tự hoàn tất bước chuẩn bị theo khoitao.md nếu còn dở. Đọc BAT-DAU-KET-NOI.md trong bộ đã kiểm, cài thư viện rồi thử kết nối Zalo và mở lại bằng phiên đã lưu. Đến bước đăng nhập, quét QR hoặc nhắn thử thì chỉ tôi làm. Ghi kết quả vào tiến độ.</code></pre>
+          <button type="button" data-copy="lenh-2">Sao chép</button>
+          <p class="callout">Đạt khi Zalo trả “Đã nhận tin thử. Kết nối Zalo OK.” và lần mở lại dùng được phiên đã lưu.</p>
+          <label class="done"><input type="checkbox" data-check="bai-2"> Đã hoàn thành Bài 2</label>
+          <div class="lesson-nav"><a href="#bai-1">Về Bài 1</a><a href="#bai-3">Sang Bài 3</a></div>
+        </section>
+
+        <section class="lesson" id="bai-3">
+          <h2>Bài 3 · Thử chat riêng qua Codex</h2>
+          <ol>
+            <li>Để Codex chuẩn bị kho thử có một tệp ghi mã do bạn chọn.</li>
+            <li>Từ nick quản lý, nhắn riêng <code>/id</code> cho bot. Codex dùng ID ở cửa sổ chạy bot để thiết lập đúng người được hỏi.</li>
+            <li>Nhắn riêng một câu yêu cầu đọc mã trong tệp mà không đưa mã vào câu hỏi.</li>
+          </ol>
+          <pre><code id="lenh-3">Làm Bài 3 theo mục Thử bot trả lời thật bằng Codex trong BAT-DAU-KET-NOI.md. Dùng kho giả và chỉ cấp quyền cho nick quản lý. Hướng dẫn tôi lấy ID và gửi câu thử. Chỉ đánh dấu đạt khi Zalo trả đúng mã trong tệp rồi dừng chế độ thử.</code></pre>
+          <button type="button" data-copy="lenh-3">Sao chép</button>
+          <p class="callout">Đạt khi PowerShell báo đang hỏi Codex và tin Zalo trả đúng mã. Sau đó có thể chuyển sang kho đã chọn và dùng mục 4 của hướng dẫn kỹ thuật để mở chat riêng cho người được phép. <a href="docs/huong-dan-pc-codex.md">Đọc hướng dẫn kỹ thuật</a></p>
+          <label class="done"><input type="checkbox" data-check="bai-3"> Đã hoàn thành Bài 3</label>
+          <div class="lesson-nav"><a href="#bai-2">Về Bài 2</a><a href="#bai-4">Sang Bài 4</a></div>
+        </section>
+
+        <section class="lesson" id="bai-4">
+          <h2>Bài 4 · Hỏi đáp và theo dõi nhóm</h2>
+          <p>Thêm nick bot vào một nhóm thử. Bắt đầu với một người được hỏi. Dùng <code>/nhom</code> trong chat riêng để xem quyền rồi vào đúng nhóm và @ bot.</p>
+          <p>Nếu dùng báo cáo, thử một việc có người giao và người nhận rõ. Người nhận bàn giao, người giao thả tim đúng tin rồi gửi lời nghiệm thu. So trạng thái và căn cứ trong sổ.</p>
+          <pre><code id="lenh-4">Làm Bài 4 theo mục 5 và 6 ở https://unicorereal.github.io/bot-zalo-pc/docs/huong-dan-pc-codex.md. Hỏi tôi nhóm thử nào và có cần báo cáo hay chỉ hỏi đáp. Giới hạn người được hỏi theo danh sách tôi chọn. Chỉ tôi kiểm bằng /nhom và một câu @ bot. Nếu tôi chọn báo cáo, giúp tôi kiểm một việc giả từ giao đến nghiệm thu.</code></pre>
+          <button type="button" data-copy="lenh-4">Sao chép</button>
+          <p class="callout">Đạt khi bot trả lời trong đúng nhóm với đúng quyền. Nếu đã bật báo cáo, tin bàn giao, tim và lời nghiệm thu được ghi đúng vào sổ. <a href="docs/huong-dan-pc-codex.md">Xem lệnh nhóm và cách kiểm sổ</a></p>
+          <label class="done"><input type="checkbox" data-check="bai-4"> Đã hoàn thành Bài 4</label>
+          <div class="lesson-nav"><a href="#bai-3">Về Bài 3</a><a href="#bai-5">Sang Bài 5</a></div>
+        </section>
+
+        <section class="lesson" id="bai-5">
+          <h2>Bài 5 · Đọc tài liệu và Google</h2>
+          <p>Chủ bot gửi một tài liệu mẫu hoặc link được phép chia sẻ. Trong nhóm đã bật đọc tài liệu, @ bot ở tin hỏi hoặc trả lời đúng tin chứa tệp kèm @ bot. Nếu cần Drive hoặc Sheets riêng tư, dùng tài khoản có quyền xem và cấp quyền chỉ đọc theo mục 7.</p>
+          <pre><code id="lenh-5">Làm Bài 5 theo mục 7 ở https://unicorereal.github.io/bot-zalo-pc/docs/huong-dan-pc-codex.md. Bắt đầu với một nguồn mẫu có đáp án biết trước. Chỉ hướng dẫn nối Google nếu tôi chọn, và dừng để tôi tự cấp quyền xem trong trình duyệt. Báo nguồn nào đọc được và phần nào còn thiếu.</code></pre>
+          <button type="button" data-copy="lenh-5">Sao chép</button>
+          <p class="callout">Đạt khi bot trả đúng nội dung kiểm được từ tệp hoặc đúng tab Sheet đã chọn. <a href="docs/huong-dan-pc-codex.md">Xem cách nối Google chỉ đọc</a></p>
+          <label class="done"><input type="checkbox" data-check="bai-5"> Đã hoàn thành Bài 5</label>
+          <div class="lesson-nav"><a href="#bai-4">Về Bài 4</a><a href="#bai-6">Sang Bài 6</a></div>
+        </section>
+
+        <section class="lesson" id="bai-6">
+          <h2>Bài 6 · Vận hành và sao lưu</h2>
+          <p>Bot chạy khi máy bật, thức và có mạng. Nếu chọn tự mở, kiểm lại sau khi đăng nhập Windows. Khi sao lưu, giữ mật khẩu và file sao lưu ở nơi riêng. Trước khi chuyển máy, ghi lại tên nhóm, đường dẫn kho và thư mục báo cáo.</p>
+          <pre><code id="lenh-6">Làm Bài 6 theo mục 8 đến 10 ở https://unicorereal.github.io/bot-zalo-pc/docs/huong-dan-pc-codex.md. Chỉ tôi xem tình trạng bot và sao lưu. Nếu tôi chọn tự mở cùng Windows, giúp tôi kiểm đúng chế độ và chỉ tôi kiểm lại sau khi đăng nhập Windows. Lưu phần đã làm và phần đang chờ vào tiến độ.</code></pre>
+          <button type="button" data-copy="lenh-6">Sao chép</button>
+          <p class="callout">Đạt khi biết mở và dừng đúng bot, tìm được nơi sao lưu, và kiểm được chế độ tự mở nếu đã bật. <a href="docs/huong-dan-pc-codex.md">Xem cách sao lưu, chuyển máy và xử lý sự cố</a></p>
+          <label class="done"><input type="checkbox" data-check="bai-6"> Đã hoàn thành Bài 6</label>
+          <div class="lesson-nav"><a href="#bai-5">Về Bài 5</a><a href="#lo-trinh">Về lộ trình</a></div>
+        </section>
+
+        <footer>Dấu hoàn thành được lưu trong trình duyệt này. Tiến độ thực hành và hồ sơ bot nằm trên máy của bạn.</footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
