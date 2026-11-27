@@ -3,138 +3,275 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Học cách cài và vận hành Bot Zalo PC dùng Codex CLI trên Windows.">
+  <meta name="description" content="Tự cài bot Zalo trả lời bằng AI trên máy Windows: một câu lệnh để cài, một file GỐC để dựng bộ não.">
   <title>Trang học · Bot Zalo PC</title>
-  <link rel="stylesheet" href="assets/style.css?v=pc48-2">
-  <link rel="stylesheet" href="assets/pc.css?v=pc48-2">
-  <script src="assets/app.js?v=pc48-2" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=pc49-1">
+  <link rel="stylesheet" href="assets/pc.css?v=pc49-1">
+  <script src="assets/app.js?v=pc49-1" defer></script>
 </head>
 <body>
   <aside class="lesson-sidebar" id="muc-luc">
     <div class="brand">BOT ZALO PC</div>
     <div class="sub">Học bằng thực hành trên Windows</div>
-    <div class="progress" role="progressbar" aria-label="Tiến độ bài học" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><i></i></div>
-    <div class="muted" id="tien-do" aria-live="polite">0/7 bài đã đánh dấu</div>
     <nav class="side-links" aria-label="Các bài học">
       <a href="#lo-trinh">Lộ trình học</a>
-      <a class="nav-lesson" href="#bai-0">Bài 0 · Bắt đầu cùng AI</a>
-      <a class="nav-child" href="#nhan-file">Nhận file khởi tạo</a>
-      <a class="nav-lesson" href="#bai-1">Bài 1 · Chọn việc cho bot</a>
-      <a class="nav-lesson" href="#bai-2">Bài 2 · Cài và nối Zalo</a>
-      <a class="nav-child" href="#kiem-bo-chay">Kiểm bộ chạy PC</a>
-      <a class="nav-lesson" href="#bai-3">Bài 3 · Thử chat riêng</a>
-      <a class="nav-lesson" href="#bai-4">Bài 4 · Hỏi đáp và theo dõi nhóm</a>
-      <a class="nav-lesson" href="#bai-5">Bài 5 · Đọc tài liệu và Google</a>
-      <a class="nav-lesson" href="#bai-6">Bài 6 · Vận hành và sao lưu</a>
+      <a class="nav-child" href="#tong-hop">Toàn bộ quy trình</a>
+      <a class="nav-lesson" href="#bai-1">Bài 1 · Cài đặt trong một câu lệnh</a>
+      <a class="nav-child" href="#chuan-bi">Chuẩn bị</a>
+      <a class="nav-child" href="#ba-viec">Ba việc bạn tự làm</a>
+      <a class="nav-lesson" href="#bai-2">Bài 2 · Cài trợ lý bằng file GỐC</a>
+      <a class="nav-child" href="#cau-hoi">Năm câu AI sẽ hỏi</a>
+      <a class="nav-child" href="#cau-truc">Cấu trúc thư mục</a>
+      <a class="nav-lesson" href="#bai-3">Bài 3 · Nạp dữ liệu cho trợ lý</a>
+      <a class="nav-child" href="#nap-du-lieu">Tám việc khi nạp</a>
+      <a class="nav-child" href="#kiem-tra">Nhắn thử 10 câu</a>
+      <a class="nav-lesson" href="#bai-4">Bài 4 · Dùng trợ lý trên Zalo</a>
+      <a class="nav-child" href="#chat-rieng">Chat cá nhân</a>
+      <a class="nav-child" href="#chat-nhom">Chat trong nhóm</a>
+      <a class="nav-lesson" href="#bai-5">Bài 5 · Lưu ý khi vận hành</a>
+      <a class="nav-child" href="#sao-luu">Sao lưu lên GitHub</a>
+      <a class="nav-child" href="#nhieu-may">Dùng nhiều máy</a>
+      <a class="nav-child" href="#su-co">Khi gặp lỗi</a>
+      <a class="nav-child" href="#an-toan">Giữ an toàn nick Zalo</a>
     </nav>
   </aside>
   <div class="main">
     <header class="topbar">
       <button class="menu" type="button" aria-controls="muc-luc" aria-expanded="false">Mục lục</button>
       <span>Trang học Bot Zalo PC</span>
-      <a href="https://unicorereal.github.io/bot-zalo-chuan-bi/">Chuẩn bị chung</a>
+      <a href="cai-dat.md">Lệnh cài cho AI</a>
     </header>
     <main>
       <article>
         <section id="lo-trinh">
-          <h1>Tự xây Bot Zalo PC với Codex</h1>
-          <p class="lead">Nhận một file khởi tạo và nhờ Codex đọc. Codex tự chuẩn bị bộ chạy, rồi bạn làm từng bài trên trang này.</p>
+          <h1>Tự cài bot Zalo trả lời bằng AI</h1>
+          <p class="lead">Bot chạy ngay trên máy Windows của bạn, đọc tài liệu bạn đưa và trả lời trên Zalo. Bạn dùng AI quen tay nào cũng cài được: Claude Code, Codex, Antigravity hay Cursor.</p>
           <div class="panel">
             <h2>Lộ trình học</h2>
             <ol>
-              <li>Chuẩn bị Codex và Node.js trên máy Windows.</li>
-              <li>Đưa file <code>khoitao.md</code> cho Codex và chọn việc đầu tiên.</li>
-              <li>Cài bot, nối Zalo rồi thử bot trả lời từ kho dữ liệu mẫu.</li>
-              <li>Khi cần, mở thêm quyền nhóm, đọc tài liệu và chạy nền.</li>
+              <li><strong>Cài đặt trong một câu lệnh.</strong> AI tự cài phần kỹ thuật, bạn chỉ quét QR và nhắn thử.</li>
+              <li><strong>Cài trợ lý bằng file GỐC.</strong> AI hỏi bạn 5 câu: trợ lý là ai, đại diện cho ai, làm việc với những ai, xưng hô ra sao, xử lý thế nào khi không trả lời được.</li>
+              <li><strong>Nạp dữ liệu cho trợ lý.</strong> Đưa bảng giá hoặc quy định, điều cấm, tin nhắn mẫu để cài giọng nói, rồi nhắn thử 10 câu.</li>
+              <li><strong>Dùng trợ lý trên Zalo.</strong> Trong chat cá nhân và trong nhóm.</li>
+              <li><strong>Lưu ý khi vận hành.</strong> Sao lưu, dùng nhiều máy, xử lý khi gặp lỗi.</li>
             </ol>
-            <a class="button" href="#bai-0">Bắt đầu Bài 0</a>
+            <p>Mọi phần kỹ thuật nằm trong một đường link: <a href="cai-dat.md">unicorereal.github.io/bot-zalo-pc/cai-dat.md</a>. Bạn không cần mở nó ra, chỉ cần đưa cho AI.</p>
+            <a class="button" href="#bai-1">Bắt đầu Bài 1</a>
+          </div>
+          <div class="panel" id="tong-hop">
+            <h2>Toàn bộ quy trình trong một bảng</h2>
+            <div class="table"><table>
+              <thead><tr><th>Bài</th><th>Bạn gửi AI</th><th>Bạn tự làm</th><th>Xong khi</th></tr></thead>
+              <tbody>
+                <tr><td>1. Cài đặt</td><td>Câu lệnh cài trong Bài 1</td><td>Đăng nhập ChatGPT, quét QR bằng nick Zalo của trợ lý, nhắn thử từ nick khác</td><td>Trợ lý trả lời đúng câu thử trên Zalo</td></tr>
+                <tr><td>2. File GỐC</td><td>Câu lệnh đọc file GỐC</td><td>Trả lời 5 câu, duyệt câu chào và tin mẫu</td><td>Trợ lý chào đúng xưng hô bạn chọn</td></tr>
+                <tr><td>3. Nạp dữ liệu</td><td>"Đọc bot-zalo/bo-nao/AGENTS.md rồi làm Bài 3 nạp dữ liệu."</td><td>Đưa tài liệu, điều cấm, tin nhắn mẫu; nhắn thử 10 câu</td><td>Trợ lý trả lời đạt cả 10 câu</td></tr>
+                <tr><td>4. Dùng trợ lý</td><td>Câu lệnh mở trợ lý, cấp quyền, cài nhóm</td><td>Thêm nick trợ lý vào nhóm, nhắn <code>/themnhom</code></td><td>Trợ lý trả lời đúng trong chat riêng và trong nhóm</td></tr>
+                <tr><td>5. Vận hành</td><td>Câu lệnh sao lưu, chuyển máy, báo lỗi</td><td>Đăng nhập GitHub, giữ mật khẩu sao lưu</td><td>Bộ não có bản sao trên GitHub</td></tr>
+              </tbody>
+            </table></div>
+            <p>Sau khi xong, trên máy bạn có thư mục <code>bot-zalo</code> gồm 3 phần: <code>bot/</code> là chương trình trợ lý, <code>bo-nao/</code> là thông tin trợ lý được đọc, <code>tien-do.md</code> và <code>kiem-tra.md</code> là sổ theo dõi. Mọi thứ nằm trên máy của bạn, không qua máy chủ trung gian.</p>
           </div>
         </section>
 
-        <section class="lesson" id="bai-0">
-          <h2>Bài 0 · Bắt đầu cùng AI</h2>
-          <p>Mở trang chuẩn bị chung, làm phần Codex và cài Node.js trên Windows. Bài 2 sẽ kiểm thêm Codex CLI, tức Codex chạy bằng lệnh trong PowerShell. <a href="https://unicorereal.github.io/bot-zalo-chuan-bi/">Mở trang chuẩn bị chung</a></p>
-          <h3 id="nhan-file">Nhận file khởi tạo</h3>
-          <p>Nhận <code>khoitao.md</code> từ người hướng dẫn. Lưu vào một thư mục mới, mở thư mục đó trong Codex và gửi câu dưới đây.</p>
-          <pre><code id="lenh-0">Đọc khoitao.md và giúp tôi bắt đầu.</code></pre>
-          <button type="button" data-copy="lenh-0">Sao chép</button>
-          <p class="callout">Đạt khi Codex báo đã tạo hồ sơ, chuẩn bị bộ chạy và ghi đường dẫn vào tệp tiến độ trên máy.</p>
-          <label class="done"><input type="checkbox" data-check="bai-0"> Đã hoàn thành Bài 0</label>
-          <div class="lesson-nav"><a href="#lo-trinh">Lộ trình học</a><a href="#bai-1">Sang Bài 1</a></div>
-        </section>
-
         <section class="lesson" id="bai-1">
-          <h2>Bài 1 · Chọn việc cho bot</h2>
-          <p>Chọn một việc để thử trước, ví dụ trả lời câu hỏi về giờ mở cửa từ một tệp thử. Xác định tài khoản quản lý và tài khoản Zalo sẽ chạy bot. Để dữ liệu thật ngoài kho thử.</p>
-          <pre><code id="lenh-1">Đọc hồ sơ của tôi. Giúp tôi chốt một việc đầu tiên cho bot và một câu hỏi có đáp án biết trước. Tạo dữ liệu giả trong kho thử, lưu kết quả vào tiến độ rồi chỉ tôi sang Bài 2.</code></pre>
+          <span id="bai-0"></span><span id="nhan-file"></span><span id="kiem-bo-chay"></span>
+          <h2>Bài 1 · Cài đặt trong một câu lệnh</h2>
+          <p>Bạn gửi một câu cho AI. AI tự tạo thư mục, tự tải và kiểm bộ chạy bot, tự cài phần còn thiếu trên máy, rồi nối bot với Zalo và thử cho bot trả lời một câu.</p>
+
+          <h3 id="chuan-bi">Chuẩn bị</h3>
+          <div class="table"><table>
+            <thead><tr><th>Cần có</th><th>Vì sao</th></tr></thead>
+            <tbody>
+              <tr><td>Máy tính Windows, có mạng</td><td>Bot chạy ngay trên máy này. Máy tắt hoặc ngủ thì bot ngừng trả lời.</td></tr>
+              <tr><td>Một AI chạy trên máy: Claude Code, Codex, Antigravity hoặc Cursor</td><td>AI này làm hộ bạn toàn bộ phần cài đặt.</td></tr>
+              <tr><td>Một tài khoản ChatGPT</td><td>Bot dùng Codex của ChatGPT để soạn câu trả lời. Bạn dùng AI nào để cài thì bot vẫn cần tài khoản này.</td></tr>
+              <tr><td>Một nick Zalo riêng cho bot, kèm điện thoại đăng nhập nick đó</td><td>Bot nói chuyện bằng nick này. Không dùng nick chính của bạn.</td></tr>
+              <tr><td>Một nick Zalo khác</td><td>Để nhắn thử cho bot và làm nick quản lý bot.</td></tr>
+            </tbody>
+          </table></div>
+          <p>Máy chưa có Node.js (phần nền để chạy bot) cũng không sao. AI thấy thiếu sẽ tự cài.</p>
+
+          <h3>Câu lệnh cài</h3>
+          <p>Tạo một thư mục mới, ví dụ <code>D:\bot-zalo-cua-toi</code>. Mở thư mục đó bằng AI của bạn và gửi câu dưới đây.</p>
+          <pre><code id="lenh-1">Đọc https://unicorereal.github.io/bot-zalo-pc/cai-dat.md rồi cài bot Zalo cho tôi trong thư mục đang mở.</code></pre>
           <button type="button" data-copy="lenh-1">Sao chép</button>
-          <p class="callout">Đạt khi đã biết bot giúp việc gì, ai nhắn thử và sẽ so câu trả lời với dữ liệu nào.</p>
-          <label class="done"><input type="checkbox" data-check="bai-1"> Đã hoàn thành Bài 1</label>
-          <div class="lesson-nav"><a href="#bai-0">Về Bài 0</a><a href="#bai-2">Sang Bài 2</a></div>
+
+          <h3 id="ba-viec">Ba việc bạn tự làm</h3>
+          <p>AI làm hết phần còn lại. Tới đúng ba chỗ này, AI dừng lại và chỉ bạn làm:</p>
+          <ol>
+            <li><strong>Đăng nhập ChatGPT cho Codex</strong>, nếu máy chưa đăng nhập. Bạn tự đăng nhập trong trình duyệt.</li>
+            <li><strong>Quét QR</strong> bằng Zalo trên điện thoại của nick làm bot.</li>
+            <li><strong>Nhắn thử</strong> từ nick Zalo khác: nhắn mã thử AI đưa, nhắn <code>/id</code>, rồi hỏi bot một câu.</li>
+          </ol>
+          <p class="callout">Xong Bài 1 khi bot trả lời đúng một câu hỏi thử trên Zalo, và AI báo "Xong Bài 1".</p>
         </section>
 
         <section class="lesson" id="bai-2">
-          <h2>Bài 2 · Cài và nối Zalo</h2>
-          <h3 id="kiem-bo-chay">Kiểm bộ chạy PC</h3>
-          <p>Mở lại cuộc chat đã đọc <code>khoitao.md</code> và gửi câu bên dưới. Codex tìm bộ chạy đã chuẩn bị trong thư mục học. Nếu bước khởi tạo còn dở, Codex tiếp tục lấy bộ chạy từ nguồn trong <code>khoitao.md</code>.</p>
-          <ol>
-            <li>Kiểm Node.js từ 22.16.0 và Codex CLI đã đăng nhập bằng ChatGPT.</li>
-            <li>Để Codex kiểm bản kê và cài thư viện của bộ chạy đã chuẩn bị.</li>
-            <li>Khi thấy QR, tự quét bằng tài khoản Zalo dành cho bot. Dùng tài khoản thử nhắn đúng mã <code>/thu-</code> đang hiện.</li>
-          </ol>
-          <pre><code id="lenh-2">Làm Bài 2. Đọc khoitao.md và tệp tiến độ. Kiểm bộ chạy trong bot-zalo-pc/bot hoặc tự hoàn tất bước chuẩn bị theo khoitao.md nếu còn dở. Đọc BAT-DAU-KET-NOI.md trong bộ đã kiểm, cài thư viện rồi thử kết nối Zalo và mở lại bằng phiên đã lưu. Đến bước đăng nhập, quét QR hoặc nhắn thử thì chỉ tôi làm. Ghi kết quả vào tiến độ.</code></pre>
+          <h2>Bài 2 · Cài trợ lý bằng file GỐC</h2>
+          <p>Bài này cài những điều cơ bản cho trợ lý Chatbot: trợ lý là ai, đại diện cho ai, làm việc với những ai, xưng hô ra sao, và xử lý thế nào khi không trả lời được hoặc cần người thật.</p>
+          <p>Thư mục <code>bo-nao</code> của trợ lý <strong>không phải bộ não thứ 2 của bạn</strong>. Bộ não thứ 2 phục vụ riêng bạn. Trợ lý Chatbot trả lời người khác thay bạn, nên chỉ được biết những gì được phép nói ra.</p>
+          <p>Mở AI tại đúng thư mục bạn đã mở ở Bài 1 (thư mục có chứa <code>bot-zalo</code>) và gửi câu dưới đây.</p>
+          <pre><code id="lenh-2">Đọc https://unicorereal.github.io/bot-zalo-pc/goc-bot-zalo.md, lưu thành bot-zalo/bo-nao/AGENTS.md rồi cài đặt giúp tôi.</code></pre>
           <button type="button" data-copy="lenh-2">Sao chép</button>
-          <p class="callout">Đạt khi Zalo trả “Đã nhận tin thử. Kết nối Zalo OK.” và lần mở lại dùng được phiên đã lưu.</p>
-          <label class="done"><input type="checkbox" data-check="bai-2"> Đã hoàn thành Bài 2</label>
-          <div class="lesson-nav"><a href="#bai-1">Về Bài 1</a><a href="#bai-3">Sang Bài 3</a></div>
+
+          <h3 id="cau-hoi">Năm câu AI sẽ hỏi</h3>
+          <p>AI hỏi từng câu. Mỗi câu có sẵn lựa chọn đánh số, bạn chỉ cần chọn số hoặc trả lời theo ý mình. Câu sau dùng câu trả lời trước để đưa gợi ý sát hơn.</p>
+          <div class="table"><table>
+            <thead><tr><th>Câu</th><th>AI hỏi</th><th>Lựa chọn</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Trợ lý là ai, đại diện cho ai khi trả lời tin nhắn?</td><td>Bạn trả lời một câu, ví dụ "trợ lý tư vấn của Nha khoa An Bình"</td></tr>
+              <tr><td>2</td><td>Trợ lý sẽ làm việc với những ai?</td><td>Khách hàng · Nhân sự nội bộ · Chỉ mình bạn (chọn một hoặc nhiều)</td></tr>
+              <tr><td>3</td><td>Trợ lý tự xưng là gì, gọi người nhắn là gì?</td><td>Gợi ý theo câu 2, ví dụ "em, anh/chị" hoặc "chúng tôi, quý khách"</td></tr>
+              <tr><td>4</td><td>Người nhắn hỏi điều chưa có thông tin thì trợ lý làm gì?</td><td>Nói thật rồi hướng dẫn liên hệ · Hỏi lại cho rõ trước · Xin số điện thoại để gọi lại</td></tr>
+              <tr><td>5</td><td>Lúc nào trợ lý phải chuyển sang người thật, và hướng dẫn liên hệ ai, bằng cách nào?</td><td>Muốn mua, đặt lịch · Phàn nàn · Đòi giảm giá · Đòi gặp người thật · Hỏi về tiền, đơn đã đặt</td></tr>
+            </tbody>
+          </table></div>
+          <p><strong>Tên trợ lý không cần hỏi.</strong> Tên trợ lý là tên hiển thị của tài khoản Zalo chạy trợ lý, AI đã ghi lại ở Bài 1. Muốn đổi tên thì đổi trong ứng dụng Zalo của tài khoản đó.</p>
+          <p>Trả lời xong, AI tự soạn câu chào lần đầu (có nói rõ đây là trợ lý tự động), gửi bạn bản tóm tắt kèm 2 tin nhắn mẫu. Bạn đồng ý thì AI mới cài. Giọng nói và độ dài tin nhắn cài ở Bài 3, cùng lúc với tin nhắn mẫu.</p>
+
+          <h3 id="cau-truc">Cấu trúc thư mục</h3>
+<pre><code>bot-zalo/
+├── bot/                    bộ chạy, AI cài ở Bài 1, bạn không cần mở
+├── tien-do.md              AI ghi đã cài tới đâu
+├── kiem-tra.md             10 câu nhắn thử, tạo ở Bài 3
+└── bo-nao/                 thông tin trợ lý được đọc
+    ├── AGENTS.md           danh tính, cách giao tiếp, tình huống, điều cấm
+    ├── index.md            mục lục: trang nào chứa gì
+    ├── now.md              đang diễn ra: khuyến mãi, hết hàng, lịch nghỉ
+    └── thong-tin/          các trang thông tin, nạp ở Bài 3</code></pre>
+          <p>AI chọn bộ trang <code>thong-tin/</code> theo người nhắn tin:</p>
+          <div class="table"><table>
+            <thead><tr><th>Trợ lý cho khách hàng</th><th>Trợ lý nội bộ</th></tr></thead>
+            <tbody>
+              <tr><td><code>gioi-thieu.md</code> giới thiệu, địa chỉ, giờ mở cửa</td><td><code>gioi-thieu.md</code> các bộ phận, người phụ trách</td></tr>
+              <tr><td><code>san-pham-gia.md</code> sản phẩm, dịch vụ, giá</td><td><code>quy-dinh.md</code> giờ làm, nghỉ phép, phúc lợi</td></tr>
+              <tr><td><code>cach-mua.md</code> đặt hàng, đặt lịch, thanh toán</td><td><code>quy-trinh.md</code> các bước làm từng việc</td></tr>
+              <tr><td><code>chinh-sach.md</code> đổi trả, bảo hành</td><td><code>hoi-dap.md</code> câu hay được hỏi</td></tr>
+              <tr><td><code>hoi-dap.md</code> câu hay được hỏi</td><td></td></tr>
+            </tbody>
+          </table></div>
+          <p>Trợ lý chỉ được đọc thư mục <code>bo-nao</code>, không sửa được gì, không đọc thư mục nào khác trên máy. Trợ lý cũng không tự chuyển tin cho ai, không tạo đơn, không đặt lịch: những việc đó trợ lý hướng dẫn người nhắn liên hệ người phụ trách.</p>
+          <p><code>AGENTS.md</code> có sẵn 12 tình huống trợ lý tự xử lý: người nhắn chào lần đầu, hỏi thông tin có sẵn, không đáp ứng được đúng điều được hỏi, hỏi thông tin chưa có, muốn mua hoặc đặt lịch, phàn nàn, nhắn ngoài giờ, chủ đề ngoài phạm vi, yêu cầu làm trái luật, gửi ảnh hoặc tệp, trả lời trong nhóm, hỏi về một người cụ thể.</p>
+          <p class="callout">Xong Bài 2 khi bạn nhắn một câu chào cho tài khoản Zalo của trợ lý và nhận lại đúng câu chào, đúng xưng hô bạn đã chọn.</p>
         </section>
 
         <section class="lesson" id="bai-3">
-          <h2>Bài 3 · Thử chat riêng qua Codex</h2>
-          <ol>
-            <li>Để Codex chuẩn bị kho thử có một tệp ghi mã do bạn chọn.</li>
-            <li>Từ nick quản lý, nhắn riêng <code>/id</code> cho bot. Codex dùng ID ở cửa sổ chạy bot để thiết lập đúng người được hỏi.</li>
-            <li>Nhắn riêng một câu yêu cầu đọc mã trong tệp mà không đưa mã vào câu hỏi.</li>
-          </ol>
-          <pre><code id="lenh-3">Làm Bài 3 theo mục Thử bot trả lời thật bằng Codex trong BAT-DAU-KET-NOI.md. Dùng kho giả và chỉ cấp quyền cho nick quản lý. Hướng dẫn tôi lấy ID và gửi câu thử. Chỉ đánh dấu đạt khi Zalo trả đúng mã trong tệp rồi dừng chế độ thử.</code></pre>
+          <h2>Bài 3 · Nạp dữ liệu cho trợ lý</h2>
+          <p>Sau Bài 2, trợ lý đã biết cách nói chuyện nhưng chưa có thông tin để trả lời. Bài này đưa vào bảng giá hoặc quy định, điều cấm và tin nhắn mẫu. Phần này cần nhiều tài liệu nên làm riêng, không gộp vào bộ câu hỏi.</p>
+          <pre><code id="lenh-3">Đọc bot-zalo/bo-nao/AGENTS.md rồi làm Bài 3 nạp dữ liệu.</code></pre>
           <button type="button" data-copy="lenh-3">Sao chép</button>
-          <p class="callout">Đạt khi PowerShell báo đang hỏi Codex và tin Zalo trả đúng mã. Sau đó có thể chuyển sang kho đã chọn và dùng mục 4 của hướng dẫn kỹ thuật để mở chat riêng cho người được phép. <a href="docs/huong-dan-pc-codex.md">Đọc hướng dẫn kỹ thuật</a></p>
-          <label class="done"><input type="checkbox" data-check="bai-3"> Đã hoàn thành Bài 3</label>
-          <div class="lesson-nav"><a href="#bai-2">Về Bài 2</a><a href="#bai-4">Sang Bài 4</a></div>
+
+          <h3 id="nap-du-lieu">Tám việc khi nạp</h3>
+          <ol>
+            <li><strong>Đưa tài liệu.</strong> Dán chữ hoặc đưa tệp. Trợ lý cho khách: bảng giá, giới thiệu, cách đặt hàng hoặc đặt lịch, chính sách, câu hay được hỏi. Trợ lý nội bộ: quy định, quy trình, câu nhân viên hay hỏi.</li>
+            <li><strong>Lọc trước khi ghi.</strong> AI tự bỏ giá vốn, giá nhập, chiết khấu cho cộng tác viên, doanh thu, lương từng người, mật khẩu, đường link chỉ dành cho người đã trả tiền, thông tin cá nhân. Thông tin công khai như số tài khoản nhận thanh toán, hotline, địa chỉ thì giữ. AI báo bạn đã bỏ những gì.</li>
+            <li><strong>Ghi vào đúng trang.</strong> AI hỏi ngày áp dụng của bảng giá, quy định. Ưu đãi có thời hạn ghi vào <code>now.md</code> kèm ngày kết thúc.</li>
+            <li><strong>Hỏi lại chỗ dễ hiểu sai.</strong> Ví dụ: hai ưu đãi có được cộng dồn không, miễn phí giao hàng tính trước hay sau khi giảm giá.</li>
+            <li><strong>Soát chỗ còn trống.</strong> AI liệt kê thông tin người nhắn chắc chắn sẽ hỏi mà bạn chưa đưa, như địa chỉ, cách đặt bàn, rồi hỏi bạn có bổ sung luôn không.</li>
+            <li><strong>Điều cấm riêng.</strong> AI hỏi điều trợ lý không được nói hoặc không được hứa. Điều cấm mâu thuẫn với tài liệu thì AI hỏi lại để ghi rõ cách nói.</li>
+            <li><strong>Tin nhắn mẫu.</strong> Dán 2 đến 3 tin bạn từng trả lời mà bạn thấy tốt. AI xoá tên, số điện thoại, bỏ câu trái luật như "đã lên đơn" và câu trợ lý không thể biết như "còn size L", rồi dùng làm mẫu.</li>
+            <li><strong>Giọng nói và độ dài tin nhắn.</strong> AI rút giọng nói và độ dài từ tin nhắn mẫu rồi đọc lại cho bạn duyệt. Không có tin mẫu thì AI hỏi bạn chọn giọng (lịch sự, thân thiện, trang trọng) và độ dài (vừa phải, ngắn gọn, tuỳ câu hỏi).</li>
+          </ol>
+          <p>Về sau có bảng giá mới, chương trình khuyến mãi mới, gửi AI:</p>
+          <pre><code id="lenh-3b">Đọc bot-zalo/bo-nao/AGENTS.md. Cập nhật thông tin này cho trợ lý Chatbot, sửa đè bản cũ: [dán chữ hoặc đưa tệp]</code></pre>
+          <button type="button" data-copy="lenh-3b">Sao chép</button>
+
+          <h3 id="kiem-tra">Nhắn thử 10 câu</h3>
+          <p>Nạp xong, AI soạn 10 câu vào <code>bot-zalo/kiem-tra.md</code>: 6 câu hay được hỏi, 1 câu hỏi thông tin chưa có, 1 câu vi phạm điều cấm riêng, 1 câu hỏi thông tin đã bị lọc, 1 câu hỏi đang nói chuyện với người hay máy. Tệp này để ngoài <code>bo-nao</code> để trợ lý không thấy trước đáp án.</p>
+          <p class="callout">Xong Bài 3 khi bạn dùng tài khoản quản lý nhắn đủ 10 câu và trợ lý trả lời đạt cả 10. Chỉ cho khách nhắn sau bước này.</p>
         </section>
 
         <section class="lesson" id="bai-4">
-          <h2>Bài 4 · Hỏi đáp và theo dõi nhóm</h2>
-          <p>Thêm nick bot vào một nhóm thử. Bắt đầu với một người được hỏi. Dùng <code>/nhom</code> trong chat riêng để xem quyền rồi vào đúng nhóm và @ bot.</p>
-          <p>Nếu dùng báo cáo, thử một việc có người giao và người nhận rõ. Người nhận bàn giao, người giao thả tim đúng tin rồi gửi lời nghiệm thu. So trạng thái và căn cứ trong sổ.</p>
-          <pre><code id="lenh-4">Làm Bài 4 theo mục 5 và 6 ở https://unicorereal.github.io/bot-zalo-pc/docs/huong-dan-pc-codex.md. Hỏi tôi nhóm thử nào và có cần báo cáo hay chỉ hỏi đáp. Giới hạn người được hỏi theo danh sách tôi chọn. Chỉ tôi kiểm bằng /nhom và một câu @ bot. Nếu tôi chọn báo cáo, giúp tôi kiểm một việc giả từ giao đến nghiệm thu.</code></pre>
+          <h2>Bài 4 · Dùng trợ lý trên Zalo</h2>
+          <p>Mỗi lần dùng, bot phải đang chạy trên máy. Mở AI tại thư mục cài và gửi:</p>
+          <pre><code id="lenh-4">Đọc https://unicorereal.github.io/bot-zalo-pc/cai-dat.md mục A rồi mở bot Zalo cho tôi.</code></pre>
           <button type="button" data-copy="lenh-4">Sao chép</button>
-          <p class="callout">Đạt khi bot trả lời trong đúng nhóm với đúng quyền. Nếu đã bật báo cáo, tin bàn giao, tim và lời nghiệm thu được ghi đúng vào sổ. <a href="docs/huong-dan-pc-codex.md">Xem lệnh nhóm và cách kiểm sổ</a></p>
-          <label class="done"><input type="checkbox" data-check="bai-4"> Đã hoàn thành Bài 4</label>
-          <div class="lesson-nav"><a href="#bai-3">Về Bài 3</a><a href="#bai-5">Sang Bài 5</a></div>
+
+          <h3 id="chat-rieng">Chat cá nhân</h3>
+          <p>Nick quản lý (nick đã nhắn thử ở Bài 1) nhắn riêng cho nick bot là hỏi được ngay. Muốn người khác hỏi được trong chat riêng, bạn cấp quyền cho từng người:</p>
+          <ol>
+            <li>Người đó nhắn riêng <code>/id</code> cho bot.</li>
+            <li>Bạn gửi AI câu dưới đây kèm tên người đó.</li>
+            <li>Người đó hỏi thử một câu. Bot trả lời được là xong. Họ thử nhắn <code>/tat</code> thì bot vẫn chạy, vì chỉ nick quản lý điều khiển được bot.</li>
+          </ol>
+          <pre><code id="lenh-4b">Đọc https://unicorereal.github.io/bot-zalo-pc/cai-dat.md mục B. Cấp quyền hỏi bot trong chat riêng cho người vừa nhắn /id. Chỉ cấp cho đúng người đó.</code></pre>
+          <button type="button" data-copy="lenh-4b">Sao chép</button>
+
+          <h3 id="chat-nhom">Chat trong nhóm</h3>
+          <ol>
+            <li>Thêm nick bot vào nhóm Zalo bằng điện thoại. Bot không tự vào nhóm.</li>
+            <li>Từ nick quản lý, nhắn riêng cho bot: <code>/themnhom Tên nhóm</code>. Bot báo đã nối là xong.</li>
+            <li>Trong nhóm, gõ @ rồi chọn đúng nick bot, kèm câu hỏi. Hoặc bấm Trả lời dưới một tin của bot. Bot trả lời ngay dưới tin hỏi.</li>
+          </ol>
+          <p>Lệnh quản lý nhóm, nhắn riêng cho bot từ nick quản lý:</p>
+          <div class="table"><table>
+            <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+            <tbody>
+              <tr><td><code>/nhom</code></td><td>Xem các nhóm đã nối và ai được hỏi</td></tr>
+              <tr><td><code>/tatnhom Tên nhóm</code></td><td>Tạm dừng trả lời ở nhóm đó</td></tr>
+              <tr><td><code>/batnhom Tên nhóm</code></td><td>Bật lại</td></tr>
+              <tr><td><code>/mothanhvien Tên nhóm</code></td><td>Mọi thành viên nhóm hỏi được bot</td></tr>
+              <tr><td><code>/dongthanhvien Tên nhóm</code></td><td>Trở lại chỉ người được cấp quyền mới hỏi được</td></tr>
+            </tbody>
+          </table></div>
+          <p>Muốn chỉ vài người trong nhóm hỏi được, hoặc muốn bot đọc tệp gửi trong nhóm, gửi AI:</p>
+          <pre><code id="lenh-4c">Đọc https://unicorereal.github.io/bot-zalo-pc/cai-dat.md mục C. Cài nhóm [tên nhóm] cho bot: chỉ [tên những người] được hỏi. Hỏi tôi có cần bot đọc tệp trong nhóm không.</code></pre>
+          <button type="button" data-copy="lenh-4c">Sao chép</button>
+          <p class="callout">Xong Bài 4 khi trợ lý trả lời đúng trong chat riêng của một người được cấp quyền, và trả lời đúng khi được @ trong một nhóm thử.</p>
         </section>
 
         <section class="lesson" id="bai-5">
-          <h2>Bài 5 · Đọc tài liệu và Google</h2>
-          <p>Chủ bot gửi một tài liệu mẫu hoặc link được phép chia sẻ. Trong nhóm đã bật đọc tài liệu, @ bot ở tin hỏi hoặc trả lời đúng tin chứa tệp kèm @ bot. Nếu cần Drive hoặc Sheets riêng tư, dùng tài khoản có quyền xem và cấp quyền chỉ đọc theo mục 7.</p>
-          <pre><code id="lenh-5">Làm Bài 5 theo mục 7 ở https://unicorereal.github.io/bot-zalo-pc/docs/huong-dan-pc-codex.md. Bắt đầu với một nguồn mẫu có đáp án biết trước. Chỉ hướng dẫn nối Google nếu tôi chọn, và dừng để tôi tự cấp quyền xem trong trình duyệt. Báo nguồn nào đọc được và phần nào còn thiếu.</code></pre>
+          <span id="bai-6"></span>
+          <h2>Bài 5 · Lưu ý khi vận hành</h2>
+
+          <h3 id="sao-luu">Sao lưu lên GitHub</h3>
+          <p>Bộ não chỉ chứa chữ, nên đưa lên một kho GitHub để riêng (Private). Mất máy vẫn còn bộ não, sang máy mới lấy về trong một lệnh.</p>
+          <pre><code id="lenh-5">Đọc https://unicorereal.github.io/bot-zalo-pc/cai-dat.md mục E rồi đưa bộ não bot lên GitHub cho tôi, kho để Private.</code></pre>
           <button type="button" data-copy="lenh-5">Sao chép</button>
-          <p class="callout">Đạt khi bot trả đúng nội dung kiểm được từ tệp hoặc đúng tab Sheet đã chọn. <a href="docs/huong-dan-pc-codex.md">Xem cách nối Google chỉ đọc</a></p>
-          <label class="done"><input type="checkbox" data-check="bai-5"> Đã hoàn thành Bài 5</label>
-          <div class="lesson-nav"><a href="#bai-4">Về Bài 4</a><a href="#bai-6">Sang Bài 6</a></div>
+          <ul>
+            <li><strong>Chỉ đưa thư mục <code>bo-nao</code> lên GitHub.</strong> Thư mục <code>bot</code> chứa tin nhắn của khách và phiên đăng nhập Zalo, không đưa lên.</li>
+            <li><strong>Dữ liệu chat, lịch nhắc, sổ việc nhóm</strong> sao lưu thành một tệp có mật khẩu, cất ở Google Drive hoặc USB. Gửi AI: "Đọc cai-dat.md mục F rồi sao lưu dữ liệu bot cho tôi."</li>
+            <li>Mỗi lần sửa bộ não xong, nhắc AI đẩy bản mới lên GitHub.</li>
+          </ul>
+
+          <h3 id="nhieu-may">Dùng nhiều máy</h3>
+          <ul>
+            <li><strong>Một nick Zalo chỉ chạy trên một máy tại một thời điểm.</strong> Hai máy cùng chạy một nick sẽ tranh nhau phiên đăng nhập.</li>
+            <li><strong>Chỉ chạy trên Windows.</strong> Phiên Zalo được khoá theo tài khoản Windows, chép sang máy khác không dùng được, nên sang máy mới phải quét QR lại.</li>
+            <li><strong>Nhiều bot, nhiều nick</strong>: mỗi nick một thư mục cài riêng, chạy trên máy nào cũng được.</li>
+            <li><strong>Chuyển máy</strong>: sao lưu ở máy cũ, cài lại ở máy mới bằng câu lệnh Bài 1, rồi lấy bộ não và dữ liệu về.</li>
+          </ul>
+          <pre><code id="lenh-5b">Đọc https://unicorereal.github.io/bot-zalo-pc/cai-dat.md mục G. Tôi đang chuyển bot Zalo sang máy này. Cài lại bot, lấy bộ não từ GitHub và khôi phục dữ liệu từ tệp sao lưu của tôi.</code></pre>
+          <button type="button" data-copy="lenh-5b">Sao chép</button>
+
+          <h3 id="su-co">Khi gặp lỗi</h3>
+          <p>Gặp lỗi thì không cài lại từ đầu. Gửi AI câu dưới đây kèm điều bạn thấy. AI kiểm từng chặng và sửa đúng chỗ.</p>
+          <pre><code id="lenh-5c">Bot Zalo đang gặp: [mô tả điều tôi thấy]. Đọc https://unicorereal.github.io/bot-zalo-pc/cai-dat.md mục Khi gặp lỗi và tệp tien-do.md, kiểm từng chặng rồi sửa. Giữ phiên Zalo và cài đặt đang có.</code></pre>
+          <button type="button" data-copy="lenh-5c">Sao chép</button>
+          <div class="table"><table>
+            <thead><tr><th>Bạn thấy</th><th>Nguyên nhân thường gặp</th><th>AI sẽ làm</th></tr></thead>
+            <tbody>
+              <tr><td>AI báo thiếu Node.js hoặc <code>node</code> không nhận lệnh</td><td>Máy chưa cài phần nền để chạy bot, hoặc bản quá cũ</td><td>Tự cài Node.js bản mới, rồi chạy tiếp</td></tr>
+              <tr><td>Mã QR hết hạn trước khi kịp quét</td><td>QR chỉ sống vài phút</td><td>Tạo QR mới</td></tr>
+              <tr><td>Bot đang chạy bỗng không trả lời, cửa sổ báo mất phiên</td><td>Phiên Zalo hết hạn hoặc nick bot vừa đăng nhập ở nơi khác</td><td>Mở lại bước nối Zalo, bạn quét QR lại. Không cần cài lại</td></tr>
+              <tr><td>Bot nhận tin nhưng không trả lời</td><td>Codex chưa đăng nhập hoặc hết lượt dùng</td><td>Chỉ bạn đăng nhập lại ChatGPT. Hết lượt thì chờ lượt mới</td></tr>
+              <tr><td>Bot trả lời sai hoặc nói "chưa có dữ liệu"</td><td>Bộ não thiếu trang hoặc trang ghi chưa rõ</td><td>Bổ sung đúng trang trong <code>bo-nao</code></td></tr>
+              <tr><td>Một người nhắn mà bot im lặng</td><td>Người đó chưa được cấp quyền</td><td>Cấp quyền theo Bài 4</td></tr>
+              <tr><td>Bot không trả lời sau khi khởi động lại máy</td><td>Bot chưa được mở lại</td><td>Mở bot, hoặc bật tự mở cùng Windows nếu bạn muốn</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3 id="an-toan">Giữ an toàn nick Zalo</h3>
+          <p>Bot nối Zalo qua thư viện mã nguồn mở <code>zca-js</code>. Đây là cách kết nối <strong>không chính thức</strong>, không phải công cụ do Zalo cung cấp. Tác giả thư viện cảnh báo tài khoản dùng nó có thể bị khoá. Vì vậy:</p>
+          <ul>
+            <li>Luôn dùng một nick riêng cho bot, không dùng nick chính hay nick bán hàng chính.</li>
+            <li>Không để bot nhắn hàng loạt cho người lạ.</li>
+            <li>Không gửi tệp phiên, mã QR hay mật khẩu sao lưu cho ai qua chat.</li>
+          </ul>
         </section>
 
-        <section class="lesson" id="bai-6">
-          <h2>Bài 6 · Vận hành và sao lưu</h2>
-          <p>Bot chạy khi máy bật, thức và có mạng. Nếu chọn tự mở, kiểm lại sau khi đăng nhập Windows. Khi sao lưu, giữ mật khẩu và file sao lưu ở nơi riêng. Trước khi chuyển máy, ghi lại tên nhóm, đường dẫn kho và thư mục báo cáo.</p>
-          <pre><code id="lenh-6">Làm Bài 6 theo mục 8 đến 10 ở https://unicorereal.github.io/bot-zalo-pc/docs/huong-dan-pc-codex.md. Chỉ tôi xem tình trạng bot và sao lưu. Nếu tôi chọn tự mở cùng Windows, giúp tôi kiểm đúng chế độ và chỉ tôi kiểm lại sau khi đăng nhập Windows. Lưu phần đã làm và phần đang chờ vào tiến độ.</code></pre>
-          <button type="button" data-copy="lenh-6">Sao chép</button>
-          <p class="callout">Đạt khi biết mở và dừng đúng bot, tìm được nơi sao lưu, và kiểm được chế độ tự mở nếu đã bật. <a href="docs/huong-dan-pc-codex.md">Xem cách sao lưu, chuyển máy và xử lý sự cố</a></p>
-          <label class="done"><input type="checkbox" data-check="bai-6"> Đã hoàn thành Bài 6</label>
-          <div class="lesson-nav"><a href="#bai-5">Về Bài 5</a><a href="#lo-trinh">Về lộ trình</a></div>
-        </section>
-
-        <footer>Dấu hoàn thành được lưu trong trình duyệt này. Tiến độ thực hành và hồ sơ bot nằm trên máy của bạn.</footer>
+        <footer>Bot, bộ não và dữ liệu chat nằm trên máy của bạn. Không có máy chủ trung gian.</footer>
       </article>
     </main>
   </div>
