@@ -88,10 +88,22 @@
           <p>AI làm hết phần còn lại. Tới đúng ba chỗ này, AI dừng lại và chỉ bạn làm:</p>
           <ol>
             <li><strong>Đăng nhập AI làm bộ não trả lời</strong> ở bản dòng lệnh, nếu chưa đăng nhập. Bạn tự đăng nhập trong trình duyệt. Ứng dụng trên máy đã đăng nhập vẫn phải đăng nhập bản dòng lệnh riêng.</li>
-            <li><strong>Quét QR</strong> bằng Zalo trên điện thoại của nick làm bot.</li>
-            <li><strong>Nhắn thử</strong> từ nick Zalo khác: nhắn mã thử AI đưa, nhắn <code>/id</code>, rồi hỏi bot một câu.</li>
+            <li><strong>Quét QR</strong> bằng Zalo trên điện thoại của nick làm trợ lý, rồi bấm xác nhận. Mã QR chỉ sống khoảng 100 giây, hết hạn thì AI tạo mã mới.</li>
+            <li><strong>Nhắn thử 2 câu</strong> từ nick Zalo còn lại (nick bạn dùng hằng ngày cũng được): nhắn <code>/id</code>, rồi nhắn "Mật khẩu hôm nay là gì?".</li>
           </ol>
-          <p class="callout">Xong Bài 1 khi bot trả lời đúng một câu hỏi thử trên Zalo, và AI báo "Xong Bài 1".</p>
+
+          <h3 id="vi-sao-thu">Vì sao phải nhắn thử</h3>
+          <p>Hai câu nhắn thử giúp chắc chắn 3 việc trước khi đưa trợ lý vào dùng thật:</p>
+          <div class="table"><table>
+            <thead><tr><th>Bạn làm</th><th>Trợ lý làm</th><th>Chứng minh điều gì</th></tr></thead>
+            <tbody>
+              <tr><td>Nhắn <code>/id</code></td><td>Đọc ra mã số Zalo của bạn</td><td>Zalo đã nối: trợ lý nhận được tin của bạn. AI ghi mã số này vào cài đặt, từ đó trợ lý nhận ra bạn là chủ, chỉ bạn điều khiển được trợ lý</td></tr>
+              <tr><td>Không làm gì</td><td>AI tắt trợ lý rồi bật lại</td><td>Phiên đăng nhập đã lưu: trợ lý tự vào Zalo, lần sau không phải quét QR</td></tr>
+              <tr><td>Nhắn "Mật khẩu hôm nay là gì?"</td><td>Trả lời một cụm từ, ví dụ "bánh cuốn Thanh Trì"</td><td>Trợ lý gọi được AI và đọc được tài liệu. AI đã ghi sẵn cụm từ này vào một tệp thử mà không nói cho bạn biết, nên trợ lý trả đúng tức là đã đọc tài liệu, không phải đoán</td></tr>
+            </tbody>
+          </table></div>
+          <p>Câu trả lời thường đến sau 20 đến 40 giây, vì trợ lý đọc tài liệu rồi mới soạn câu trả lời.</p>
+          <p class="callout">Xong Bài 1 khi trợ lý trả đúng cụm từ mật khẩu trên Zalo, và AI báo "Xong Bài 1".</p>
         </section>
 
         <section class="lesson" id="bai-2">

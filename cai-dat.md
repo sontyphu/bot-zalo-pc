@@ -110,7 +110,7 @@ Hỏi người học: "Anh/chị muốn trợ lý trả lời bằng AI nào? Th
 
 1. Tìm `codex.exe` theo thứ tự: `(Get-Command codex.exe -ErrorAction SilentlyContinue).Source`, rồi các tệp `codex.exe` trong `%LOCALAPPDATA%\OpenAI\Codex\bin` (nơi ứng dụng Codex cài vào). Không có thì `npm.cmd install -g @openai/codex` rồi tìm lại.
 2. Chạy `codex login status`, cần ra `Logged in using ChatGPT`. Chưa đăng nhập: **dừng chờ người học** gõ `codex login` trong PowerShell và tự đăng nhập ChatGPT.
-3. Đường dẫn dùng cho Bước 7 là đường dẫn `codex.exe`.
+3. Đường dẫn dùng cho Bước 6 là đường dẫn `codex.exe`.
 
 **Chọn Claude, Antigravity hoặc Cursor:** bot chỉ biết gọi Codex, nên cần cài thêm cầu nối. Cầu nối là một chương trình nhỏ đứng ở chỗ của `codex.exe`: bot gọi nó như gọi Codex, nó chuyển câu hỏi sang AI người học chọn rồi trả kết quả về đúng khuôn bot đọc.
 
@@ -149,34 +149,49 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\cau-noi\cai-cau-noi.ps1 -A
 ```
 
    Tệp này dịch `cau-noi.exe` bằng trình dịch có sẵn trong Windows, ghi `cau-noi.json`, rồi tự kiểm. Đạt khi in ra `Da cai cau noi`.
-4. Đường dẫn dùng cho Bước 7 là đường dẫn tuyệt đối của `bot-zalo\cau-noi\cau-noi.exe`.
+4. Đường dẫn dùng cho Bước 6 là đường dẫn tuyệt đối của `bot-zalo\cau-noi\cau-noi.exe`.
 
-Ghi vào tiến độ: AI đã chọn và đường dẫn dùng cho Bước 7.
+Ghi vào tiến độ: AI đã chọn và đường dẫn dùng cho Bước 6.
 
-## Bước 6. Nối Zalo
+## Bước 6. Nối Zalo và thử trả lời
 
-Trong `bot-zalo/bot` chạy `npm.cmd run ket-noi`.
+Bước này làm 3 phép thử, mỗi phép chứng minh một việc. Trước khi bắt đầu, nói với người học: "Mình sẽ cho bạn nhắn thử 2 câu để chắc 3 việc: Zalo đã nối, trợ lý nhận ra bạn là chủ, và trợ lý đọc được tài liệu."
 
-1. Cửa sổ hiện QR hoặc địa chỉ ảnh QR. Mở cho người học xem. **Dừng chờ**: người học dùng Zalo trên điện thoại của nick làm bot, quét QR.
-2. Cửa sổ báo đã kết nối và hiện một mã bắt đầu bằng `/thu-`. **Dừng chờ**: người học dùng nick Zalo khác nhắn riêng đúng mã đó cho nick bot.
-3. Đạt khi Zalo trả "Đã nhận tin thử. Kết nối Zalo OK." và cửa sổ báo Đạt. Lệnh tự dừng.
-4. Chạy lại `npm.cmd run ket-noi -- --khong-qr` để chứng minh phiên đã lưu. Người học nhắn mã mới. Đạt thì sang bước 7.
-5. Lấy tên hiển thị của nick bot: cửa sổ bot có in tên tài khoản vừa đăng nhập thì ghi lại. Không in thì hỏi người học đúng một câu: "Tài khoản Zalo dùng làm trợ lý đang để tên hiển thị là gì?" Tên này là tên trợ lý ở Bài 2.
+| Phép thử | Người học làm | Chứng minh điều gì |
+|---|---|---|
+| 1. Quét QR, nhắn `/id` | Quét QR bằng nick làm trợ lý, rồi từ nick quản lý nhắn `/id` | Zalo đã nối: trợ lý nhận được tin và đọc ra mã số của nick quản lý |
+| 2. Mở lại không cần QR | Không làm gì | Phiên đăng nhập đã lưu, lần sau bật trợ lý không phải quét lại |
+| 3. Hỏi câu mật khẩu | Nhắn "Mật khẩu hôm nay là gì?" | Trợ lý gọi được AI và đọc được tài liệu: câu trả lời nằm trong tệp thử, AI không tự đoán ra được |
+
+**Chuẩn bị bộ não thử.** Trong `bot-zalo/bo-nao` tạo 3 tệp:
+
+- `AGENTS.md`: "Bộ não thử. Chỉ dùng tài liệu trong thư mục này, trả lời ngắn bằng tiếng Việt, chữ trơn, không nhắc tên tệp."
+- `index.md`: tiêu đề `# Bộ não thử` và một dòng `- [[ma-thu]]`.
+- `ma-thu.md`: "Mật khẩu hôm nay là: " kèm một cụm từ dễ đọc bạn tự chọn, ví dụ "bánh cuốn Thanh Trì". Không nói cụm từ này cho người học.
+
+**Chuẩn bị cài đặt.** Trong `bot-zalo/bot`, chép `codex-project.example.json` thành `codex-project.json`. Điền: `primary` là `true`, `enabled` là `false`, `workspace` là đường dẫn tuyệt đối của `bot-zalo/bo-nao`, `executable` là đường dẫn ghi ở Bước 5 (`codex.exe` hoặc `cau-noi.exe`), giữ `backend` là `bo-doc`, `audience` là `owner`, xoá trường `model`.
+
+**Phép thử 1: quét QR và nhắn `/id`.**
+
+1. Chạy `npm.cmd run thu-codex` trong `bot-zalo/bot`, ở chế độ chạy nền, rồi đọc cửa sổ bot.
+2. Chưa có phiên Zalo thì cửa sổ in "Mở trang QR đăng nhập: http://127.0.0.1:.../". Mở địa chỉ đó cho người học. **Dừng chờ**: người học mở Zalo trên điện thoại của nick làm trợ lý, quét QR, bấm xác nhận. QR chỉ sống khoảng 100 giây; hết hạn thì cửa sổ báo "QR hết hạn", chạy lại lệnh để có QR mới. Cửa sổ không in trang QR thì dùng `npm.cmd run ket-noi` để quét, xong quay lại mục này.
+3. Cửa sổ in "Đã lưu phiên đăng nhập" và "Đã kết nối Zalo". **Dừng chờ**: người học dùng nick quản lý (nick Zalo khác, nick người học dùng hằng ngày cũng được) nhắn riêng `/id` cho nick trợ lý.
+4. Cửa sổ in dòng `ID Zalo của "<tên>": <dãy số>`. Đạt phép thử 1.
+5. Hỏi người học đúng một câu: "Tài khoản Zalo dùng làm trợ lý đang để tên hiển thị là gì?" Tên này là tên trợ lý ở Bài 2.
+
+**Phép thử 2: mở lại không cần QR.**
+
+6. Dừng tiến trình bot. Điền dãy số ID vào `ownerId` trong `codex-project.json` và vào `quanLy[0].id` trong `config-nang-cao.json`. Đặt `enabled` là `true`.
+7. Chạy lại `npm.cmd run thu-codex`. Đạt khi cửa sổ in "Đã kết nối Zalo" mà không mở trang QR.
+
+**Phép thử 3: hỏi câu mật khẩu.**
+
+8. **Dừng chờ**: người học dùng nick quản lý nhắn riêng "Mật khẩu hôm nay là gì?". Cửa sổ in "Đang hỏi Codex bằng phiên ChatGPT trên máy" rồi "Đã gửi một tin vào chat riêng". Dòng chữ "Codex" này cố định trong bộ chạy, dùng cầu nối thì AI thật sự được gọi là AI đã chọn ở Bước 5.
+9. Đạt khi trợ lý trả đúng cụm từ trong `ma-thu.md`, thường sau 20 đến 40 giây. Dừng tiến trình bot.
 
 Trong lúc thử, không chạy bot khác bằng cùng nick.
 
-## Bước 7. Thử bot trả lời bằng bộ não thử
-
-1. Trong `bot-zalo/bo-nao` tạo 3 tệp thử:
-   - `AGENTS.md`: "Bộ não thử. Chỉ dùng tài liệu trong thư mục này, trả lời ngắn bằng tiếng Việt."
-   - `index.md`: tiêu đề `# Bộ não thử` và một dòng `- [[ma-thu]]`.
-   - `ma-thu.md`: "Mã bàn giao: " kèm một mã bạn tự đặt, dạng `CAM-XANH-831`. Không nói mã này cho người học.
-2. Trong `bot-zalo/bot`, chép `codex-project.example.json` thành `codex-project.json`. Điền: `primary` là `true`, `enabled` là `false`, `workspace` là đường dẫn tuyệt đối của `bot-zalo/bo-nao`, `executable` là đường dẫn ghi ở Bước 5 (`codex.exe` hoặc `cau-noi.exe`), giữ `backend` là `bo-doc`, `audience` là `owner`. Bỏ trường `model` để dùng mẫu mặc định của Codex trên máy.
-3. Chạy `npm.cmd run thu-codex` ở chế độ chạy nền. Khi báo đã kết nối, **dừng chờ**: người học dùng nick quản lý (nick đã nhắn thử ở Bước 6) nhắn riêng `/id` cho nick bot. Đọc dãy ID ở cửa sổ bot.
-4. Dừng tiến trình bot. Điền ID đó vào `ownerId` trong `codex-project.json` và `quanLy[0].id` trong `config-nang-cao.json`. Đặt `enabled` là `true`.
-5. Chạy lại `npm.cmd run thu-codex`. **Dừng chờ**: người học nhắn riêng "Đọc tài liệu thử và cho tôi biết mã bàn giao." Đạt khi bot trả đúng mã trong `ma-thu.md`. Dừng tiến trình bot.
-
-## Bước 8. Bàn giao
+## Bước 7. Bàn giao
 
 Ghi tiến độ: đường dẫn `bot-zalo`, phiên bản `0.1.0-pc-codex.preview.48`, AI làm bộ não trả lời và đường dẫn ghi ở Bước 5, ID quản lý, một dòng riêng "Tên Zalo của trợ lý: [tên hiển thị]", kết quả 3 phép thử (Zalo, phiên đã lưu, trả lời bằng AI đã chọn).
 
