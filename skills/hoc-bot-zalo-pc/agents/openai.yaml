@@ -1,4 +1,0 @@
-interface:
-  display_name: "Học bot Zalo PC"
-  short_description: "Cài và dùng bot Zalo PC theo từng bài với AI"
-  default_prompt: "Dùng $hoc-bot-zalo-pc để đọc tiến độ và hướng dẫn tôi bước tiếp theo."
