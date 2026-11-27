@@ -77,12 +77,16 @@ function tachJson(chu) {
 
 const LOI_DAN = 'Ban la bo soan JSON cho mot tro ly tra loi tin nhan Zalo. Ban khong co cong cu nao. ' +
   'Doc ky du lieu dau vao, lam dung chi dan trong do, va chi tra ve DUY NHAT mot doi tuong JSON dung khuon (schema) duoc dua, ' +
-  'khong them chu nao khac, khong boc trong dau ```.';
+  'khong them chu nao khac, khong boc trong dau ```. ' +
+  'Khong bao gio nhac toi thong tin cua may hay tai khoan dang chay ban (email, ten tai khoan, ngay gio he thong, duong dan).';
 
 // Moi AI mot cach goi. Moi cach deu tat cong cu hoac chay trong thu muc tam rong.
 const AI = {
   async claude(c, loiNhac, schema, thoiGianMs) {
-    const thamSo = ['-p', '--output-format', 'json', '--tools', '', '--system-prompt', LOI_DAN,
+    // --tools "" tat cong cu co san; --strict-mcp-config khong nap ket noi MCP nao;
+    // --setting-sources "" khong nap cai dat, hook, luat rieng cua may.
+    const thamSo = ['-p', '--output-format', 'json', '--tools', '', '--strict-mcp-config',
+      '--setting-sources', '', '--disable-slash-commands', '--system-prompt', LOI_DAN,
       '--json-schema', JSON.stringify(schema)];
     if (c.model) thamSo.push('--model', c.model);
     const k = await chay(c.exe, thamSo, loiNhac, thoiGianMs);

@@ -130,7 +130,7 @@ $ErrorActionPreference = 'Stop'
 $dich = Join-Path (Get-Location).Path 'cau-noi'
 [IO.Directory]::CreateDirectory($dich) | Out-Null
 $tep = @{
-  'cau-noi.mjs'     = 'c168ecd7baace55bafa0d49943f6d8eb52ba6f8e29de37f3909c260aba3f7553'
+  'cau-noi.mjs'     = 'c9f19223ed71cfedae542e18e6c05c0b7d82cbd67eb807b85877bd63f7f73a31'
   'cau-noi.cs'      = 'b496fc4599a5feeb0793137231b3020edba3ffebf3c1ba1162c5c1658a36f9a3'
   'cai-cau-noi.ps1' = 'd531eef47c7ce8843db6e5192e386dc26cf7f7fe75d4ba046068fcd0f141cc0b'
 }
