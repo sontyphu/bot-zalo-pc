@@ -50,7 +50,7 @@
             <div class="table"><table>
               <thead><tr><th>Bài</th><th>Bạn gửi AI</th><th>Bạn tự làm</th><th>Xong khi</th></tr></thead>
               <tbody>
-                <tr><td>1. Cài đặt</td><td>Câu lệnh cài trong Bài 1</td><td>Đăng nhập ChatGPT, quét QR bằng nick Zalo của trợ lý, nhắn thử từ nick khác</td><td>Trợ lý trả lời đúng câu thử trên Zalo</td></tr>
+                <tr><td>1. Cài đặt</td><td>Câu lệnh cài trong Bài 1</td><td>Đăng nhập AI làm bộ não trả lời, quét QR bằng nick Zalo của trợ lý, nhắn thử từ nick khác</td><td>Trợ lý trả lời đúng câu thử trên Zalo</td></tr>
                 <tr><td>2. File GỐC</td><td>Câu lệnh đọc file GỐC</td><td>Trả lời 5 câu, duyệt câu chào và tin mẫu</td><td>Trợ lý chào đúng xưng hô bạn chọn</td></tr>
                 <tr><td>3. Nạp dữ liệu</td><td>"Đọc bot-zalo/bo-nao/AGENTS.md rồi làm Bài 3 nạp dữ liệu."</td><td>Đưa tài liệu, điều cấm, tin nhắn mẫu; nhắn thử 10 câu</td><td>Trợ lý trả lời đạt cả 10 câu</td></tr>
                 <tr><td>4. Dùng trợ lý</td><td>Câu lệnh mở trợ lý, cấp quyền, cài nhóm</td><td>Thêm nick trợ lý vào nhóm, nhắn <code>/themnhom</code></td><td>Trợ lý trả lời đúng trong chat riêng và trong nhóm</td></tr>
@@ -71,8 +71,8 @@
             <thead><tr><th>Cần có</th><th>Vì sao</th></tr></thead>
             <tbody>
               <tr><td>Máy tính Windows, có mạng</td><td>Bot chạy ngay trên máy này. Máy tắt hoặc ngủ thì bot ngừng trả lời.</td></tr>
-              <tr><td>Một AI chạy trên máy: Claude Code, Codex, Antigravity hoặc Cursor</td><td>AI này làm hộ bạn toàn bộ phần cài đặt.</td></tr>
-              <tr><td>Một tài khoản ChatGPT</td><td>Bot dùng Codex của ChatGPT để soạn câu trả lời. Bạn dùng AI nào để cài thì bot vẫn cần tài khoản này.</td></tr>
+              <tr><td>Một AI chạy trên máy: Claude Code, Codex, Antigravity hoặc Cursor</td><td>AI này làm hộ bạn toàn bộ phần cài đặt, và cũng là bộ não soạn câu trả lời cho trợ lý.</td></tr>
+              <tr><td>Tài khoản của AI đó (Claude, ChatGPT, Google hoặc Cursor), dùng được bản dòng lệnh</td><td>Trợ lý gọi AI này để soạn từng câu trả lời. AI nào cũng được: với Claude, Antigravity, Cursor, AI cài đặt sẽ cài thêm một cầu nối nhỏ.</td></tr>
               <tr><td>Một nick Zalo riêng cho bot, kèm điện thoại đăng nhập nick đó</td><td>Bot nói chuyện bằng nick này. Không dùng nick chính của bạn.</td></tr>
               <tr><td>Một nick Zalo khác</td><td>Để nhắn thử cho bot và làm nick quản lý bot.</td></tr>
             </tbody>
@@ -87,7 +87,7 @@
           <h3 id="ba-viec">Ba việc bạn tự làm</h3>
           <p>AI làm hết phần còn lại. Tới đúng ba chỗ này, AI dừng lại và chỉ bạn làm:</p>
           <ol>
-            <li><strong>Đăng nhập ChatGPT cho Codex</strong>, nếu máy chưa đăng nhập. Bạn tự đăng nhập trong trình duyệt.</li>
+            <li><strong>Đăng nhập AI làm bộ não trả lời</strong> ở bản dòng lệnh, nếu chưa đăng nhập. Bạn tự đăng nhập trong trình duyệt. Ứng dụng trên máy đã đăng nhập vẫn phải đăng nhập bản dòng lệnh riêng.</li>
             <li><strong>Quét QR</strong> bằng Zalo trên điện thoại của nick làm bot.</li>
             <li><strong>Nhắn thử</strong> từ nick Zalo khác: nhắn mã thử AI đưa, nhắn <code>/id</code>, rồi hỏi bot một câu.</li>
           </ol>
@@ -242,7 +242,7 @@
               <tr><td>AI báo thiếu Node.js hoặc <code>node</code> không nhận lệnh</td><td>Máy chưa cài phần nền để chạy bot, hoặc bản quá cũ</td><td>Tự cài Node.js bản mới, rồi chạy tiếp</td></tr>
               <tr><td>Mã QR hết hạn trước khi kịp quét</td><td>QR chỉ sống vài phút</td><td>Tạo QR mới</td></tr>
               <tr><td>Bot đang chạy bỗng không trả lời, cửa sổ báo mất phiên</td><td>Phiên Zalo hết hạn hoặc nick bot vừa đăng nhập ở nơi khác</td><td>Mở lại bước nối Zalo, bạn quét QR lại. Không cần cài lại</td></tr>
-              <tr><td>Bot nhận tin nhưng không trả lời</td><td>Codex chưa đăng nhập hoặc hết lượt dùng</td><td>Chỉ bạn đăng nhập lại ChatGPT. Hết lượt thì chờ lượt mới</td></tr>
+              <tr><td>Bot nhận tin nhưng không trả lời</td><td>AI làm bộ não chưa đăng nhập hoặc hết lượt dùng</td><td>Chỉ bạn đăng nhập lại AI đó. Hết lượt thì chờ lượt mới</td></tr>
               <tr><td>Bot trả lời sai hoặc nói "chưa có dữ liệu"</td><td>Bộ não thiếu trang hoặc trang ghi chưa rõ</td><td>Bổ sung đúng trang trong <code>bo-nao</code></td></tr>
               <tr><td>Một người nhắn mà bot im lặng</td><td>Người đó chưa được cấp quyền</td><td>Cấp quyền theo Bài 4</td></tr>
               <tr><td>Bot không trả lời sau khi khởi động lại máy</td><td>Bot chưa được mở lại</td><td>Mở bot, hoặc bật tự mở cùng Windows nếu bạn muốn</td></tr>

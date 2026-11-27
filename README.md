@@ -1,6 +1,6 @@
 # Trang học Bot Zalo PC
 
-Trang học cài bot Zalo trả lời bằng AI trên máy Windows. Học viên dùng AI nào cũng cài được (Claude Code, Codex, Antigravity, Cursor). Bot trả lời bằng Codex đăng nhập tài khoản ChatGPT.
+Trang học cài bot Zalo trả lời bằng AI trên máy Windows. Học viên dùng AI nào cũng cài được (Claude Code, Codex, Antigravity, Cursor). Bộ não trả lời dùng được Codex trực tiếp, hoặc Claude Code, Antigravity, Cursor qua cầu nối trong thư mục `cau-noi/`.
 
 ## Ba tệp chính
 
