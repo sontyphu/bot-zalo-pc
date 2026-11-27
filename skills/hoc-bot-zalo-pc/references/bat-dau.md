@@ -10,7 +10,7 @@ Dựng bot trả lời Zalo trên máy Windows của bạn, cùng AI hướng d�
 
 ## Câu gửi AI hoặc câu thử
 ```text
-Cài skill hoc-bot-zalo-pc từ https://github.com/unicorereal/bot-zalo-pc/tree/main/skills/hoc-bot-zalo-pc. Dùng skill-installer nếu có. Chỉ cài phần hướng dẫn, chưa chạy bot hoặc đăng nhập Zalo. Nếu skill đã có thì kiểm đúng bản, không cài đè.
+Cài skill hoc-bot-zalo-pc từ https://github.com/sontyphu/bot-zalo-pc/tree/main/skills/hoc-bot-zalo-pc. Dùng skill-installer nếu có. Chỉ cài phần hướng dẫn, chưa chạy bot hoặc đăng nhập Zalo. Nếu skill đã có thì kiểm đúng bản, không cài đè.
 ```
 
 ## Dấu hiệu đạt

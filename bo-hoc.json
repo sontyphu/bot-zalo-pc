@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "courseVersion": "0.1.0-course.preview.1",
   "codeVersion": "0.1.0-advanced.preview.39",
-  "repository": "https://github.com/unicorereal/bot-zalo-pc",
-  "site": "https://unicorereal.github.io/bot-zalo-pc/",
+  "repository": "https://github.com/sontyphu/bot-zalo-pc",
+  "site": "https://sontyphu.github.io/bot-zalo-pc/",
   "publicationStatus": "prepared-not-published",
   "model": "gpt-6-luna",
   "runtime": {

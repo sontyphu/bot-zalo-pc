@@ -16,4 +16,4 @@ Thay tệp zip thì sửa cùng lúc 3 chỗ trong `cai-dat.md`, Bước 3: đ�
 
 ## Đưa trang lên GitHub Pages
 
-Repo [unicorereal/bot-zalo-pc](https://github.com/unicorereal/bot-zalo-pc), Settings, Pages, Deploy from a branch, main, /(root). Sau khi đẩy, mở `https://unicorereal.github.io/bot-zalo-pc/cai-dat.md` để kiểm tệp đã lên.
+Repo [sontyphu/bot-zalo-pc](https://github.com/sontyphu/bot-zalo-pc), Settings, Pages, Deploy from a branch, main, /(root). Sau khi đẩy, mở `https://sontyphu.github.io/bot-zalo-pc/cai-dat.md` để kiểm tệp đã lên.

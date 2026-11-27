@@ -10,8 +10,8 @@ Chép file này vào một thư mục mới, mở thư mục bằng Codex hoặc
 Đọc KHOI-TAO-BOT-ZALO-PC.md và giúp tôi bắt đầu. Hỏi lần lượt 3 câu, rồi tạo thư mục và lưu tiến độ. Chưa cài hoặc đăng nhập Zalo trước khi tôi làm đến bài tương ứng.
 ```
 
-Các bài tiếp theo ở trang học: https://unicorereal.github.io/bot-zalo-pc/
-Skill học viên: https://github.com/unicorereal/bot-zalo-pc/tree/main/skills/hoc-bot-zalo-pc
+Các bài tiếp theo ở trang học: https://sontyphu.github.io/bot-zalo-pc/
+Skill học viên: https://github.com/sontyphu/bot-zalo-pc/tree/main/skills/hoc-bot-zalo-pc
 File này chỉ khởi tạo. Bộ chạy tải ở Bài 2, không nằm trong file này.
 
 ## AI đọc phần này

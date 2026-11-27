@@ -9,7 +9,7 @@ File này cài những điều cơ bản cho trợ lý Chatbot trên Zalo của 
 Mở AI tại đúng thư mục bạn đã mở ở Bài 1 (thư mục có chứa `bot-zalo`) rồi gửi đúng câu:
 
 ```text
-Đọc https://unicorereal.github.io/bot-zalo-pc/goc-bot-zalo.md, lưu thành bot-zalo/bo-nao/AGENTS.md rồi cài đặt giúp tôi.
+Đọc https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md, lưu thành bot-zalo/bo-nao/AGENTS.md rồi cài đặt giúp tôi.
 ```
 
 AI sẽ hỏi bạn 5 câu. Giọng nói, độ dài tin nhắn, bảng giá, quy định và điều cấm bạn cài ở Bài 3.
@@ -108,7 +108,7 @@ Rồi hỏi "Người phụ trách làm việc vào giờ nào, ngày nào?". Ch
 7. **Ghi cài đặt**: trong `bot-zalo/bot/config-nang-cao.json` ghi tên trợ lý vào `botName`, thay danh sách `tenGoiBot` bằng tên trợ lý, thêm cách trợ lý tự xưng nếu đó là một tên riêng (ví dụ "Phòng Nhân sự"), ghi một câu tả vai trò theo Câu 1 vào `roleDescription`. Giữ nguyên các trường khác. Đọc lại tệp để chắc tệp vẫn đúng định dạng.
 8. **Xoá phần khởi tạo**: từ dòng mốc đầu tới hết dòng mốc thứ hai. Phần bên dưới giữ nguyên từng chữ. Kiểm lại: không còn dòng mốc, không còn dấu `<??>`.
 9. **Ghi tiến độ**: thêm một dòng vào `bot-zalo/tien-do.md`: ngày dd/MM/yyyy, xong Bài 2.
-10. **Mở lại trợ lý** để nhận cài đặt mới: dừng tiến trình trợ lý đang chạy (nếu có) rồi chạy `npm.cmd start` trong `bot-zalo/bot`. Không tự làm được thì chỉ chủ trợ lý gửi AI câu: "Đọc https://unicorereal.github.io/bot-zalo-pc/cai-dat.md mục A rồi mở lại bot Zalo cho tôi."
+10. **Mở lại trợ lý** để nhận cài đặt mới: dừng tiến trình trợ lý đang chạy (nếu có) rồi chạy `npm.cmd start` trong `bot-zalo/bot`. Không tự làm được thì chỉ chủ trợ lý gửi AI câu: "Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục A rồi mở lại bot Zalo cho tôi."
 11. **Báo**: "Đã cài xong. Anh/chị dùng tài khoản Zalo đã nhắn thử ở Bài 1, nhắn một câu chào cho trợ lý để xem trợ lý trả lời. Bước tiếp theo là Bài 3: cài giọng nói và nạp thông tin để trợ lý trả lời được câu hỏi thật."
 
 <!-- KHỞI TẠO: KẾT THÚC -->

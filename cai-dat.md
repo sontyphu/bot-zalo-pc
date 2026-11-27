@@ -1,6 +1,6 @@
 # Cài bot Zalo PC - lệnh cài cho AI
 
-> Tệp này dành cho AI. Người học chỉ gửi cho AI một câu: "Đọc https://unicorereal.github.io/bot-zalo-pc/cai-dat.md rồi cài bot Zalo cho tôi trong thư mục đang mở." Trang học: https://unicorereal.github.io/bot-zalo-pc/
+> Tệp này dành cho AI. Người học chỉ gửi cho AI một câu: "Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md rồi cài bot Zalo cho tôi trong thư mục đang mở." Trang học: https://sontyphu.github.io/bot-zalo-pc/
 
 ## Bạn là AI đang cài bot
 
@@ -62,7 +62,7 @@ if (Test-Path -LiteralPath $destination) { throw 'Đã có thư mục bot. Kiể
 $work = Join-Path $project ('.lay-bo-chay-' + [guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($work) | Out-Null
 $archive = Join-Path $work 'bo-chay.zip'
-$url = 'https://unicorereal.github.io/bot-zalo-pc/downloads/bot-zalo-pc-codex-quyen-thanh-vien.zip'
+$url = 'https://sontyphu.github.io/bot-zalo-pc/downloads/bot-zalo-pc-codex-quyen-thanh-vien.zip'
 $sha256 = 'f14f7377a0ea5f021e4eb087b3f960b874b6094edc8653ba75b2a8966a688028'
 Invoke-WebRequest -Uri $url -OutFile $archive -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 60
 $hasher = [Security.Cryptography.SHA256]::Create()
@@ -136,7 +136,7 @@ $tep = @{
 }
 foreach ($ten in $tep.Keys) {
   $ra = Join-Path $dich $ten
-  Invoke-WebRequest -Uri "https://unicorereal.github.io/bot-zalo-pc/cau-noi/$ten" -OutFile $ra -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 60
+  Invoke-WebRequest -Uri "https://sontyphu.github.io/bot-zalo-pc/cau-noi/$ten" -OutFile $ra -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 60
   if ((Get-FileHash -LiteralPath $ra -Algorithm SHA256).Hash -ne $tep[$ten]) { throw "Mã kiểm $ten không khớp. Dừng." }
 }
 ```
@@ -195,7 +195,7 @@ Trong lúc thử, không chạy bot khác bằng cùng nick.
 
 Ghi tiến độ: đường dẫn `bot-zalo`, phiên bản `0.1.0-pc-codex.preview.48`, AI làm bộ não trả lời và đường dẫn ghi ở Bước 5, ID quản lý, một dòng riêng "Tên Zalo của trợ lý: [tên hiển thị]", kết quả 3 phép thử (Zalo, phiên đã lưu, trả lời bằng AI đã chọn).
 
-Báo người học đúng câu: "Xong Bài 1. Bot đã chạy được trên Zalo. Sang Bài 2 để cài cách giao tiếp cho trợ lý Chatbot: https://unicorereal.github.io/bot-zalo-pc/#bai-2"
+Báo người học đúng câu: "Xong Bài 1. Bot đã chạy được trên Zalo. Sang Bài 2 để cài cách giao tiếp cho trợ lý Chatbot: https://sontyphu.github.io/bot-zalo-pc/#bai-2"
 
 ## Phần dùng sau khi cài
 
