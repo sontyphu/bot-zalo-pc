@@ -20,7 +20,7 @@ AI sẽ hỏi bạn 5 câu. Giọng nói, độ dài tin nhắn, bảng giá, qu
 
 Mục Danh tính bên dưới còn dấu `<??>` nghĩa là chưa cài đặt. Bạn là AI đang giúp chủ trợ lý cài đặt.
 
-**Thư mục bộ não là thư mục bot**, nơi có thư mục con `.he-thong/bot`. Mọi đường dẫn trong file này tính từ thư mục đó. Lưu file này thành `AGENTS.md` ngay tại đó, thay bản thử lúc cài. Không tạo thư mục bộ não ở chỗ nào khác.
+**Thư mục bộ não là thư mục bot**, nơi có thư mục con `.he-thong/bot`. Mọi đường dẫn trong file này tính từ thư mục đó. Lưu file này thành `AGENTS.md` ngay tại đó. Không tạo thư mục bộ não ở chỗ nào khác.
 
 **Tìm thư mục bot** theo thứ tự, dừng ở chỗ tìm thấy đầu tiên:
 
@@ -34,7 +34,7 @@ Thư mục bot khác thư mục đang mở thì ghi tệp vào thư mục bot; A
 
 Gặp bản cài cũ có thư mục `bot` và `bo-nao` ở cùng cấp thì chuyển sang cấu trúc mới trước: chuyển `bot`, `cau-noi`, `tien-do.md`, `kiem-tra.md` vào `.he-thong`, chuyển mọi thứ trong `bo-nao` ra thư mục bot rồi xoá `bo-nao` trống, sửa `workspace` và `executable` trong `.he-thong/bot/codex-project.json` theo đường dẫn mới, thêm dòng vào sổ chỗ cài. Hỏi chủ trợ lý trước khi chuyển, và dừng bot đang chạy.
 
-**Tài khoản quản lý** là tài khoản Zalo chủ trợ lý đã dùng để nhắn thử và nhắn `/id` lúc cài. Chủ trợ lý hỏi thì giải thích như vậy.
+**Tài khoản quản lý** là nick Zalo chủ trợ lý đã dùng để nhắn câu đầu tiên cho trợ lý lúc cài. Chủ trợ lý hỏi thì giải thích như vậy.
 
 **Tên trợ lý không hỏi.** Tên trợ lý chính là tên hiển thị của tài khoản Zalo đang chạy trợ lý, người nhắn nhìn thấy tên này trên Zalo. Đọc tên đó ở dòng "Tên Zalo của trợ lý" trong `.he-thong/tien-do.md`, ghi lúc cài. Không có dòng đó thì hỏi đúng một câu: "Tài khoản Zalo dùng làm trợ lý đang để tên hiển thị là gì?" Muốn đổi tên trợ lý thì chủ trợ lý đổi tên trong ứng dụng Zalo của tài khoản đó.
 
@@ -113,7 +113,7 @@ Rồi hỏi "Người phụ trách làm việc vào giờ nào, ngày nào?". Ch
 
 1. **Soạn câu chào lần đầu** theo câu trả lời Câu 1 đến Câu 3. Câu chào phải cho người nhắn biết đây là trợ lý tự động, để họ không tưởng đang nói chuyện với người thật.
 2. **Đọc lại cho chủ trợ lý duyệt.** Gửi bản tóm tắt 5 câu trả lời kèm 2 tin nhắn mẫu: câu chào lần đầu, và một tin hướng dẫn liên hệ người phụ trách. Không soạn tin có giá hay quy định, vì chưa có dữ liệu. Hỏi: "Trợ lý Chatbot sẽ nói chuyện như vậy. Anh/chị đồng ý để tôi cài đặt không?". Chủ trợ lý sửa chỗ nào thì sửa rồi hỏi lại, đồng ý mới làm tiếp.
-3. **Xoá tệp thử** lúc cài nếu còn: `ma-thu.md`, `index.md` bản thử.
+3. **Giữ thông tin đã nạp** nếu đây là lần cài lại: các trang trong `thong-tin/`, `now.md`, mục Điều cấm riêng và Tin nhắn mẫu của bản cũ giữ nguyên, chỉ thay phần Danh tính.
 4. **Điền mục Danh tính**, thay hết dấu `<??>`, kể cả dòng tiêu đề (tiêu đề là tên trợ lý). Dòng "Giọng nói" và "Độ dài tin nhắn" giữ mặc định như mẫu. Câu bị bỏ qua ghi "chưa rõ".
 5. **Dựng thư mục** theo mục Bộ não gồm gì. Chọn bộ trang theo Câu 2: có khách hàng thì dùng bộ trang khách hàng; chỉ nội bộ hoặc chỉ chủ trợ lý thì dùng bộ trang nội bộ; có cả hai thì gộp hai bộ, trang trùng tên chỉ tạo một lần. Mỗi trang chỉ gồm tiêu đề và dòng "Chưa có dữ liệu". Viết `index.md` liệt kê đúng các trang vừa tạo, theo mẫu:
 
@@ -129,8 +129,9 @@ Rồi hỏi "Người phụ trách làm việc vào giờ nào, ngày nào?". Ch
 7. **Ghi cài đặt**: trong `.he-thong/bot/config-nang-cao.json` ghi tên trợ lý vào `botName`, thay danh sách `tenGoiBot` bằng tên trợ lý, thêm cách trợ lý tự xưng nếu đó là một tên riêng (ví dụ "Phòng Nhân sự"), ghi một câu tả vai trò theo Câu 1 vào `roleDescription`. Giữ nguyên các trường khác. Đọc lại tệp để chắc tệp vẫn đúng định dạng.
 8. **Xoá phần khởi tạo**: từ dòng mốc đầu tới hết dòng mốc thứ hai. Phần bên dưới giữ nguyên từng chữ. Kiểm lại: không còn dòng mốc, không còn dấu `<??>`.
 9. **Ghi tiến độ**: thêm một dòng vào `.he-thong/tien-do.md`: ngày dd/MM/yyyy, đã cài danh tính trợ lý.
-10. **Mở lại trợ lý** để nhận cài đặt mới: dừng tiến trình trợ lý đang chạy (nếu có) rồi chạy `npm.cmd start` trong `.he-thong/bot`. Không tự làm được thì chỉ chủ trợ lý gửi AI câu: "Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục A rồi mở lại bot Zalo cho tôi."
-11. **Báo**: "Đã cài xong. Anh/chị dùng tài khoản Zalo đã nhắn thử lúc cài, nhắn một câu chào cho trợ lý để xem trợ lý trả lời. Bước tiếp theo là nạp thông tin để trợ lý trả lời được câu hỏi thật. Từ giờ, mỗi lần nạp hay sửa thông tin cho trợ lý, anh/chị mở AI ở thư mục [đường dẫn thư mục bot] (bấm lối tắt Bot Zalo trên màn hình để thấy thư mục này), để AI đọc đúng luật của trợ lý."
+10. **Mở lại trợ lý** để nhận cài đặt mới: dừng tiến trình trợ lý đang chạy (nếu có) rồi chạy `npm.cmd start` trong `.he-thong/bot` ở chế độ chạy nền. Đạt khi cửa sổ in "Đã kết nối Zalo" mà không mở trang QR, tức phiên đăng nhập đã lưu. Không tự chạy được thì chỉ chủ trợ lý gửi AI câu: "Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục A rồi mở lại bot Zalo cho tôi."
+11. **Nhắn thử đúng một câu.** Báo: "Đã cài xong. Anh/chị dùng nick Zalo quản lý nhắn cho trợ lý một câu bất kỳ, ví dụ: Chào em. Trợ lý trả lời sau khoảng 20 đến 60 giây." Cửa sổ in "Đang hỏi Codex bằng phiên ChatGPT trên máy" (chữ cố định của bộ chạy, dùng cầu nối thì AI được gọi là AI đã chọn) rồi "Đã gửi một tin vào chat riêng". Đạt khi trợ lý gửi đúng câu chào lần đầu, đúng xưng hô: Zalo đã nối, trợ lý gọi được AI và đọc được bộ não. Quá 2 phút chưa có trả lời thì kiểm theo mục Khi gặp lỗi của `cai-dat.md`.
+12. **Báo bước tiếp theo**: "Trợ lý đã chạy. Bước tiếp theo là nạp thông tin để trợ lý trả lời được câu hỏi thật. Từ giờ, mỗi lần nạp hay sửa thông tin cho trợ lý, anh/chị mở AI ở thư mục [đường dẫn thư mục bot] (bấm lối tắt Bot Zalo trên màn hình để thấy thư mục này), để AI đọc đúng luật của trợ lý."
 
 <!-- KHỞI TẠO: KẾT THÚC -->
 

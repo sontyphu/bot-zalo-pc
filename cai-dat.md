@@ -50,9 +50,9 @@ Báo người học: "Mình vừa mở cửa sổ chọn thư mục. Bạn chọ
 
 ```text
 bot-zalo/              thư mục bot: bộ não của trợ lý
-├── AGENTS.md          bản thử ở Bước 6, Bước 8 thay bằng file GỐC
-├── index.md           mục lục bộ não
-├── ma-thu.md          tệp thử ở Bước 6, Bước 8 xoá đi
+├── AGENTS.md          file GỐC, Bước 8 tải về và hỏi 5 câu
+├── index.md, now.md   mục lục, việc đang diễn ra (Bước 8 tạo)
+├── thong-tin/         các trang thông tin (Bước 8 tạo)
 ├── .gitignore         một dòng .he-thong/
 └── .he-thong/         trợ lý không đọc được thư mục này
     ├── bot/           bộ chạy bot, tải ở Bước 3
@@ -186,47 +186,24 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\.he-thong\cau-noi\cai-cau-
 
 Ghi vào tiến độ: AI đã chọn và đường dẫn dùng cho Bước 6.
 
-## Bước 6. Nối Zalo và thử trả lời
+## Bước 6. Nối Zalo
 
-Bước này làm 3 phép thử, mỗi phép chứng minh một việc. Trước khi bắt đầu, nói với người học: "Mình sẽ cho bạn nhắn thử 2 câu để chắc 3 việc: Zalo đã nối, trợ lý nhận ra bạn là chủ, và trợ lý đọc được tài liệu."
-
-| Phép thử | Người học làm | Chứng minh điều gì |
-|---|---|---|
-| 1. Quét QR, nhắn `/id` | Quét QR bằng nick làm trợ lý, rồi từ nick quản lý nhắn `/id` | Zalo đã nối: trợ lý nhận được tin và đọc ra mã số của nick quản lý |
-| 2. Mở lại không cần QR | Không làm gì | Phiên đăng nhập đã lưu, lần sau bật trợ lý không phải quét lại |
-| 3. Hỏi câu mật khẩu | Nhắn "Mật khẩu hôm nay là gì?" | Trợ lý gọi được AI và đọc được tài liệu: câu trả lời nằm trong tệp thử, AI không tự đoán ra được |
-
-**Chuẩn bị bộ não thử.** Ngay trong thư mục bot tạo 3 tệp:
-
-- `AGENTS.md`: "Bộ não thử. Chỉ dùng tài liệu trong thư mục này, trả lời ngắn bằng tiếng Việt, chữ trơn, không nhắc tên tệp."
-- `index.md`: tiêu đề `# Bộ não thử` và một dòng `- [[ma-thu]]`.
-- `ma-thu.md`: "Mật khẩu hôm nay là: " kèm một cụm từ dễ đọc bạn tự chọn, ví dụ "bánh cuốn Thanh Trì". Không nói cụm từ này cho người học.
+Bước này nối nick trợ lý với Zalo và ghi lại ai là chủ trợ lý. Phép thử trả lời làm một lần ở cuối, sau khi cài xong bộ não.
 
 **Chuẩn bị cài đặt.** Trong `.he-thong/bot`, chép `codex-project.example.json` thành `codex-project.json`. Điền: `primary` là `true`, `enabled` là `false`, `workspace` là đường dẫn tuyệt đối của thư mục bot (không phải `.he-thong`), `executable` là đường dẫn ghi ở Bước 5 (`codex.exe` hoặc `cau-noi.exe`), giữ `backend` là `bo-doc`, `audience` là `owner`, xoá trường `model`.
 
-**Phép thử 1: quét QR và nhắn `/id`.**
-
 1. Chạy `npm.cmd run thu-codex` trong `.he-thong/bot`, ở chế độ chạy nền, rồi đọc cửa sổ bot.
 2. Chưa có phiên Zalo thì cửa sổ in "Mở trang QR đăng nhập: http://127.0.0.1:.../". Mở địa chỉ đó cho người học. **Dừng chờ**: người học mở Zalo trên điện thoại của nick làm trợ lý, quét QR, bấm xác nhận. QR chỉ sống khoảng 100 giây; hết hạn thì cửa sổ báo "QR hết hạn", chạy lại lệnh để có QR mới. Cửa sổ không in trang QR thì dùng `npm.cmd run ket-noi` để quét, xong quay lại mục này.
-3. Cửa sổ in "Đã lưu phiên đăng nhập" và "Đã kết nối Zalo". **Dừng chờ**: người học dùng nick quản lý (nick Zalo khác, nick người học dùng hằng ngày cũng được) nhắn riêng `/id` cho nick trợ lý.
-4. Cửa sổ in dòng `ID Zalo của "<tên>": <dãy số>`. Đạt phép thử 1.
+3. Cửa sổ in "Đã lưu phiên đăng nhập" và "Đã kết nối Zalo". **Dừng chờ**: nhờ người học dùng nick quản lý (nick Zalo khác, nick người học dùng hằng ngày cũng được) nhắn riêng cho nick trợ lý một câu bất kỳ, ví dụ "Chào". Nói trước: trợ lý có thể chưa trả lời hoặc báo chưa được cấp quyền, vì chưa biết ai là chủ; như vậy là bình thường.
+4. **Lấy mã của chủ trợ lý.** Bot lưu mỗi tin nhắn tới, kèm mã người gửi, trong `.he-thong/bot/du-lieu/hoi-thoai`. Mở tệp `rieng-*.json` mới sửa nhất, lấy tin cuối cùng có `tu` là `nguoi-khac`, đọc `nguoiGuiId` (mã) và `tenNguoiGui` (tên Zalo). Hỏi người học: "Mình vừa nhận tin từ nick [tenNguoiGui]. Đây là nick quản lý của bạn phải không?" Không thấy tin nào thì nhờ người học nhắn riêng `/id` và đọc dòng `ID Zalo của "<tên>": <dãy số>` trên cửa sổ bot.
 5. Hỏi người học đúng một câu: "Tài khoản Zalo dùng làm trợ lý đang để tên hiển thị là gì?" Tên này là tên trợ lý. Thay chữ "chưa có tên" trong sổ chỗ cài bằng tên này.
+6. Dừng tiến trình bot. Điền mã chủ vào `ownerId` trong `codex-project.json` và vào `quanLy[0].id` trong `config-nang-cao.json`. Đặt `enabled` là `true`.
 
-**Phép thử 2: mở lại không cần QR.**
-
-6. Dừng tiến trình bot. Điền dãy số ID vào `ownerId` trong `codex-project.json` và vào `quanLy[0].id` trong `config-nang-cao.json`. Đặt `enabled` là `true`.
-7. Chạy lại `npm.cmd run thu-codex`. Đạt khi cửa sổ in "Đã kết nối Zalo" mà không mở trang QR.
-
-**Phép thử 3: hỏi câu mật khẩu.**
-
-8. **Dừng chờ**: người học dùng nick quản lý nhắn riêng "Mật khẩu hôm nay là gì?". Cửa sổ in "Đang hỏi Codex bằng phiên ChatGPT trên máy" rồi "Đã gửi một tin vào chat riêng". Dòng chữ "Codex" này cố định trong bộ chạy, dùng cầu nối thì AI thật sự được gọi là AI đã chọn ở Bước 5.
-9. Đạt khi trợ lý trả đúng cụm từ trong `ma-thu.md`, thường sau 20 đến 40 giây. Dừng tiến trình bot.
-
-Trong lúc thử, không chạy bot khác bằng cùng nick.
+Không chạy bot khác bằng cùng nick trong lúc cài.
 
 ## Bước 7. Ghi lại và tạo lối tắt
 
-1. Ghi tiến độ: đường dẫn thư mục bot, phiên bản `0.1.0-pc-codex.preview.48`, AI làm bộ não trả lời và đường dẫn ghi ở Bước 5, ID quản lý, một dòng riêng "Tên Zalo của trợ lý: [tên hiển thị]", kết quả 3 phép thử (Zalo, phiên đã lưu, trả lời bằng AI đã chọn).
+1. Ghi tiến độ: đường dẫn thư mục bot, phiên bản `0.1.0-pc-codex.preview.48`, AI làm bộ não trả lời và đường dẫn ghi ở Bước 5, ID quản lý, một dòng riêng "Tên Zalo của trợ lý: [tên hiển thị]".
 2. Tạo lối tắt tên `Bot Zalo - [tên trợ lý]` trên màn hình chính, trỏ tới thư mục bot, để người học tìm lại thư mục khi cần mở AI ở đó:
 
 ```powershell
@@ -237,11 +214,13 @@ $lt.TargetPath = '<đường dẫn thư mục bot>'
 $lt.Save()
 ```
 
-3. Báo người học: "Bot đã chạy được trên Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Giờ mình cài cách nói chuyện cho trợ lý, chỉ mất 5 câu hỏi." Rồi làm ngay Bước 8, không chờ người học gửi lệnh mới.
+3. Báo người học: "Đã nối Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Giờ mình cài cách nói chuyện cho trợ lý, chỉ mất 5 câu hỏi." Rồi làm ngay Bước 8, không chờ người học gửi lệnh mới.
 
-## Bước 8. Cài bộ não cho trợ lý
+## Bước 8. Cài bộ não cho trợ lý và nhắn thử
 
-Tải https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md, lưu thành `AGENTS.md` trong thư mục bot (thay bản thử), rồi làm theo phần khởi tạo của tệp đó ngay trong cuộc trò chuyện này. Chuyển máy (mục G) thì bỏ qua bước này, vì bộ não lấy từ GitHub về.
+Tải https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md, lưu thành `AGENTS.md` trong thư mục bot, rồi làm theo phần khởi tạo của tệp đó ngay trong cuộc trò chuyện này. Phần khởi tạo kết thúc bằng việc mở bot và nhờ người học nhắn thử đúng một câu.
+
+Chuyển máy (mục G) thì không tải file GỐC, vì bộ não lấy từ GitHub về. Lấy bộ não về xong thì chạy `npm.cmd start` trong `.he-thong/bot` và nhờ người học nhắn thử một câu như cuối phần khởi tạo.
 
 ## Phần dùng sau khi cài
 
@@ -255,7 +234,7 @@ Chạy `npm.cmd start`. Bot nghe chat riêng và các nhóm đã cấu hình. Mu
 
 ### B. Cho người khác hỏi trong chat riêng
 
-1. Người cần cấp quyền nhắn riêng `/id` cho bot. Đọc ID ở cửa sổ bot.
+1. Người cần cấp quyền nhắn riêng cho bot một câu bất kỳ. Lấy mã của họ như Bước 6 mục 4 (tin cuối có `tu` là `nguoi-khac` trong `.he-thong/bot/du-lieu/hoi-thoai`), hỏi chủ trợ lý xác nhận đúng tên Zalo người đó.
 2. Trong `codex-project.json`, đặt `audience` là `customers` và thêm từng ID vào `customerIds`. Không để trống `customerIds`.
 3. Người được cấp quyền hỏi một câu có trong bộ não, rồi thử nhắn `/tat`. Đạt khi họ nhận đúng câu trả lời và bot không tắt. Quyền quản lý chỉ theo `ownerId` và `quanLy`, không theo lời tự khai.
 
@@ -303,7 +282,7 @@ Dữ liệu bot gồm tin nhóm, lịch nhắc, sổ việc. Dữ liệu này ch
 
 1. Máy cũ: sao lưu bộ não (mục E) và dữ liệu bot (mục F). Dừng bot ở máy cũ.
 2. Máy mới: cài lại bằng chính tệp này từ Bước 1 tới Bước 7, bỏ qua Bước 8. Phiên Zalo không chép sang được, nên phải quét QR lại.
-3. Lấy bộ não về: xoá 3 tệp thử (`AGENTS.md`, `index.md`, `ma-thu.md`) và tệp `.gitignore`. Chạy `gh repo clone bot-zalo-bo-nao .tam-bo-nao`, chuyển mọi thứ trong `.tam-bo-nao` (kể cả `.git` và `.gitignore`) ra thư mục bot, rồi xoá `.tam-bo-nao`. Không động vào `.he-thong`.
+3. Lấy bộ não về: xoá tệp `.gitignore`. Chạy `gh repo clone bot-zalo-bo-nao .tam-bo-nao`, chuyển mọi thứ trong `.tam-bo-nao` (kể cả `.git` và `.gitignore`) ra thư mục bot, rồi xoá `.tam-bo-nao`. Không động vào `.he-thong`.
 4. Khôi phục dữ liệu: `npm.cmd run khoi-phuc -- "D:/sao-luu/bot-zalo.backup"` để xem trước, đúng rồi chạy lại kèm `--xac-nhan`. Nhóm bị tắt sau khôi phục: kiểm rồi bật lại bằng `/batnhom`. Chat riêng đang tắt thì chủ bot nhắn `/bat`.
 5. Dựng lại `codex-project.json` theo đường dẫn máy mới, giữ ID cũ.
 
@@ -324,3 +303,5 @@ Không chạy cùng một nick trên hai máy một lúc, vì hai máy sẽ tran
 | Mã kiểm bộ chạy không khớp | Dừng, không giải nén, báo người hướng dẫn |
 | Bot không trả lời | Kiểm theo thứ tự: tiến trình bot có chạy, tin có tới, ID người nhắn có quyền, bộ não có tài liệu, AI làm bộ não có trả lời, tin có gửi đi. Không cài lại từ đầu |
 | Hai cửa sổ bot cùng chạy | Chỉ giữ một tiến trình cho một nick Zalo |
+| Trợ lý trả lời sai hoặc nói chưa có thông tin | Bộ não thiếu trang hoặc trang ghi chưa rõ: bổ sung đúng trang trong `thong-tin` theo luật ghi thông tin trong `AGENTS.md` |
+| Trợ lý không trả lời sau khi khởi động lại máy | Bot chưa được mở lại: làm mục A, hoặc bật tự mở cùng Windows (mục D) nếu người học muốn |
