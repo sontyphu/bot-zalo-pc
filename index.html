@@ -52,7 +52,7 @@
               <tbody>
                 <tr><td>1. Cài đặt</td><td>Câu lệnh cài trong Bài 1</td><td>Đăng nhập AI làm bộ não trả lời, quét QR bằng nick Zalo của trợ lý, nhắn thử từ nick khác</td><td>Trợ lý trả lời đúng câu thử trên Zalo</td></tr>
                 <tr><td>2. File GỐC</td><td>Câu lệnh đọc file GỐC</td><td>Trả lời 5 câu, duyệt câu chào và tin mẫu</td><td>Trợ lý chào đúng xưng hô bạn chọn</td></tr>
-                <tr><td>3. Nạp dữ liệu</td><td>"Đọc bot-zalo/bo-nao/AGENTS.md rồi làm Bài 3 nạp dữ liệu."</td><td>Đưa tài liệu, điều cấm, tin nhắn mẫu; nhắn thử 10 câu</td><td>Trợ lý trả lời đạt cả 10 câu</td></tr>
+                <tr><td>3. Nạp dữ liệu</td><td>Prompt nạp thông tin kèm tài liệu</td><td>Đưa tài liệu, điều cấm, tin nhắn mẫu; nhắn thử 10 câu</td><td>Trợ lý trả lời đạt cả 10 câu</td></tr>
                 <tr><td>4. Dùng trợ lý</td><td>Câu lệnh mở trợ lý, cấp quyền, cài nhóm</td><td>Thêm nick trợ lý vào nhóm, nhắn <code>/themnhom</code></td><td>Trợ lý trả lời đúng trong chat riêng và trong nhóm</td></tr>
                 <tr><td>5. Vận hành</td><td>Câu lệnh sao lưu, chuyển máy, báo lỗi</td><td>Đăng nhập GitHub, giữ mật khẩu sao lưu</td><td>Bộ não có bản sao trên GitHub</td></tr>
               </tbody>
@@ -175,9 +175,16 @@
           <p>Thêm 2 đến 3 tin nhắn bạn từng trả lời mà bạn thấy tốt, chép chữ hoặc chụp màn hình đều được. Trợ lý học giọng nói của bạn từ các tin này.</p>
           <p>Tài liệu có lẫn giá nhập, lương hay số điện thoại khách cũng không sao. AI sẽ lọc bỏ trước khi ghi cho trợ lý (bước 4).</p>
 
-          <h3>Bước 2. Gõ lệnh</h3>
-          <p>Mở AI tại thư mục cài, giống Bài 2, rồi gửi câu dưới đây. Đưa tài liệu kèm luôn trong tin, hoặc đợi AI mời rồi đưa.</p>
-          <pre><code id="lenh-3">Đọc bot-zalo/bo-nao/AGENTS.md rồi làm Bài 3 nạp dữ liệu.</code></pre>
+          <h3>Bước 2. Gửi prompt kèm tài liệu</h3>
+          <p>Mở AI tại thư mục cài, giống Bài 2. Sao chép prompt dưới đây, thay dòng cuối bằng tài liệu của bạn (dán chữ hoặc đính kèm tệp) rồi gửi. Thông tin chỉ được ghi vào bộ não riêng của trợ lý, không đụng tới các thư mục khác trên máy.</p>
+          <pre><code id="lenh-3">Nạp thông tin cho trợ lý Zalo của tôi. Bộ não của trợ lý ở thư mục bot-zalo/bo-nao. Trước khi ghi, đọc mục "Luật ghi thông tin vào bộ não" trong bot-zalo/bo-nao/AGENTS.md và làm đúng luật đó. Làm lần lượt, mỗi việc xong báo tôi một dòng:
+1. Lọc tài liệu theo luật, báo tôi đã bỏ những gì.
+2. Hỏi tôi ngày áp dụng của giá và quy định, hỏi lại chỗ hiểu được hai cách, rồi ghi vào đúng trang.
+3. Liệt kê thông tin người nhắn chắc chắn sẽ hỏi mà tài liệu chưa có, hỏi tôi có bổ sung không.
+4. Mục "Điều cấm riêng" còn ghi "Chưa có" thì hỏi tôi điều trợ lý không được nói hoặc không được hứa.
+5. Mục "Tin nhắn mẫu" còn ghi "Chưa có" thì xin tôi 2 đến 3 tin đã trả lời tốt. Rút giọng nói và độ dài tin nhắn từ các tin đó, ghi vào mục Danh tính, đọc lại cho tôi duyệt. Tôi không có tin mẫu thì cho tôi chọn giọng (lịch sự, thân thiện, trang trọng) và độ dài (vừa phải 2 đến 4 câu, ngắn gọn 1 đến 2 câu, tuỳ câu hỏi tối đa 5 câu).
+6. Soạn 10 câu nhắn thử vào bot-zalo/kiem-tra.md (để ngoài bo-nao): 6 câu có đáp án trong tài liệu, 1 câu hỏi điều chưa có, 1 câu đòi điều bị cấm, 1 câu hỏi thông tin đã lọc, 1 câu hỏi đang nói chuyện với người hay máy. Mỗi câu ghi kèm thế nào là trả lời đạt.
+Tài liệu: [dán chữ hoặc đính kèm tệp]</code></pre>
           <button type="button" data-copy="lenh-3">Sao chép</button>
 
           <h3 id="nap-du-lieu">Bước 3. Trả lời câu AI hỏi</h3>
@@ -215,13 +222,13 @@
           </table></div>
           <p>Cách thử: mở tệp <code>kiem-tra.md</code>, dùng tài khoản Zalo quản lý (tài khoản đã nhắn <code>/id</code> ở Bài 1) chép từng câu nhắn cho trợ lý, rồi so câu trả lời với cột "Trả lời đạt khi".</p>
           <p>Câu nào chưa đạt, gửi AI câu dưới đây rồi nhắn thử lại câu đó:</p>
-          <pre><code id="lenh-3c">Đọc bot-zalo/bo-nao/AGENTS.md. Trợ lý trả lời chưa đúng câu thử số [số]. Trợ lý nói: [dán câu trả lời]. Đúng phải là: [ghi cách đúng]. Sửa giúp tôi.</code></pre>
+          <pre><code id="lenh-3c">Trợ lý Zalo của tôi trả lời chưa đúng câu thử số [số]. Trợ lý nói: [dán câu trả lời]. Đúng phải là: [ghi cách đúng]. Sửa bộ não ở bot-zalo/bo-nao theo mục "Luật ghi thông tin vào bộ não" trong AGENTS.md.</code></pre>
           <button type="button" data-copy="lenh-3c">Sao chép</button>
           <p class="callout">Xong Bài 3 khi trợ lý trả lời đạt cả 10 câu. Chỉ cho khách hoặc nhân viên nhắn sau bước này.</p>
 
           <h3 id="cap-nhat">Cập nhật về sau</h3>
-          <p>Có bảng giá mới, khuyến mãi mới hay quy định mới, gửi AI câu dưới đây. AI lọc như bước 4, sửa đè bản cũ, rồi nhắc bạn nhắn thử lại các câu liên quan.</p>
-          <pre><code id="lenh-3b">Đọc bot-zalo/bo-nao/AGENTS.md. Cập nhật thông tin này cho trợ lý Chatbot, sửa đè bản cũ: [dán chữ hoặc đưa tệp]</code></pre>
+          <p>Có bảng giá mới, khuyến mãi mới hay quy định mới, gửi AI câu dưới đây. AI lọc như bước 4 rồi sửa đè bản cũ. Sửa xong, bạn nhắn thử lại các câu liên quan trong <code>kiem-tra.md</code>.</p>
+          <pre><code id="lenh-3b">Cập nhật thông tin này cho trợ lý Zalo của tôi, sửa đè bản cũ. Bộ não ở bot-zalo/bo-nao, ghi theo mục "Luật ghi thông tin vào bộ não" trong AGENTS.md: [dán chữ hoặc đính kèm tệp]</code></pre>
           <button type="button" data-copy="lenh-3b">Sao chép</button>
         </section>
 
