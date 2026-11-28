@@ -12,7 +12,9 @@ Bộ chạy bot nằm ở `downloads/bot-zalo-pc-codex-quyen-thanh-vien.zip`, ph
 
 ## Cấu trúc trên máy học viên
 
-Thư mục `bot-zalo` là bộ não, có một tệp luật `AGENTS.md`. Chương trình bot, cầu nối, phiên Zalo, lịch sử chat, `tien-do.md`, `kiem-tra.md` nằm trong `.he-thong`. Bot không đọc thư mục hay tệp có tên bắt đầu bằng dấu chấm, nên trợ lý không đọc được `.he-thong`. Học viên mở AI ngay trong `bot-zalo` ở mọi bài.
+Thư mục `bot-zalo` là bộ não, có một tệp luật `AGENTS.md`. Chương trình bot, cầu nối, phiên Zalo, lịch sử chat, `tien-do.md`, `kiem-tra.md` nằm trong `.he-thong`. Bot không đọc thư mục hay tệp có tên bắt đầu bằng dấu chấm, nên trợ lý không đọc được `.he-thong`. Lúc cài, AI hỏi chỗ đặt thư mục (mặc định `%USERPROFILE%\bot-zalo`, chọn chỗ khác bằng cửa sổ chọn thư mục `cong-cu/chon-thu-muc.ps1`, mã SHA256 ghi trong `cai-dat.md` Bước 1), ghi đường dẫn vào sổ `%USERPROFILE%\.bot-zalo-pc\noi-cai.txt` và tạo lối tắt trên màn hình. Cài bot xong AI chạy tiếp file GỐC trong cùng cuộc trò chuyện. Về sau AI mở ở đâu cũng tìm thư mục bot theo sổ.
+oi-cai.txt` và tạo lối tắt trên màn hình. Cài bot xong AI chạy tiếp file GỐC trong cùng cuộc trò chuyện. Về sau AI mở ở đâu cũng tìm thư mục bot theo sổ.
+oi-cai.txt` và tạo lối tắt trên màn hình. Cài bot xong AI chạy tiếp file GỐC trong cùng cuộc trò chuyện. Về sau AI mở ở đâu cũng tìm thư mục bot theo sổ.
 
 ## Đổi bộ chạy
 

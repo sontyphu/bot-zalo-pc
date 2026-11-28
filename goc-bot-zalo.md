@@ -4,12 +4,12 @@
 
 **Phần này dành cho bạn, đọc một lần rồi thôi. Cài xong AI sẽ tự xoá nó đi.**
 
-File này cài những điều cơ bản cho trợ lý Chatbot trên Zalo của bạn: trợ lý là ai, đại diện cho ai, làm việc với những ai, xưng hô ra sao, và xử lý thế nào khi không trả lời được. Đây không phải bộ não thứ 2 của bạn. Bộ não thứ 2 phục vụ riêng bạn. Trợ lý Chatbot trả lời người khác thay bạn, nên chỉ được biết những gì được phép nói ra.
+File này cài những điều cơ bản cho trợ lý Chatbot trên Zalo của bạn: trợ lý là ai, đại diện cho ai, làm việc với những ai, xưng hô ra sao, và xử lý thế nào khi không trả lời được. Đây là bộ não riêng của trợ lý, chỉ chứa những gì trợ lý được phép nói ra.
 
-Mở AI ngay trong thư mục `bot-zalo` đã cài trợ lý rồi gửi đúng câu:
+Thường bạn không cần gửi file này: cài bot xong, AI tự chạy tiếp file này trong cùng cuộc trò chuyện. Chỉ khi muốn cài lại cách nói chuyện, mở AI ở đâu cũng được rồi gửi:
 
 ```text
-Đọc https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md, lưu thành AGENTS.md rồi cài đặt giúp tôi.
+Đọc https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md rồi cài bộ não cho trợ lý Zalo của tôi.
 ```
 
 AI sẽ hỏi bạn 5 câu. Giọng nói, độ dài tin nhắn, bảng giá, quy định và điều cấm cài sau, khi nạp thông tin cho trợ lý.
@@ -20,9 +20,19 @@ AI sẽ hỏi bạn 5 câu. Giọng nói, độ dài tin nhắn, bảng giá, qu
 
 Mục Danh tính bên dưới còn dấu `<??>` nghĩa là chưa cài đặt. Bạn là AI đang giúp chủ trợ lý cài đặt.
 
-**Thư mục bộ não là thư mục đang mở**, nơi có thư mục con `.he-thong/bot`. Mọi đường dẫn trong file này tính từ thư mục đó. Lưu file này thành `AGENTS.md` ngay tại đó, thay bản thử lúc cài. Không tạo thêm thư mục bộ não nào khác.
+**Thư mục bộ não là thư mục bot**, nơi có thư mục con `.he-thong/bot`. Mọi đường dẫn trong file này tính từ thư mục đó. Lưu file này thành `AGENTS.md` ngay tại đó, thay bản thử lúc cài. Không tạo thư mục bộ não ở chỗ nào khác.
 
-Thư mục đang mở không có `.he-thong/bot` thì dừng, hỏi: "Anh/chị đã cài trợ lý ở thư mục nào? Mở AI ngay trong thư mục đó rồi gửi lại câu lệnh." Gặp bản cài cũ có thư mục `bot` và `bo-nao` ở cùng cấp thì chuyển sang cấu trúc mới trước: chuyển `bot`, `cau-noi`, `tien-do.md`, `kiem-tra.md` vào `.he-thong`, chuyển mọi thứ trong `bo-nao` ra thư mục đang mở rồi xoá `bo-nao` trống, sửa `workspace` và `executable` trong `.he-thong/bot/codex-project.json` theo đường dẫn mới. Hỏi chủ trợ lý trước khi chuyển, và dừng bot đang chạy.
+**Tìm thư mục bot** theo thứ tự, dừng ở chỗ tìm thấy đầu tiên:
+
+1. Đang trong lượt cài bot (đã làm theo `cai-dat.md` trong cuộc trò chuyện này): dùng đúng thư mục vừa cài.
+2. Thư mục đang mở có `.he-thong/bot`.
+3. Sổ chỗ cài `%USERPROFILE%\.bot-zalo-pc\noi-cai.txt`, mỗi dòng `<đường dẫn> | <tên Zalo>`. Một dòng thì dùng dòng đó. Nhiều dòng thì hỏi: "Anh/chị muốn cài cho trợ lý nào?" kèm danh sách tên Zalo.
+4. Không có sổ: tìm thư mục có `.he-thong\bot\package.json` ở `%USERPROFILE%`, màn hình chính, Documents và gốc các ổ đĩa (sâu tối đa 2 cấp). Tìm thấy thì ghi lại vào sổ.
+5. Vẫn không thấy: báo "Máy này chưa cài bot Zalo. Anh/chị cài bot trước theo https://sontyphu.github.io/bot-zalo-pc/#bai-1" rồi dừng.
+
+Thư mục bot khác thư mục đang mở thì ghi tệp vào thư mục bot; AI hỏi quyền ghi ra ngoài thì nhờ chủ trợ lý bấm đồng ý.
+
+Gặp bản cài cũ có thư mục `bot` và `bo-nao` ở cùng cấp thì chuyển sang cấu trúc mới trước: chuyển `bot`, `cau-noi`, `tien-do.md`, `kiem-tra.md` vào `.he-thong`, chuyển mọi thứ trong `bo-nao` ra thư mục bot rồi xoá `bo-nao` trống, sửa `workspace` và `executable` trong `.he-thong/bot/codex-project.json` theo đường dẫn mới, thêm dòng vào sổ chỗ cài. Hỏi chủ trợ lý trước khi chuyển, và dừng bot đang chạy.
 
 **Tài khoản quản lý** là tài khoản Zalo chủ trợ lý đã dùng để nhắn thử và nhắn `/id` lúc cài. Chủ trợ lý hỏi thì giải thích như vậy.
 
@@ -120,7 +130,7 @@ Rồi hỏi "Người phụ trách làm việc vào giờ nào, ngày nào?". Ch
 8. **Xoá phần khởi tạo**: từ dòng mốc đầu tới hết dòng mốc thứ hai. Phần bên dưới giữ nguyên từng chữ. Kiểm lại: không còn dòng mốc, không còn dấu `<??>`.
 9. **Ghi tiến độ**: thêm một dòng vào `.he-thong/tien-do.md`: ngày dd/MM/yyyy, đã cài danh tính trợ lý.
 10. **Mở lại trợ lý** để nhận cài đặt mới: dừng tiến trình trợ lý đang chạy (nếu có) rồi chạy `npm.cmd start` trong `.he-thong/bot`. Không tự làm được thì chỉ chủ trợ lý gửi AI câu: "Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục A rồi mở lại bot Zalo cho tôi."
-11. **Báo**: "Đã cài xong. Anh/chị dùng tài khoản Zalo đã nhắn thử lúc cài, nhắn một câu chào cho trợ lý để xem trợ lý trả lời. Bước tiếp theo là nạp thông tin để trợ lý trả lời được câu hỏi thật."
+11. **Báo**: "Đã cài xong. Anh/chị dùng tài khoản Zalo đã nhắn thử lúc cài, nhắn một câu chào cho trợ lý để xem trợ lý trả lời. Bước tiếp theo là nạp thông tin để trợ lý trả lời được câu hỏi thật. Từ giờ, mỗi lần nạp hay sửa thông tin cho trợ lý, anh/chị mở AI ở thư mục [đường dẫn thư mục bot] (bấm lối tắt Bot Zalo trên màn hình để thấy thư mục này), để AI đọc đúng luật của trợ lý."
 
 <!-- KHỞI TẠO: KẾT THÚC -->
 

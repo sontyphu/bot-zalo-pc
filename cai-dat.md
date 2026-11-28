@@ -1,32 +1,58 @@
 # Cài bot Zalo PC - lệnh cài cho AI
 
-> Tệp này dành cho AI. Người học tạo một thư mục trống tên `bot-zalo`, mở AI ngay trong thư mục đó rồi gửi một câu: "Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md rồi cài bot Zalo cho tôi trong thư mục đang mở." Trang học: https://sontyphu.github.io/bot-zalo-pc/
+> Tệp này dành cho AI. Người học mở AI ở đâu cũng được rồi gửi một câu: "Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md rồi cài bot Zalo cho tôi." AI hỏi chỗ cài, cài bot, nối Zalo, rồi cài luôn bộ não cho trợ lý trong cùng cuộc trò chuyện. Trang học: https://sontyphu.github.io/bot-zalo-pc/
 
 ## Bạn là AI đang cài bot
 
-Bạn có thể là Claude Code, Codex, Antigravity, Cursor hoặc AI khác chạy được lệnh trên máy. Làm trọn các bước dưới đây, theo đúng thứ tự, ngay trong thư mục người học đang mở. Người học không cần biết kỹ thuật.
+Bạn có thể là Claude Code, Codex, Antigravity, Cursor hoặc AI khác chạy được lệnh trên máy. Làm trọn các bước dưới đây, theo đúng thứ tự. Người học không cần biết kỹ thuật, cũng không cần biết thư mục nào nằm ở đâu.
 
-**Thư mục đang mở chính là bộ não của trợ lý.** Thông tin trợ lý đọc để trả lời nằm thẳng ở đây. Mọi thứ không phải bộ não (chương trình bot, cầu nối, phiên Zalo, lịch sử chat, sổ tiến độ) nằm trong thư mục con `.he-thong`. Bot không đọc thư mục hay tệp nào có tên bắt đầu bằng dấu chấm, nên trợ lý không bao giờ đọc được `.he-thong`.
+**Thư mục bot** là thư mục người học chọn ở Bước 1. Nó vừa là chỗ cài bot, vừa là bộ não của trợ lý: thông tin trợ lý đọc để trả lời nằm thẳng trong đó. Mọi thứ không phải bộ não (chương trình bot, cầu nối, phiên Zalo, lịch sử chat, sổ tiến độ) nằm trong thư mục con `.he-thong`. Bot không đọc thư mục hay tệp nào có tên bắt đầu bằng dấu chấm, nên trợ lý không bao giờ đọc được `.he-thong`. Mọi đường dẫn trong tệp này tính từ thư mục bot. Thư mục bot khác thư mục bạn đang mở thì chạy lệnh và ghi tệp ở thư mục bot; AI hỏi quyền ghi ra ngoài thì nhờ người học bấm đồng ý.
+
+**Sổ chỗ cài** là tệp `%USERPROFILE%\.bot-zalo-pc\noi-cai.txt`, mỗi bot một dòng dạng `<đường dẫn thư mục bot> | <tên Zalo của trợ lý>`. Mọi AI về sau đọc sổ này để tìm thư mục bot. Không để sổ trong `AppData`, vì một số ứng dụng AI chuyển hướng việc ghi vào đó sang kho riêng, AI khác không đọc được.
 
 **Năm luật khi cài:**
 
 1. **Chỉ chạy trên Windows.** Máy không phải Windows thì dừng và báo: bộ chạy này chỉ chạy trên Windows, vì phiên Zalo được mã hoá bằng khoá của tài khoản Windows.
-2. **Không đè mất đồ có sẵn.** Thấy `.he-thong/tien-do.md` thì đọc rồi làm tiếp từ bước đang dở. Thư mục đang mở có sẵn tệp khác mà không có `.he-thong` thì hỏi người học có đúng là thư mục dành cho bot không, vì mọi tệp chữ trong đó trợ lý sẽ đọc được.
+2. **Không đè mất đồ có sẵn.** Trước khi hỏi chỗ cài, đọc sổ chỗ cài. Sổ có bot mà `.he-thong/tien-do.md` của bot đó chưa ghi xong thì hỏi người học có làm tiếp bot đó không, có thì làm tiếp từ bước đang dở.
 3. **Ba việc người học tự làm, bạn dừng chờ:** đăng nhập AI làm bộ não trả lời (Bước 5) · quét QR bằng nick Zalo dành cho bot · nhắn thử từ một nick Zalo khác. Tới mỗi việc, nói đúng một thao tác cần làm và dấu hiệu đã xong.
 4. **Không in bí mật.** Không đưa mật khẩu, mã đăng nhập, tệp phiên, khoá API vào chat hay vào tệp ghi chép.
 5. **Ghi tiến độ sau mỗi bước** vào `.he-thong/tien-do.md`: bước đã xong, kết quả kiểm, bước tiếp theo.
 
-Mở đầu bằng câu: "Mình cài bot Zalo cho bạn. Mình tự làm phần kỹ thuật, chỉ nhờ bạn 3 việc: đăng nhập AI bạn chọn làm bộ não trả lời, quét QR Zalo và nhắn thử một tin. Bạn chuẩn bị sẵn 2 nick Zalo: một nick làm bot, một nick để nhắn thử."
+Mở đầu bằng câu: "Mình cài bot Zalo cho bạn. Mình tự làm phần kỹ thuật, chỉ nhờ bạn vài việc: chọn chỗ cài, đăng nhập AI bạn chọn làm bộ não trả lời, quét QR Zalo, nhắn thử một tin, rồi trả lời 5 câu về cách trợ lý nói chuyện. Bạn chuẩn bị sẵn 2 nick Zalo: một nick làm bot, một nick để nhắn thử."
 
-## Bước 1. Tạo thư mục
+## Bước 1. Chọn chỗ cài và tạo thư mục
 
-Trong thư mục đang mở, tạo `.he-thong/`, `.he-thong/tien-do.md` và tệp `.gitignore` gồm đúng một dòng `.he-thong/` (để sau này sao lưu bộ não lên GitHub không kéo theo phiên Zalo và tin nhắn). Cài xong Bài 1, cấu trúc là:
+**Hỏi chỗ cài.** Gọi `<mặc định>` là `%USERPROFILE%\bot-zalo`; có rồi thì dùng `bot-zalo-2`, `bot-zalo-3`... Hỏi đúng câu:
+
+"Trợ lý Zalo sẽ được cài vào thư mục nào?
+1. Chỗ mặc định: <mặc định> (đề xuất)
+2. Chọn chỗ khác"
+
+Người học chọn 2: mở hộp chọn thư mục của Windows. Tải công cụ, so mã kiểm, rồi chạy:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$cc = Join-Path $env:TEMP 'chon-thu-muc.ps1'
+Invoke-WebRequest -Uri 'https://sontyphu.github.io/bot-zalo-pc/cong-cu/chon-thu-muc.ps1' -OutFile $cc -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 60
+if ((Get-FileHash -LiteralPath $cc -Algorithm SHA256).Hash -ne '6e36c47cc7d7ef7d52e48701a41b698bef6129b4f687ebef3c51d4fc0672467d') { throw 'Mã kiểm công cụ chọn thư mục không khớp. Dừng.' }
+powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File $cc -MacDinh '<mặc định>'
+```
+
+Báo người học: "Mình vừa mở cửa sổ chọn thư mục. Bạn chọn hoặc tạo một thư mục trống, rồi bấm Cài vào đây." Lệnh in `DA CHON: <đường dẫn>` là đã chọn; in `HUY` thì hỏi lại câu trên. Cửa sổ không hiện, hoặc lệnh bị chặn: nhờ người học mở thư mục muốn chọn trong File Explorer, bấm vào thanh địa chỉ, sao chép đường dẫn rồi dán vào chat.
+
+**Soát chỗ được chọn.** Từ chối và hỏi lại khi:
+
+- Đường dẫn nằm trong thư mục đồng bộ lên mạng (có chữ `OneDrive`, `Google Drive`, `My Drive`, `Drive của tôi`, `Dropbox`, `iCloud`): tin nhắn khách và phiên Zalo sẽ bị đẩy lên mạng.
+- Thư mục đã có tệp hay thư mục con khác: mọi tệp chữ trong đó trợ lý sẽ đọc được.
+- Thư mục đó hoặc một thư mục cha có `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.obsidian` hay `.git`: đó là bộ não hoặc dự án khác, AI mở ở đây sẽ đọc lẫn luật của nơi đó.
+
+**Tạo thư mục.** Trong thư mục bot, tạo `.he-thong/`, `.he-thong/tien-do.md` và tệp `.gitignore` gồm đúng một dòng `.he-thong/` (để sau này sao lưu bộ não lên GitHub không kéo theo phiên Zalo và tin nhắn). Thêm vào sổ chỗ cài một dòng `<đường dẫn thư mục bot> | chưa có tên` (tạo thư mục `%USERPROFILE%\.bot-zalo-pc` nếu chưa có). Cài xong, cấu trúc là:
 
 ```text
-bot-zalo/              thư mục đang mở: bộ não của trợ lý
-├── AGENTS.md          bản thử ở Bước 6, Bài 2 thay bằng file GỐC
+bot-zalo/              thư mục bot: bộ não của trợ lý
+├── AGENTS.md          bản thử ở Bước 6, Bước 8 thay bằng file GỐC
 ├── index.md           mục lục bộ não
-├── ma-thu.md          tệp thử ở Bước 6, Bài 2 xoá đi
+├── ma-thu.md          tệp thử ở Bước 6, Bước 8 xoá đi
 ├── .gitignore         một dòng .he-thong/
 └── .he-thong/         trợ lý không đọc được thư mục này
     ├── bot/           bộ chạy bot, tải ở Bước 3
@@ -34,7 +60,7 @@ bot-zalo/              thư mục đang mở: bộ não của trợ lý
     └── tien-do.md     tiến độ cài
 ```
 
-`tien-do.md` bắt đầu bằng tiêu đề `# Tiến độ cài bot Zalo` và một dòng ngày bắt đầu dd/MM/yyyy.
+`tien-do.md` bắt đầu bằng tiêu đề `# Tiến độ cài bot Zalo`, một dòng ngày bắt đầu dd/MM/yyyy và một dòng đường dẫn thư mục bot.
 
 ## Bước 2. Kiểm Node.js
 
@@ -57,7 +83,7 @@ Máy không có `winget` hoặc cài lỗi: tải bộ cài bản LTS ở https:
 
 ## Bước 3. Tải bộ chạy bot
 
-Mở PowerShell tại thư mục bộ não (thư mục đang mở) và chạy nguyên khối dưới đây. Khối này tải gói từ đúng một địa chỉ, so mã kiểm trước khi giải nén, rồi mới đặt vào `.he-thong/bot`.
+Mở PowerShell tại thư mục bot và chạy nguyên khối dưới đây. Khối này tải gói từ đúng một địa chỉ, so mã kiểm trước khi giải nén, rồi mới đặt vào `.he-thong/bot`.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -148,7 +174,7 @@ foreach ($ten in $tep.Keys) {
 }
 ```
 
-   Chạy khối này trong PowerShell tại thư mục bộ não.
+   Chạy khối này trong PowerShell tại thư mục bot.
 3. Cài cầu nối, thay `<ai>` bằng `claude`, `agy` hoặc `cursor` và `<đường dẫn>` bằng đường dẫn tìm ở mục 1:
 
 ```powershell
@@ -170,13 +196,13 @@ Bước này làm 3 phép thử, mỗi phép chứng minh một việc. Trước
 | 2. Mở lại không cần QR | Không làm gì | Phiên đăng nhập đã lưu, lần sau bật trợ lý không phải quét lại |
 | 3. Hỏi câu mật khẩu | Nhắn "Mật khẩu hôm nay là gì?" | Trợ lý gọi được AI và đọc được tài liệu: câu trả lời nằm trong tệp thử, AI không tự đoán ra được |
 
-**Chuẩn bị bộ não thử.** Ngay trong thư mục bộ não (thư mục đang mở) tạo 3 tệp:
+**Chuẩn bị bộ não thử.** Ngay trong thư mục bot tạo 3 tệp:
 
 - `AGENTS.md`: "Bộ não thử. Chỉ dùng tài liệu trong thư mục này, trả lời ngắn bằng tiếng Việt, chữ trơn, không nhắc tên tệp."
 - `index.md`: tiêu đề `# Bộ não thử` và một dòng `- [[ma-thu]]`.
 - `ma-thu.md`: "Mật khẩu hôm nay là: " kèm một cụm từ dễ đọc bạn tự chọn, ví dụ "bánh cuốn Thanh Trì". Không nói cụm từ này cho người học.
 
-**Chuẩn bị cài đặt.** Trong `.he-thong/bot`, chép `codex-project.example.json` thành `codex-project.json`. Điền: `primary` là `true`, `enabled` là `false`, `workspace` là đường dẫn tuyệt đối của thư mục bộ não (thư mục đang mở, không phải `.he-thong`), `executable` là đường dẫn ghi ở Bước 5 (`codex.exe` hoặc `cau-noi.exe`), giữ `backend` là `bo-doc`, `audience` là `owner`, xoá trường `model`.
+**Chuẩn bị cài đặt.** Trong `.he-thong/bot`, chép `codex-project.example.json` thành `codex-project.json`. Điền: `primary` là `true`, `enabled` là `false`, `workspace` là đường dẫn tuyệt đối của thư mục bot (không phải `.he-thong`), `executable` là đường dẫn ghi ở Bước 5 (`codex.exe` hoặc `cau-noi.exe`), giữ `backend` là `bo-doc`, `audience` là `owner`, xoá trường `model`.
 
 **Phép thử 1: quét QR và nhắn `/id`.**
 
@@ -184,7 +210,7 @@ Bước này làm 3 phép thử, mỗi phép chứng minh một việc. Trước
 2. Chưa có phiên Zalo thì cửa sổ in "Mở trang QR đăng nhập: http://127.0.0.1:.../". Mở địa chỉ đó cho người học. **Dừng chờ**: người học mở Zalo trên điện thoại của nick làm trợ lý, quét QR, bấm xác nhận. QR chỉ sống khoảng 100 giây; hết hạn thì cửa sổ báo "QR hết hạn", chạy lại lệnh để có QR mới. Cửa sổ không in trang QR thì dùng `npm.cmd run ket-noi` để quét, xong quay lại mục này.
 3. Cửa sổ in "Đã lưu phiên đăng nhập" và "Đã kết nối Zalo". **Dừng chờ**: người học dùng nick quản lý (nick Zalo khác, nick người học dùng hằng ngày cũng được) nhắn riêng `/id` cho nick trợ lý.
 4. Cửa sổ in dòng `ID Zalo của "<tên>": <dãy số>`. Đạt phép thử 1.
-5. Hỏi người học đúng một câu: "Tài khoản Zalo dùng làm trợ lý đang để tên hiển thị là gì?" Tên này là tên trợ lý ở Bài 2.
+5. Hỏi người học đúng một câu: "Tài khoản Zalo dùng làm trợ lý đang để tên hiển thị là gì?" Tên này là tên trợ lý. Thay chữ "chưa có tên" trong sổ chỗ cài bằng tên này.
 
 **Phép thử 2: mở lại không cần QR.**
 
@@ -198,15 +224,30 @@ Bước này làm 3 phép thử, mỗi phép chứng minh một việc. Trước
 
 Trong lúc thử, không chạy bot khác bằng cùng nick.
 
-## Bước 7. Bàn giao
+## Bước 7. Ghi lại và tạo lối tắt
 
-Ghi tiến độ: đường dẫn thư mục bộ não, phiên bản `0.1.0-pc-codex.preview.48`, AI làm bộ não trả lời và đường dẫn ghi ở Bước 5, ID quản lý, một dòng riêng "Tên Zalo của trợ lý: [tên hiển thị]", kết quả 3 phép thử (Zalo, phiên đã lưu, trả lời bằng AI đã chọn).
+1. Ghi tiến độ: đường dẫn thư mục bot, phiên bản `0.1.0-pc-codex.preview.48`, AI làm bộ não trả lời và đường dẫn ghi ở Bước 5, ID quản lý, một dòng riêng "Tên Zalo của trợ lý: [tên hiển thị]", kết quả 3 phép thử (Zalo, phiên đã lưu, trả lời bằng AI đã chọn).
+2. Tạo lối tắt tên `Bot Zalo - [tên trợ lý]` trên màn hình chính, trỏ tới thư mục bot, để người học tìm lại thư mục khi cần mở AI ở đó:
 
-Báo người học đúng câu: "Xong Bài 1. Bot đã chạy được trên Zalo. Sang Bài 2 để cài cách giao tiếp cho trợ lý Chatbot: https://sontyphu.github.io/bot-zalo-pc/#bai-2"
+```powershell
+$desktop = [Environment]::GetFolderPath('Desktop')
+$ws = New-Object -ComObject WScript.Shell
+$lt = $ws.CreateShortcut((Join-Path $desktop 'Bot Zalo - <tên trợ lý>.lnk'))
+$lt.TargetPath = '<đường dẫn thư mục bot>'
+$lt.Save()
+```
+
+3. Báo người học: "Bot đã chạy được trên Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Giờ mình cài cách nói chuyện cho trợ lý, chỉ mất 5 câu hỏi." Rồi làm ngay Bước 8, không chờ người học gửi lệnh mới.
+
+## Bước 8. Cài bộ não cho trợ lý
+
+Tải https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md, lưu thành `AGENTS.md` trong thư mục bot (thay bản thử), rồi làm theo phần khởi tạo của tệp đó ngay trong cuộc trò chuyện này. Chuyển máy (mục G) thì bỏ qua bước này, vì bộ não lấy từ GitHub về.
 
 ## Phần dùng sau khi cài
 
-Các mục dưới đây làm khi người học tới Bài 4 và Bài 5 và gửi lệnh tương ứng. Mọi lệnh npm chạy trong `.he-thong/bot`. Một nick Zalo chỉ chạy một tiến trình bot.
+Các mục dưới đây làm khi người học tới Bài 4 và Bài 5 và gửi lệnh tương ứng. Một nick Zalo chỉ chạy một tiến trình bot.
+
+**Tìm thư mục bot trước.** Thư mục đang mở có `.he-thong/bot` thì dùng luôn. Không có thì đọc sổ chỗ cài `%USERPROFILE%\.bot-zalo-pc\noi-cai.txt`: một dòng thì dùng dòng đó, nhiều dòng thì hỏi người học làm với trợ lý nào (gọi theo tên Zalo). Không có sổ thì tìm thư mục có `.he-thong\bot\package.json` ở `%USERPROFILE%`, màn hình chính, Documents và gốc các ổ đĩa (sâu tối đa 2 cấp), tìm thấy thì ghi lại vào sổ. Không thấy thì hỏi người học đường dẫn. Mọi lệnh npm chạy trong `.he-thong/bot` của thư mục bot đó.
 
 ### A. Chạy bot hằng ngày
 
@@ -246,8 +287,8 @@ Bộ não chỉ chứa chữ nên đưa lên GitHub được. Thư mục `.he-th
 
 1. Kiểm `git --version`. Thiếu thì cài: `winget install --id Git.Git -e`.
 2. Người học cần tài khoản GitHub. Chưa đăng nhập thì **dừng chờ**: cài GitHub CLI (`winget install --id GitHub.cli -e`), nhờ người học chạy `gh auth login` và tự đăng nhập.
-3. Kiểm `.gitignore` trong thư mục bộ não có dòng `.he-thong/`. Thiếu thì thêm trước khi làm gì khác.
-4. Trong thư mục bộ não: `git init`, `git add .`, rồi chạy `git status` và kiểm không có tệp nào trong `.he-thong`. Có thì dừng, sửa `.gitignore`. Đúng rồi mới `git commit -m "Bo nao bot Zalo"` và tạo kho **Private**: `gh repo create bot-zalo-bo-nao --private --source . --push`.
+3. Kiểm `.gitignore` trong thư mục bot có dòng `.he-thong/`. Thiếu thì thêm trước khi làm gì khác.
+4. Trong thư mục bot: `git init`, `git add .`, rồi chạy `git status` và kiểm không có tệp nào trong `.he-thong`. Có thì dừng, sửa `.gitignore`. Đúng rồi mới `git commit -m "Bo nao bot Zalo"` và tạo kho **Private**: `gh repo create bot-zalo-bo-nao --private --source . --push`.
 5. Mỗi lần sửa bộ não xong: `git add .`, `git commit`, `git push`.
 6. Đạt khi trang kho trên GitHub hiện chữ Private, có đủ các tệp `.md` và không có thư mục `.he-thong`.
 
@@ -261,8 +302,8 @@ Dữ liệu bot gồm tin nhóm, lịch nhắc, sổ việc. Dữ liệu này ch
 ### G. Chuyển sang máy khác
 
 1. Máy cũ: sao lưu bộ não (mục E) và dữ liệu bot (mục F). Dừng bot ở máy cũ.
-2. Máy mới: tạo thư mục `bot-zalo` trống, cài lại bằng chính tệp này từ Bước 1 tới Bước 6. Phiên Zalo không chép sang được, nên phải quét QR lại.
-3. Lấy bộ não về: xoá 3 tệp thử (`AGENTS.md`, `index.md`, `ma-thu.md`) và tệp `.gitignore`. Chạy `gh repo clone bot-zalo-bo-nao .tam-bo-nao`, chuyển mọi thứ trong `.tam-bo-nao` (kể cả `.git` và `.gitignore`) ra thư mục bộ não, rồi xoá `.tam-bo-nao`. Không động vào `.he-thong`.
+2. Máy mới: cài lại bằng chính tệp này từ Bước 1 tới Bước 7, bỏ qua Bước 8. Phiên Zalo không chép sang được, nên phải quét QR lại.
+3. Lấy bộ não về: xoá 3 tệp thử (`AGENTS.md`, `index.md`, `ma-thu.md`) và tệp `.gitignore`. Chạy `gh repo clone bot-zalo-bo-nao .tam-bo-nao`, chuyển mọi thứ trong `.tam-bo-nao` (kể cả `.git` và `.gitignore`) ra thư mục bot, rồi xoá `.tam-bo-nao`. Không động vào `.he-thong`.
 4. Khôi phục dữ liệu: `npm.cmd run khoi-phuc -- "D:/sao-luu/bot-zalo.backup"` để xem trước, đúng rồi chạy lại kèm `--xac-nhan`. Nhóm bị tắt sau khôi phục: kiểm rồi bật lại bằng `/batnhom`. Chat riêng đang tắt thì chủ bot nhắn `/bat`.
 5. Dựng lại `codex-project.json` theo đường dẫn máy mới, giữ ID cũ.
 
