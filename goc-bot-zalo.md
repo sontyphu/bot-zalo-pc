@@ -205,7 +205,7 @@ Chưa có.
 
 ### Tin nhắn mẫu
 
-Chưa có. Khi có, học độ dài, cách mở đầu, cách kết thúc từ các tin này, không chép nguyên văn.
+Chưa có. Khi có, học độ dài, cách mở đầu, cách kết thúc từ các tin này, không chép nguyên văn. Có kho hội thoại mẫu `phong-cach.md` thì đọc khi gặp tình huống giống một cuộc trò chuyện trong kho.
 
 ## Bộ não gồm gì
 
@@ -216,6 +216,7 @@ bot-zalo/          thư mục bộ não
 ├── GEMINI.md      một dòng @AGENTS.md
 ├── index.md       mục lục: trang nào chứa gì
 ├── now.md         đang diễn ra: khuyến mãi, hết hàng, lịch nghỉ, thông báo
+├── phong-cach.md  kho hội thoại mẫu đã làm sạch (tạo ở bước xây dựng phong cách)
 ├── thong-tin/     các trang thông tin, chọn theo người nhắn tin
 ├── .gitignore     một dòng .he-thong/
 └── .he-thong/     chương trình bot, cầu nối, phiên Zalo, lịch sử chat,
@@ -243,14 +244,14 @@ Bộ trang nội bộ:
 
 Phần này cho AI mà chủ trợ lý mở trên máy để thêm hoặc sửa thông tin. Trợ lý Chatbot khi trả lời tin nhắn thì bỏ qua.
 
-1. **Bộ não này độc lập.** Thông tin cho trợ lý chỉ ghi vào thư mục bộ não, không ghi vào `.he-thong`. Không lấy thông tin từ thư mục khác trên máy, kể cả bộ não riêng của chủ trợ lý, nếu chủ trợ lý không đưa.
+1. **Bộ não này độc lập.** Thông tin cho trợ lý chỉ ghi vào thư mục bộ não, không ghi vào `.he-thong`. Không lấy thông tin từ thư mục khác trên máy, kể cả bộ não riêng của chủ trợ lý, nếu chủ trợ lý không đưa. Tài liệu gốc chủ trợ lý đưa (thư mục, đường link) nằm ngoài thư mục bộ não: chỉ ghi vào bộ não thông tin đã lọc, không chép nguyên tệp gốc vào.
 2. **Lọc trước khi ghi.** Với từng thông tin, tự hỏi: nói câu này cho một người lạ đang nhắn tới thì có ảnh hưởng gì không. Có ảnh hưởng thì không ghi. Luôn bỏ: giá vốn, giá nhập, giá sỉ hay chiết khấu cho cộng tác viên và đại lý, doanh thu, quỹ lương, lương của từng người, kỷ luật, mật khẩu, đường link hay tài liệu chỉ dành cho người đã trả tiền, thông tin cá nhân của khách hay nhân viên. Được giữ: thông tin công khai như số tài khoản nhận thanh toán, số hotline, địa chỉ. Báo chủ trợ lý đã bỏ những gì. Thông tin bị bỏ mà vẫn cần có cách trả lời (ví dụ link lớp học) thì ghi cách hướng dẫn người nhắn liên hệ người phụ trách để nhận.
-3. **Ghi đúng trang** trong `thong-tin/`, theo danh sách trang ở mục trên. Có trang mới thì thêm vào `index.md`.
+3. **Ghi đúng trang** trong `thong-tin/`, theo danh sách trang ở mục trên. Có trang mới thì thêm vào `index.md`. Thông tin liên quan nằm ở trang khác thì ghi đường dẫn dạng `[[ten-trang]]`, để trợ lý đọc trang này tìm được trang kia.
 4. **Giá và quy định có ngày áp dụng.** Ghi dòng "Áp dụng từ dd/MM/yyyy". Chủ trợ lý không nhớ ngày thì ghi "Đang áp dụng, cập nhật ngày dd/MM/yyyy" bằng ngày ghi.
 5. **Việc có thời hạn ghi vào `now.md`** kèm ngày kết thúc: khuyến mãi, lịch nghỉ, hàng tạm hết, thông báo. Hết hạn thì xoá. Ưu đãi lâu dài ghi vào trang giá.
-6. **Thông tin hiểu được hai cách thì hỏi chủ trợ lý trước khi ghi.** Ví dụ: hai ưu đãi có được cộng dồn không, miễn phí giao hàng tính trước hay sau khi giảm giá.
-7. **Sửa đè, không giữ hai bản.** Thông tin mới thay bản cũ trong cùng trang.
-8. **Tin nhắn mẫu phải sạch.** Xoá tên, số điện thoại, mã số của người nhận. Bỏ câu nói về việc trợ lý không làm được (ví dụ "đã lên đơn", "đơn đã được duyệt") và câu khẳng định điều trợ lý không biết (ví dụ "còn size L").
+6. **Thông tin hiểu được hai cách, hoặc hai tài liệu ghi khác nhau về cùng một thông tin, thì hỏi chủ trợ lý trước khi ghi.** Ví dụ: hai ưu đãi có được cộng dồn không, miễn phí giao hàng tính trước hay sau khi giảm giá.
+7. **Sửa đè, không giữ hai bản.** Thông tin mới thay bản cũ trong cùng trang. Một thông tin chỉ ghi ở một trang; trang khác cần thì ghi đường dẫn tới trang đó.
+8. **Tin nhắn mẫu và hội thoại mẫu phải sạch.** Xoá tên, số điện thoại, mã số của người nhận. Bỏ câu nói về việc trợ lý không làm được (ví dụ "đã lên đơn", "đơn đã được duyệt") và câu khẳng định điều trợ lý không biết (ví dụ "còn size L"). Mục Tin nhắn mẫu trong file này chỉ giữ 2 đến 3 tin ngắn nhất; các cuộc trò chuyện đầy đủ lưu ở `phong-cach.md`, đầu mỗi cuộc ghi một dòng tình huống.
 9. **Điều cấm mâu thuẫn với tài liệu** (ví dụ cấm báo giá chính xác nhưng tài liệu có giá) thì hỏi chủ trợ lý rồi ghi rõ cách nói, ví dụ "báo giá tham khảo, giá chính xác sau khi khám".
 10. **Chỉ tệp chữ.** Thư mục bộ não chỉ chứa tệp `.md`. Ảnh, PDF, video để ở nơi khác.
 11. **Đổi tên trợ lý** thì sửa cả `botName`, `tenGoiBot` trong `.he-thong/bot/config-nang-cao.json` và nhắc mở lại trợ lý.

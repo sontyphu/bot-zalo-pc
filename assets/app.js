@@ -30,7 +30,7 @@ const MOC_CU = {
   'bai-5': 'van-hanh', 'bai-6': 'van-hanh', 'sao-luu': 'van-hanh', 'nhieu-may': 'van-hanh', 'su-co': 'van-hanh', 'an-toan': 'van-hanh',
 };
 const neo = location.hash.slice(1);
-if (neo && !document.getElementById(neo) && MOC_CU[neo]) {
+if (neo && !document.getElementById(neo) && MOC_CU[neo] && !location.pathname.endsWith('/' + MOC_CU[neo] + '/')) {
   const goc = document.querySelector('link[rel=stylesheet]').href.replace(/assets\/.*$/, '');
   const giuNeo = /^(bai-\d|nhan-file|kiem-bo-chay)$/.test(neo) ? '' : '#' + neo;
   location.replace(goc + MOC_CU[neo] + '/' + giuNeo);
