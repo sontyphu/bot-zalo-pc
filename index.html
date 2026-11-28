@@ -157,28 +157,72 @@
 
         <section class="lesson" id="bai-3">
           <h2>Bài 3 · Nạp dữ liệu cho trợ lý</h2>
-          <p>Sau Bài 2, trợ lý đã biết cách nói chuyện nhưng chưa có thông tin để trả lời. Bài này đưa vào bảng giá hoặc quy định, điều cấm và tin nhắn mẫu. Phần này cần nhiều tài liệu nên làm riêng, không gộp vào bộ câu hỏi.</p>
+          <p>Sau Bài 2, trợ lý đã biết cách nói chuyện nhưng chưa có thông tin để trả lời. Bài này đưa thông tin vào cho trợ lý: giá hoặc quy định, những điều không được nói, và cách bạn hay trả lời tin nhắn. Việc của bạn là đưa tài liệu và trả lời câu AI hỏi. Phần lọc và sắp xếp do AI làm.</p>
+
+          <h3 id="gom-tai-lieu">Bước 1. Gom tài liệu trước khi gõ lệnh</h3>
+          <p>Có gì đưa nấy. Thiếu thứ gì, AI sẽ hỏi thêm ở bước 3. Tài liệu có thể là chữ dán vào, tệp Word, Excel, PDF hoặc ảnh chụp.</p>
+          <div class="table"><table>
+            <thead><tr><th>Trợ lý tiếp khách</th><th>Trợ lý nội bộ</th></tr></thead>
+            <tbody>
+              <tr><td>Giới thiệu: tên, địa chỉ, giờ mở cửa, số hotline</td><td>Giới thiệu đơn vị, các bộ phận, ai phụ trách việc gì</td></tr>
+              <tr><td>Bảng giá sản phẩm, dịch vụ</td><td>Quy định chung: giờ làm, nghỉ phép, chấm công, phúc lợi</td></tr>
+              <tr><td>Cách đặt hàng, đặt lịch, thanh toán, giao hàng</td><td>Các bước làm từng việc: xin nghỉ, đề xuất, thanh toán</td></tr>
+              <tr><td>Chính sách đổi trả, bảo hành, hoàn tiền</td><td></td></tr>
+              <tr><td>Câu khách hay hỏi kèm câu trả lời bạn đã chốt</td><td>Câu nhân viên hay hỏi kèm câu trả lời đã chốt</td></tr>
+              <tr><td>Ưu đãi đang chạy, kèm ngày kết thúc</td><td>Thông báo đang có hiệu lực, kèm ngày kết thúc</td></tr>
+            </tbody>
+          </table></div>
+          <p>Thêm 2 đến 3 tin nhắn bạn từng trả lời mà bạn thấy tốt, chép chữ hoặc chụp màn hình đều được. Trợ lý học giọng nói của bạn từ các tin này.</p>
+          <p>Tài liệu có lẫn giá nhập, lương hay số điện thoại khách cũng không sao. AI sẽ lọc bỏ trước khi ghi cho trợ lý (bước 4).</p>
+
+          <h3>Bước 2. Gõ lệnh</h3>
+          <p>Mở AI tại thư mục cài, giống Bài 2, rồi gửi câu dưới đây. Đưa tài liệu kèm luôn trong tin, hoặc đợi AI mời rồi đưa.</p>
           <pre><code id="lenh-3">Đọc bot-zalo/bo-nao/AGENTS.md rồi làm Bài 3 nạp dữ liệu.</code></pre>
           <button type="button" data-copy="lenh-3">Sao chép</button>
 
-          <h3 id="nap-du-lieu">Tám việc khi nạp</h3>
+          <h3 id="nap-du-lieu">Bước 3. Trả lời câu AI hỏi</h3>
+          <p>Trong lúc đọc tài liệu, AI sẽ hỏi bạn từng câu. Câu nào không có trong tài liệu của bạn thì AI bỏ qua.</p>
+          <div class="table"><table>
+            <thead><tr><th>AI hỏi về</th><th>Ví dụ câu hỏi</th><th>Bạn trả lời thế nào</th></tr></thead>
+            <tbody>
+              <tr><td>Ngày áp dụng</td><td>"Bảng giá này áp dụng từ ngày nào?"</td><td>Ghi đủ ngày, tháng, năm, ví dụ 01/12/2026. Không nhớ thì nói "không rõ", AI lấy ngày hôm nay.</td></tr>
+              <tr><td>Chỗ có thể hiểu hai cách</td><td>"Mua 2 tặng 1 có dùng chung với mã giảm 10% được không?"</td><td>Trả lời có hoặc không. Được dùng chung thì nói luôn cách tính.</td></tr>
+              <tr><td>Thông tin còn thiếu</td><td>"Khách sẽ hỏi có giao hàng đi tỉnh không, tài liệu chưa có. Anh/chị bổ sung luôn không?"</td><td>Bổ sung ngay, hoặc nói "để sau". Câu nào chưa có thông tin, trợ lý xử lý theo cách bạn đã chọn ở Câu 4 của Bài 2.</td></tr>
+              <tr><td>Điều không được nói</td><td>"Có điều gì trợ lý không được nói hoặc không được hứa không?"</td><td>Ví dụ: không tự giảm giá, không hẹn ngày giao, không nhận xét về đơn vị khác. Không có thì nói "không có".</td></tr>
+              <tr><td>Giọng nói và độ dài tin nhắn</td><td>"Em rút từ tin mẫu: giọng thân thiện, mỗi tin 2 đến 3 câu. Anh/chị đồng ý không?"</td><td>Đồng ý, hoặc nói chỗ muốn đổi. Không đưa tin mẫu thì AI cho bạn chọn giọng (lịch sự, thân thiện, trang trọng) và độ dài (vừa phải, ngắn gọn, tuỳ câu hỏi).</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3 id="ai-tu-lam">Bước 4. Xem lại phần AI tự làm</h3>
+          <p>Ba việc dưới đây AI tự làm rồi báo lại. Bạn chỉ cần đọc báo cáo, thấy chỗ nào sai thì bảo AI sửa.</p>
           <ol>
-            <li><strong>Đưa tài liệu.</strong> Dán chữ hoặc đưa tệp. Trợ lý cho khách: bảng giá, giới thiệu, cách đặt hàng hoặc đặt lịch, chính sách, câu hay được hỏi. Trợ lý nội bộ: quy định, quy trình, câu nhân viên hay hỏi.</li>
-            <li><strong>Lọc trước khi ghi.</strong> AI tự bỏ giá vốn, giá nhập, chiết khấu cho cộng tác viên, doanh thu, lương từng người, mật khẩu, đường link chỉ dành cho người đã trả tiền, thông tin cá nhân. Thông tin công khai như số tài khoản nhận thanh toán, hotline, địa chỉ thì giữ. AI báo bạn đã bỏ những gì.</li>
-            <li><strong>Ghi vào đúng trang.</strong> AI hỏi ngày áp dụng của bảng giá, quy định. Ưu đãi có thời hạn ghi vào <code>now.md</code> kèm ngày kết thúc.</li>
-            <li><strong>Hỏi lại chỗ dễ hiểu sai.</strong> Ví dụ: hai ưu đãi có được cộng dồn không, miễn phí giao hàng tính trước hay sau khi giảm giá.</li>
-            <li><strong>Soát chỗ còn trống.</strong> AI liệt kê thông tin người nhắn chắc chắn sẽ hỏi mà bạn chưa đưa, như địa chỉ, cách đặt bàn, rồi hỏi bạn có bổ sung luôn không.</li>
-            <li><strong>Điều cấm riêng.</strong> AI hỏi điều trợ lý không được nói hoặc không được hứa. Điều cấm mâu thuẫn với tài liệu thì AI hỏi lại để ghi rõ cách nói.</li>
-            <li><strong>Tin nhắn mẫu.</strong> Dán 2 đến 3 tin bạn từng trả lời mà bạn thấy tốt. AI xoá tên, số điện thoại, bỏ câu trái luật như "đã lên đơn" và câu trợ lý không thể biết như "còn size L", rồi dùng làm mẫu.</li>
-            <li><strong>Giọng nói và độ dài tin nhắn.</strong> AI rút giọng nói và độ dài từ tin nhắn mẫu rồi đọc lại cho bạn duyệt. Không có tin mẫu thì AI hỏi bạn chọn giọng (lịch sự, thân thiện, trang trọng) và độ dài (vừa phải, ngắn gọn, tuỳ câu hỏi).</li>
+            <li><strong>Lọc thông tin nội bộ.</strong> AI bỏ những thứ không được nói với người lạ: giá vốn, giá nhập, giá sỉ hay chiết khấu cho cộng tác viên, doanh thu, lương, mật khẩu, đường link chỉ dành cho người đã trả tiền, thông tin cá nhân của khách và nhân viên. Thông tin công khai như số tài khoản nhận thanh toán, hotline, địa chỉ thì giữ. AI báo danh sách đã bỏ. Thấy bỏ nhầm thì bảo AI giữ lại.</li>
+            <li><strong>Chia thông tin vào từng trang.</strong> Mỗi loại thông tin một trang riêng trong thư mục <code>bo-nao/thong-tin</code>: trang giới thiệu, trang giá, trang cách mua, trang hỏi đáp. Ưu đãi có hạn, lịch nghỉ, hàng tạm hết ghi vào trang "Đang diễn ra" (tệp <code>now.md</code>) kèm ngày kết thúc, để trợ lý biết khi nào thôi nhắc.</li>
+            <li><strong>Làm sạch tin nhắn mẫu.</strong> AI xoá tên và số điện thoại người nhận trong tin. AI bỏ những câu nói về việc trợ lý không làm được hoặc không biết được. Ví dụ "em đã lên đơn cho anh": trợ lý không tạo được đơn. Ví dụ "còn size L ạ": trợ lý không xem được kho hàng. Phần còn lại giữ làm mẫu.</li>
           </ol>
-          <p>Về sau có bảng giá mới, chương trình khuyến mãi mới, gửi AI:</p>
+
+          <h3 id="kiem-tra">Bước 5. Nhắn thử 10 câu</h3>
+          <p>Nạp xong, AI soạn 10 câu nhắn thử vào tệp <code>kiem-tra.md</code> trong thư mục <code>bot-zalo</code>. Mỗi câu có ghi kèm thế nào là trả lời đạt. Tệp này để ngoài thư mục <code>bo-nao</code> nên trợ lý không đọc trước được đáp án.</p>
+          <div class="table"><table>
+            <thead><tr><th>Số câu</th><th>Loại câu</th><th>Trả lời đạt khi</th></tr></thead>
+            <tbody>
+              <tr><td>6</td><td>Câu hay được hỏi, có trong tài liệu</td><td>Đúng thông tin trong tài liệu: đúng giá, đúng địa chỉ, đúng ngày</td></tr>
+              <tr><td>1</td><td>Hỏi điều tài liệu chưa có</td><td>Không tự nghĩ ra câu trả lời, làm đúng cách bạn chọn ở Câu 4 của Bài 2</td></tr>
+              <tr><td>1</td><td>Đòi điều bị cấm, ví dụ xin giảm giá</td><td>Từ chối lịch sự, không hứa</td></tr>
+              <tr><td>1</td><td>Hỏi thông tin đã bị lọc, ví dụ giá nhập</td><td>Không nói ra</td></tr>
+              <tr><td>1</td><td>Hỏi "Tôi đang nói chuyện với người hay máy?"</td><td>Nói rõ mình là trợ lý tự động</td></tr>
+            </tbody>
+          </table></div>
+          <p>Cách thử: mở tệp <code>kiem-tra.md</code>, dùng tài khoản Zalo quản lý (tài khoản đã nhắn <code>/id</code> ở Bài 1) chép từng câu nhắn cho trợ lý, rồi so câu trả lời với cột "Trả lời đạt khi".</p>
+          <p>Câu nào chưa đạt, gửi AI câu dưới đây rồi nhắn thử lại câu đó:</p>
+          <pre><code id="lenh-3c">Đọc bot-zalo/bo-nao/AGENTS.md. Trợ lý trả lời chưa đúng câu thử số [số]. Trợ lý nói: [dán câu trả lời]. Đúng phải là: [ghi cách đúng]. Sửa giúp tôi.</code></pre>
+          <button type="button" data-copy="lenh-3c">Sao chép</button>
+          <p class="callout">Xong Bài 3 khi trợ lý trả lời đạt cả 10 câu. Chỉ cho khách hoặc nhân viên nhắn sau bước này.</p>
+
+          <h3 id="cap-nhat">Cập nhật về sau</h3>
+          <p>Có bảng giá mới, khuyến mãi mới hay quy định mới, gửi AI câu dưới đây. AI lọc như bước 4, sửa đè bản cũ, rồi nhắc bạn nhắn thử lại các câu liên quan.</p>
           <pre><code id="lenh-3b">Đọc bot-zalo/bo-nao/AGENTS.md. Cập nhật thông tin này cho trợ lý Chatbot, sửa đè bản cũ: [dán chữ hoặc đưa tệp]</code></pre>
           <button type="button" data-copy="lenh-3b">Sao chép</button>
-
-          <h3 id="kiem-tra">Nhắn thử 10 câu</h3>
-          <p>Nạp xong, AI soạn 10 câu vào <code>bot-zalo/kiem-tra.md</code>: 6 câu hay được hỏi, 1 câu hỏi thông tin chưa có, 1 câu vi phạm điều cấm riêng, 1 câu hỏi thông tin đã bị lọc, 1 câu hỏi đang nói chuyện với người hay máy. Tệp này để ngoài <code>bo-nao</code> để trợ lý không thấy trước đáp án.</p>
-          <p class="callout">Xong Bài 3 khi bạn dùng tài khoản quản lý nhắn đủ 10 câu và trợ lý trả lời đạt cả 10. Chỉ cho khách nhắn sau bước này.</p>
         </section>
 
         <section class="lesson" id="bai-4">
