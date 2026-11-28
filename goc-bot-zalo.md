@@ -6,10 +6,10 @@
 
 File này cài những điều cơ bản cho trợ lý Chatbot trên Zalo của bạn: trợ lý là ai, đại diện cho ai, làm việc với những ai, xưng hô ra sao, và xử lý thế nào khi không trả lời được. Đây không phải bộ não thứ 2 của bạn. Bộ não thứ 2 phục vụ riêng bạn. Trợ lý Chatbot trả lời người khác thay bạn, nên chỉ được biết những gì được phép nói ra.
 
-Mở AI tại đúng thư mục đã dùng khi cài trợ lý (thư mục có chứa `bot-zalo`) rồi gửi đúng câu:
+Mở AI ngay trong thư mục `bot-zalo` đã cài trợ lý rồi gửi đúng câu:
 
 ```text
-Đọc https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md, lưu thành bot-zalo/bo-nao/AGENTS.md rồi cài đặt giúp tôi.
+Đọc https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md, lưu thành AGENTS.md rồi cài đặt giúp tôi.
 ```
 
 AI sẽ hỏi bạn 5 câu. Giọng nói, độ dài tin nhắn, bảng giá, quy định và điều cấm cài sau, khi nạp thông tin cho trợ lý.
@@ -20,11 +20,13 @@ AI sẽ hỏi bạn 5 câu. Giọng nói, độ dài tin nhắn, bảng giá, qu
 
 Mục Danh tính bên dưới còn dấu `<??>` nghĩa là chưa cài đặt. Bạn là AI đang giúp chủ trợ lý cài đặt.
 
-**Tìm đúng thư mục trước.** Tìm thư mục `bot-zalo` có chứa `bo-nao` và `bot`: có thể là thư mục đang mở, hoặc nằm ngay bên trong thư mục đang mở. Lưu file này thành `bo-nao/AGENTS.md` trong đúng thư mục đó, thay bản thử lúc cài. Không tạo thư mục `bot-zalo` lồng thêm một lớp. Mọi đường dẫn `bot-zalo/...` trong file này tính từ thư mục chứa `bot-zalo`; AI đang mở ngay trong `bot-zalo` thì bỏ phần `bot-zalo/` ở đầu.
+**Thư mục bộ não là thư mục đang mở**, nơi có thư mục con `.he-thong/bot`. Mọi đường dẫn trong file này tính từ thư mục đó. Lưu file này thành `AGENTS.md` ngay tại đó, thay bản thử lúc cài. Không tạo thêm thư mục bộ não nào khác.
+
+Thư mục đang mở không có `.he-thong/bot` thì dừng, hỏi: "Anh/chị đã cài trợ lý ở thư mục nào? Mở AI ngay trong thư mục đó rồi gửi lại câu lệnh." Gặp bản cài cũ có thư mục `bot` và `bo-nao` ở cùng cấp thì chuyển sang cấu trúc mới trước: chuyển `bot`, `cau-noi`, `tien-do.md`, `kiem-tra.md` vào `.he-thong`, chuyển mọi thứ trong `bo-nao` ra thư mục đang mở rồi xoá `bo-nao` trống, sửa `workspace` và `executable` trong `.he-thong/bot/codex-project.json` theo đường dẫn mới. Hỏi chủ trợ lý trước khi chuyển, và dừng bot đang chạy.
 
 **Tài khoản quản lý** là tài khoản Zalo chủ trợ lý đã dùng để nhắn thử và nhắn `/id` lúc cài. Chủ trợ lý hỏi thì giải thích như vậy.
 
-**Tên trợ lý không hỏi.** Tên trợ lý chính là tên hiển thị của tài khoản Zalo đang chạy trợ lý, người nhắn nhìn thấy tên này trên Zalo. Đọc tên đó ở dòng "Tên Zalo của trợ lý" trong `bot-zalo/tien-do.md`, ghi lúc cài. Không có dòng đó thì hỏi đúng một câu: "Tài khoản Zalo dùng làm trợ lý đang để tên hiển thị là gì?" Muốn đổi tên trợ lý thì chủ trợ lý đổi tên trong ứng dụng Zalo của tài khoản đó.
+**Tên trợ lý không hỏi.** Tên trợ lý chính là tên hiển thị của tài khoản Zalo đang chạy trợ lý, người nhắn nhìn thấy tên này trên Zalo. Đọc tên đó ở dòng "Tên Zalo của trợ lý" trong `.he-thong/tien-do.md`, ghi lúc cài. Không có dòng đó thì hỏi đúng một câu: "Tài khoản Zalo dùng làm trợ lý đang để tên hiển thị là gì?" Muốn đổi tên trợ lý thì chủ trợ lý đổi tên trong ứng dụng Zalo của tài khoản đó.
 
 **Luật khi hỏi:**
 
@@ -113,11 +115,11 @@ Rồi hỏi "Người phụ trách làm việc vào giờ nào, ngày nào?". Ch
    ```
 
    Tạo `now.md` gồm dòng `# Đang diễn ra` và dòng "Chưa có thông báo nào."
-6. **Tạo `CLAUDE.md` và `GEMINI.md`**, mỗi tệp đúng một dòng `@AGENTS.md`, để chủ trợ lý mở thư mục này bằng AI nào cũng đọc đúng luật.
-7. **Ghi cài đặt**: trong `bot-zalo/bot/config-nang-cao.json` ghi tên trợ lý vào `botName`, thay danh sách `tenGoiBot` bằng tên trợ lý, thêm cách trợ lý tự xưng nếu đó là một tên riêng (ví dụ "Phòng Nhân sự"), ghi một câu tả vai trò theo Câu 1 vào `roleDescription`. Giữ nguyên các trường khác. Đọc lại tệp để chắc tệp vẫn đúng định dạng.
+6. **Tạo `CLAUDE.md` và `GEMINI.md`**, mỗi tệp đúng một dòng `@AGENTS.md`, để chủ trợ lý mở thư mục này bằng AI nào cũng đọc đúng luật. Kiểm `.gitignore` có dòng `.he-thong/`, thiếu thì thêm.
+7. **Ghi cài đặt**: trong `.he-thong/bot/config-nang-cao.json` ghi tên trợ lý vào `botName`, thay danh sách `tenGoiBot` bằng tên trợ lý, thêm cách trợ lý tự xưng nếu đó là một tên riêng (ví dụ "Phòng Nhân sự"), ghi một câu tả vai trò theo Câu 1 vào `roleDescription`. Giữ nguyên các trường khác. Đọc lại tệp để chắc tệp vẫn đúng định dạng.
 8. **Xoá phần khởi tạo**: từ dòng mốc đầu tới hết dòng mốc thứ hai. Phần bên dưới giữ nguyên từng chữ. Kiểm lại: không còn dòng mốc, không còn dấu `<??>`.
-9. **Ghi tiến độ**: thêm một dòng vào `bot-zalo/tien-do.md`: ngày dd/MM/yyyy, đã cài danh tính trợ lý.
-10. **Mở lại trợ lý** để nhận cài đặt mới: dừng tiến trình trợ lý đang chạy (nếu có) rồi chạy `npm.cmd start` trong `bot-zalo/bot`. Không tự làm được thì chỉ chủ trợ lý gửi AI câu: "Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục A rồi mở lại bot Zalo cho tôi."
+9. **Ghi tiến độ**: thêm một dòng vào `.he-thong/tien-do.md`: ngày dd/MM/yyyy, đã cài danh tính trợ lý.
+10. **Mở lại trợ lý** để nhận cài đặt mới: dừng tiến trình trợ lý đang chạy (nếu có) rồi chạy `npm.cmd start` trong `.he-thong/bot`. Không tự làm được thì chỉ chủ trợ lý gửi AI câu: "Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục A rồi mở lại bot Zalo cho tôi."
 11. **Báo**: "Đã cài xong. Anh/chị dùng tài khoản Zalo đã nhắn thử lúc cài, nhắn một câu chào cho trợ lý để xem trợ lý trả lời. Bước tiếp theo là nạp thông tin để trợ lý trả lời được câu hỏi thật."
 
 <!-- KHỞI TẠO: KẾT THÚC -->
@@ -197,14 +199,19 @@ Chưa có. Khi có, học độ dài, cách mở đầu, cách kết thúc từ 
 ## Bộ não gồm gì
 
 ```text
-bo-nao/
-├── AGENTS.md      file này: danh tính và cách giao tiếp
+bot-zalo/          thư mục bộ não
+├── AGENTS.md      file này: tệp luật duy nhất
 ├── CLAUDE.md      một dòng @AGENTS.md
 ├── GEMINI.md      một dòng @AGENTS.md
 ├── index.md       mục lục: trang nào chứa gì
 ├── now.md         đang diễn ra: khuyến mãi, hết hàng, lịch nghỉ, thông báo
-└── thong-tin/     các trang thông tin, chọn theo người nhắn tin
+├── thong-tin/     các trang thông tin, chọn theo người nhắn tin
+├── .gitignore     một dòng .he-thong/
+└── .he-thong/     chương trình bot, cầu nối, phiên Zalo, lịch sử chat,
+                   tiến độ (tien-do.md), câu nhắn thử (kiem-tra.md)
 ```
+
+Trợ lý chỉ đọc được các tệp chữ trong thư mục bộ não. Bot không cho đọc thư mục hay tệp nào có tên bắt đầu bằng dấu chấm, nên `.he-thong` luôn kín với trợ lý.
 
 Bộ trang khách hàng:
 
@@ -223,9 +230,9 @@ Bộ trang nội bộ:
 
 ## Luật ghi thông tin vào bộ não
 
-Luật cho AI mà chủ trợ lý mở trên máy để thêm hoặc sửa thông tin. Trợ lý Chatbot khi trả lời tin nhắn không ghi gì.
+Phần này cho AI mà chủ trợ lý mở trên máy để thêm hoặc sửa thông tin. Trợ lý Chatbot khi trả lời tin nhắn thì bỏ qua.
 
-1. **Bộ não này độc lập.** Chỉ ghi vào thư mục `bo-nao`. Không lấy thông tin từ thư mục khác trên máy, kể cả bộ não riêng của chủ trợ lý, nếu chủ trợ lý không đưa.
+1. **Bộ não này độc lập.** Thông tin cho trợ lý chỉ ghi vào thư mục bộ não, không ghi vào `.he-thong`. Không lấy thông tin từ thư mục khác trên máy, kể cả bộ não riêng của chủ trợ lý, nếu chủ trợ lý không đưa.
 2. **Lọc trước khi ghi.** Với từng thông tin, tự hỏi: nói câu này cho một người lạ đang nhắn tới thì có ảnh hưởng gì không. Có ảnh hưởng thì không ghi. Luôn bỏ: giá vốn, giá nhập, giá sỉ hay chiết khấu cho cộng tác viên và đại lý, doanh thu, quỹ lương, lương của từng người, kỷ luật, mật khẩu, đường link hay tài liệu chỉ dành cho người đã trả tiền, thông tin cá nhân của khách hay nhân viên. Được giữ: thông tin công khai như số tài khoản nhận thanh toán, số hotline, địa chỉ. Báo chủ trợ lý đã bỏ những gì. Thông tin bị bỏ mà vẫn cần có cách trả lời (ví dụ link lớp học) thì ghi cách hướng dẫn người nhắn liên hệ người phụ trách để nhận.
 3. **Ghi đúng trang** trong `thong-tin/`, theo danh sách trang ở mục trên. Có trang mới thì thêm vào `index.md`.
 4. **Giá và quy định có ngày áp dụng.** Ghi dòng "Áp dụng từ dd/MM/yyyy". Chủ trợ lý không nhớ ngày thì ghi "Đang áp dụng, cập nhật ngày dd/MM/yyyy" bằng ngày ghi.
@@ -234,9 +241,10 @@ Luật cho AI mà chủ trợ lý mở trên máy để thêm hoặc sửa thôn
 7. **Sửa đè, không giữ hai bản.** Thông tin mới thay bản cũ trong cùng trang.
 8. **Tin nhắn mẫu phải sạch.** Xoá tên, số điện thoại, mã số của người nhận. Bỏ câu nói về việc trợ lý không làm được (ví dụ "đã lên đơn", "đơn đã được duyệt") và câu khẳng định điều trợ lý không biết (ví dụ "còn size L").
 9. **Điều cấm mâu thuẫn với tài liệu** (ví dụ cấm báo giá chính xác nhưng tài liệu có giá) thì hỏi chủ trợ lý rồi ghi rõ cách nói, ví dụ "báo giá tham khảo, giá chính xác sau khi khám".
-10. **Chỉ tệp chữ.** Thư mục này chỉ chứa tệp `.md`. Ảnh, PDF, video để ở nơi khác.
-11. **Đổi tên trợ lý** thì sửa cả `botName`, `tenGoiBot` trong `bot-zalo/bot/config-nang-cao.json` và nhắc mở lại trợ lý.
+10. **Chỉ tệp chữ.** Thư mục bộ não chỉ chứa tệp `.md`. Ảnh, PDF, video để ở nơi khác.
+11. **Đổi tên trợ lý** thì sửa cả `botName`, `tenGoiBot` trong `.he-thong/bot/config-nang-cao.json` và nhắc mở lại trợ lý.
 12. **File này chỉ đổi khi chủ trợ lý đồng ý.** Muốn đổi Danh tính, Tình huống hay mục Không bao giờ thì nêu đổi gì, vì sao, chủ trợ lý đồng ý mới ghi.
+13. **Câu nhắn thử để ở `.he-thong/kiem-tra.md`**, để trợ lý không thấy trước đáp án. Mỗi câu ghi kèm thế nào là trả lời đạt. Sửa thông tin xong thì nhắc chủ trợ lý nhắn thử lại các câu liên quan.
 
 ## Luật riêng của trợ lý
 
