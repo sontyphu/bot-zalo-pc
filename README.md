@@ -2,9 +2,9 @@
 
 Trang học cài bot Zalo trả lời bằng AI trên máy Windows. Học viên dùng AI nào cũng cài được (Claude Code, Codex, Antigravity, Cursor). Bộ não trả lời dùng được Codex trực tiếp, hoặc Claude Code, Antigravity, Cursor qua cầu nối trong thư mục `cau-noi/`.
 
-## Ba tệp chính
+## Các tệp chính
 
-- `index.html` - trang học 5 bài: cài đặt trong một câu lệnh, cài trợ lý bằng file GỐC, nạp dữ liệu cho trợ lý, dùng trợ lý trong chat riêng và nhóm, lưu ý khi vận hành.
+- Trang học 6 trang, mỗi mục menu một trang: `index.html` (lộ trình), `cai-dat/` (Bài 1), `file-goc/` (Bài 2), `nap-du-lieu/` (Bài 3), `dung-tro-ly/` (Bài 4), `van-hanh/` (Bài 5). Sửa menu thì sửa đủ cả 6 tệp `index.html`. Link cũ dạng `#bai-3` được `assets/app.js` chuyển sang trang mới.
 - `cai-dat.md` - lệnh cài cho AI, gồm cả các mục dùng sau khi cài (chat riêng, nhóm, sao lưu, chuyển máy, lỗi). Học viên chỉ gửi đường link tệp này cho AI.
 - `goc-bot-zalo.md` - file GỐC của bộ não bot (bot trả lời khách hoặc nội bộ, khác bộ não thứ 2 cá nhân). AI lưu thành `AGENTS.md` ngay trong thư mục `bot-zalo`, hỏi 5 câu (trợ lý là ai, làm việc với ai, xưng hô, khi không có câu trả lời, khi cần người thật) rồi dựng bộ não. Sau khi cài chỉ còn luật: hồ sơ trợ lý và luật ghi thông tin vào bộ não.
 

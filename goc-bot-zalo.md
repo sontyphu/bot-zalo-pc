@@ -28,7 +28,7 @@ Mục Danh tính bên dưới còn dấu `<??>` nghĩa là chưa cài đặt. B�
 2. Thư mục đang mở có `.he-thong/bot`.
 3. Sổ chỗ cài `%USERPROFILE%\.bot-zalo-pc\noi-cai.txt`, mỗi dòng `<đường dẫn> | <tên Zalo>`. Một dòng thì dùng dòng đó. Nhiều dòng thì hỏi: "Anh/chị muốn cài cho trợ lý nào?" kèm danh sách tên Zalo.
 4. Không có sổ: tìm thư mục có `.he-thong\bot\package.json` ở `%USERPROFILE%`, màn hình chính, Documents và gốc các ổ đĩa (sâu tối đa 2 cấp). Tìm thấy thì ghi lại vào sổ.
-5. Vẫn không thấy: báo "Máy này chưa cài bot Zalo. Anh/chị cài bot trước theo https://sontyphu.github.io/bot-zalo-pc/#bai-1" rồi dừng.
+5. Vẫn không thấy: báo "Máy này chưa cài bot Zalo. Anh/chị cài bot trước theo https://sontyphu.github.io/bot-zalo-pc/cai-dat/" rồi dừng.
 
 Thư mục bot khác thư mục đang mở thì ghi tệp vào thư mục bot; AI hỏi quyền ghi ra ngoài thì nhờ chủ trợ lý bấm đồng ý.
 

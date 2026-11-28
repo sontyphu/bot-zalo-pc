@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tự cài bot Zalo trả lời bằng AI trên máy Windows: một câu lệnh để cài, một file GỐC để dựng bộ não.">
+  <title>Bài 4 · Dùng trợ lý · Bot Zalo PC</title>
+  <link rel="stylesheet" href="../assets/style.css?v=pc51-1">
+  <script src="../assets/app.js?v=pc51-1" defer></script>
+</head>
+<body>
+  <aside class="lesson-sidebar" id="muc-luc">
+    <div class="brand">BOT ZALO PC</div>
+    <div class="sub">Học bằng thực hành trên Windows</div>
+    <nav class="side-links" aria-label="Các bài học">
+      <a href="../">Lộ trình</a>
+      <a href="../cai-dat/" class="nav-lesson">1 · Cài đặt</a>
+      <a href="../file-goc/" class="nav-lesson">2 · File GỐC</a>
+      <a href="../nap-du-lieu/" class="nav-lesson">3 · Nạp dữ liệu</a>
+      <a href="../dung-tro-ly/" class="nav-lesson active" aria-current="page">4 · Dùng trợ lý</a>
+      <a href="../van-hanh/" class="nav-lesson">5 · Vận hành</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu" type="button" aria-controls="muc-luc" aria-expanded="false">Mục lục</button>
+      <span>Trang học Bot Zalo PC</span>
+    </header>
+    <main>
+      <article>
+        <section class="lesson">
+          <h1>Bài 4 · Dùng trợ lý trên Zalo</h1>
+          <p>Mỗi lần dùng, bot phải đang chạy trên máy. Mở AI ở thư mục bot (lối tắt Bot Zalo trên màn hình) và gửi:</p>
+          <pre><code id="lenh-4">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục A rồi mở bot Zalo cho tôi.</code></pre>
+          <button type="button" data-copy="lenh-4">Sao chép</button>
+
+          <h3 id="chat-rieng">Chat cá nhân</h3>
+          <p>Nick quản lý (nick đã nhắn thử ở Bài 1) nhắn riêng cho nick bot là hỏi được ngay. Muốn người khác hỏi được trong chat riêng, bạn cấp quyền cho từng người:</p>
+          <ol>
+            <li>Người đó nhắn riêng cho bot một câu bất kỳ.</li>
+            <li>Bạn gửi AI câu dưới đây kèm tên người đó.</li>
+            <li>Người đó hỏi thử một câu. Bot trả lời được là xong. Họ thử nhắn <code>/tat</code> thì bot vẫn chạy, vì chỉ nick quản lý điều khiển được bot.</li>
+          </ol>
+          <pre><code id="lenh-4b">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục B. Cấp quyền hỏi bot trong chat riêng cho người vừa nhắn tin cho bot. Chỉ cấp cho đúng người đó.</code></pre>
+          <button type="button" data-copy="lenh-4b">Sao chép</button>
+
+          <h3 id="chat-nhom">Chat trong nhóm</h3>
+          <ol>
+            <li>Thêm nick bot vào nhóm Zalo bằng điện thoại. Bot không tự vào nhóm.</li>
+            <li>Từ nick quản lý, nhắn riêng cho bot: <code>/themnhom Tên nhóm</code>. Bot báo đã nối là xong.</li>
+            <li>Trong nhóm, gõ @ rồi chọn đúng nick bot, kèm câu hỏi. Hoặc bấm Trả lời dưới một tin của bot. Bot trả lời ngay dưới tin hỏi.</li>
+          </ol>
+          <p>Lệnh quản lý nhóm, nhắn riêng cho bot từ nick quản lý:</p>
+          <div class="table"><table>
+            <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+            <tbody>
+              <tr><td><code>/nhom</code></td><td>Xem các nhóm đã nối và ai được hỏi</td></tr>
+              <tr><td><code>/tatnhom Tên nhóm</code></td><td>Tạm dừng trả lời ở nhóm đó</td></tr>
+              <tr><td><code>/batnhom Tên nhóm</code></td><td>Bật lại</td></tr>
+              <tr><td><code>/mothanhvien Tên nhóm</code></td><td>Mọi thành viên nhóm hỏi được bot</td></tr>
+              <tr><td><code>/dongthanhvien Tên nhóm</code></td><td>Trở lại chỉ người được cấp quyền mới hỏi được</td></tr>
+            </tbody>
+          </table></div>
+          <p>Muốn chỉ vài người trong nhóm hỏi được, hoặc muốn bot đọc tệp gửi trong nhóm, gửi AI:</p>
+          <pre><code id="lenh-4c">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục C. Cài nhóm [tên nhóm] cho bot: chỉ [tên những người] được hỏi. Hỏi tôi có cần bot đọc tệp trong nhóm không.</code></pre>
+          <button type="button" data-copy="lenh-4c">Sao chép</button>
+          <p class="callout">Xong Bài 4 khi trợ lý trả lời đúng trong chat riêng của một người được cấp quyền, và trả lời đúng khi được @ trong một nhóm thử.</p>
+        </section>
+
+        <footer>Bot, bộ não và dữ liệu chat nằm trên máy của bạn. Không có máy chủ trung gian.</footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

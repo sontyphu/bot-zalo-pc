@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tự cài bot Zalo trả lời bằng AI trên máy Windows: một câu lệnh để cài, một file GỐC để dựng bộ não.">
+  <title>Bài 1 · Cài đặt · Bot Zalo PC</title>
+  <link rel="stylesheet" href="../assets/style.css?v=pc51-1">
+  <script src="../assets/app.js?v=pc51-1" defer></script>
+</head>
+<body>
+  <aside class="lesson-sidebar" id="muc-luc">
+    <div class="brand">BOT ZALO PC</div>
+    <div class="sub">Học bằng thực hành trên Windows</div>
+    <nav class="side-links" aria-label="Các bài học">
+      <a href="../">Lộ trình</a>
+      <a href="../cai-dat/" class="nav-lesson active" aria-current="page">1 · Cài đặt</a>
+      <a href="../file-goc/" class="nav-lesson">2 · File GỐC</a>
+      <a href="../nap-du-lieu/" class="nav-lesson">3 · Nạp dữ liệu</a>
+      <a href="../dung-tro-ly/" class="nav-lesson">4 · Dùng trợ lý</a>
+      <a href="../van-hanh/" class="nav-lesson">5 · Vận hành</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu" type="button" aria-controls="muc-luc" aria-expanded="false">Mục lục</button>
+      <span>Trang học Bot Zalo PC</span>
+    </header>
+    <main>
+      <article>
+        <section class="lesson">
+          <h1>Bài 1 · Cài đặt trong một câu lệnh</h1>
+          <p>Bạn gửi một câu cho AI. AI hỏi bạn chỗ cài, tự tải và kiểm bộ chạy bot, tự cài phần còn thiếu trên máy, nối bot với Zalo, thử cho bot trả lời một câu, rồi chuyển luôn sang Bài 2 trong cùng cuộc trò chuyện.</p>
+
+          <h3 id="chuan-bi">Chuẩn bị</h3>
+          <div class="table"><table>
+            <thead><tr><th>Cần có</th><th>Vì sao</th></tr></thead>
+            <tbody>
+              <tr><td>Máy tính Windows, có mạng</td><td>Bot chạy ngay trên máy này. Máy tắt hoặc ngủ thì bot ngừng trả lời.</td></tr>
+              <tr><td>Một AI chạy trên máy: Claude Code, Codex, Antigravity hoặc Cursor</td><td>AI này làm hộ bạn toàn bộ phần cài đặt, và cũng là bộ não soạn câu trả lời cho trợ lý.</td></tr>
+              <tr><td>Tài khoản của AI đó (Claude, ChatGPT, Google hoặc Cursor), dùng được bản dòng lệnh</td><td>Trợ lý gọi AI này để soạn từng câu trả lời. AI nào cũng được: với Claude, Antigravity, Cursor, AI cài đặt sẽ cài thêm một cầu nối nhỏ.</td></tr>
+              <tr><td>Một nick Zalo riêng cho bot, kèm điện thoại đăng nhập nick đó</td><td>Bot nói chuyện bằng nick này. Không dùng nick chính của bạn.</td></tr>
+              <tr><td>Một nick Zalo khác</td><td>Để nhắn thử cho bot và làm nick quản lý bot.</td></tr>
+            </tbody>
+          </table></div>
+          <p>Máy chưa có Node.js (phần nền để chạy bot) cũng không sao. AI thấy thiếu sẽ tự cài.</p>
+
+          <h3>Câu lệnh cài</h3>
+          <p>Mở AI của bạn ở đâu cũng được và gửi câu dưới đây. Bạn không cần tự tạo thư mục.</p>
+          <pre><code id="lenh-1">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md rồi cài bot Zalo cho tôi.</code></pre>
+          <button type="button" data-copy="lenh-1">Sao chép</button>
+
+          <h3 id="ba-viec">Những việc bạn tự làm</h3>
+          <p>AI làm hết phần còn lại. Tới đúng những chỗ này, AI dừng lại và chỉ bạn làm:</p>
+          <ol>
+            <li><strong>Chọn chỗ cài.</strong> AI hỏi: dùng chỗ mặc định <code>C:\Users\&lt;tên bạn&gt;\bot-zalo</code>, hay chọn chỗ khác. Chọn chỗ khác thì AI mở cửa sổ chọn thư mục của Windows, bạn chọn hoặc tạo một thư mục trống rồi bấm Cài vào đây. AI không nhận thư mục đang đồng bộ lên mạng (OneDrive, Google Drive) hay thư mục đã có tài liệu khác, để tin nhắn khách không bị đẩy đi và trợ lý không đọc nhầm tài liệu.</li>
+            <li><strong>Đăng nhập AI làm bộ não trả lời</strong> ở bản dòng lệnh, nếu chưa đăng nhập. Bạn tự đăng nhập trong trình duyệt. Ứng dụng trên máy đã đăng nhập vẫn phải đăng nhập bản dòng lệnh riêng.</li>
+            <li><strong>Quét QR</strong> bằng Zalo trên điện thoại của nick làm trợ lý, rồi bấm xác nhận. Mã QR chỉ sống khoảng 100 giây, hết hạn thì AI tạo mã mới.</li>
+            <li><strong>Nhắn một câu bất kỳ</strong>, ví dụ "Chào", từ nick Zalo còn lại (nick bạn dùng hằng ngày cũng được) ngay sau khi quét QR. Tin này cho AI biết nick nào là chủ trợ lý, để chỉ bạn điều khiển được trợ lý. Lúc này trợ lý chưa trả lời là bình thường.</li>
+            <li><strong>Trả lời 5 câu</strong> về cách trợ lý nói chuyện (Bài 2). AI hỏi ngay sau đó, trong cùng cuộc trò chuyện.</li>
+            <li><strong>Nhắn thử một câu</strong> khi AI báo đã cài xong, ví dụ "Chào em". Trợ lý trả lời đúng câu chào, đúng xưng hô bạn chọn, tức là Zalo đã nối, trợ lý gọi được AI và đọc được bộ não. Câu trả lời thường đến sau 20 đến 60 giây.</li>
+          </ol>
+
+          <p>Cài xong, AI ghi lại chỗ cài vào một sổ trên máy và tạo lối tắt Bot Zalo trên màn hình. Nhờ sổ này, về sau bạn mở AI ở đâu, AI cũng tìm được trợ lý của bạn.</p>
+        </section>
+
+        <footer>Bot, bộ não và dữ liệu chat nằm trên máy của bạn. Không có máy chủ trung gian.</footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

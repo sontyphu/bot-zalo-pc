@@ -39,3 +39,4 @@ html{scroll-behavior:auto}[hidden]{display:none!important}.page{padding-bottom:3
     display: none;
   }
 }
+.lesson>h1{margin-top:0}
