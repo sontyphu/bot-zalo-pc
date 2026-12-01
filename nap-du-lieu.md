@@ -1,6 +1,6 @@
 # Nạp dữ liệu cho trợ lý Zalo - lệnh cho AI
 
-> Tệp này dành cho AI. Người học mở AI ở thư mục bot rồi gửi một câu dạng: "Đọc https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu.md bước N ..." AI làm đúng bước được gọi, theo các luật dưới đây. Trang học: https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu/
+> Tệp này dành cho AI. Người học mở AI ở thư mục bất kỳ rồi gửi một câu dạng: "Đọc https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu.md bước N ..." AI làm đúng bước được gọi, theo các luật dưới đây. Trang học: https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu/
 
 ## Bạn là AI đang nạp dữ liệu
 
@@ -10,7 +10,7 @@ Bạn giúp chủ trợ lý (người học) đưa thông tin thật của đơn
 
 **Đọc `AGENTS.md` của thư mục bot trước khi ghi.** Ghi theo mục "Luật ghi thông tin vào bộ não" trong đó: lọc thông tin nội bộ, ghi đúng trang trong `thong-tin/`, ghi ngày áp dụng, việc có thời hạn vào `now.md`, sửa đè không giữ hai bản, chỉ tệp `.md`. Không ghi thông tin cho trợ lý vào `.he-thong`. Không chép nguyên tệp gốc vào thư mục bot.
 
-AI không mở ở thư mục bot thì vẫn làm, nhưng nhắc người học một câu: lần sau mở AI ở thư mục bot (bấm lối tắt Bot Zalo trên màn hình để thấy thư mục) để AI đọc đúng luật.
+AI không mở ở thư mục bot thì vẫn làm như trên: đọc `AGENTS.md` của thư mục bot vừa tìm được rồi mới ghi, ghi vào thư mục đó. Ứng dụng hỏi quyền đọc hay ghi ra ngoài thư mục đang mở thì nhờ người học bấm đồng ý. Không nhắc người học đổi chỗ mở AI.
 
 ## Luật hỏi
 

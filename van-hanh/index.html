@@ -32,7 +32,7 @@
           <span id="bai-6"></span>
           <h1>Bài 5 · Lưu ý khi vận hành</h1>
           <p>Các phần độc lập với nhau, làm phần nào cũng được.</p>
-          <p>Mọi câu lệnh trong bài này gửi cho AI trên máy đang chạy bot. Nên mở AI ở thư mục bot: bấm lối tắt Bot Zalo trên màn hình để mở thư mục bot, rồi mở AI ở thư mục đó theo mục <a href="../nap-du-lieu/#mo-ai">Cách mở AI ở thư mục bot</a>. Mở AI ở chỗ khác thì AI tự tìm thư mục bot qua sổ chỗ cài, máy có nhiều trợ lý thì AI hỏi bạn làm với trợ lý nào.</p>
+          <p>Mọi câu lệnh trong bài này gửi cho AI trên máy đang chạy bot.</p>
 
           <h3 id="tu-mo">Quản lý chức năng tự chạy cùng máy tính</h3>
           <p><strong>Để làm gì.</strong> Chức năng này cho bot tự chạy mỗi khi bạn bật máy và đăng nhập Windows, nên bạn không phải nhờ AI mở bot mỗi ngày. Chức năng đã được bật sẵn từ lúc cài.</p>
@@ -70,15 +70,7 @@
           <p><strong>Bạn làm.</strong> Gửi AI:</p>
           <pre><code id="lenh-5">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục E rồi đưa bộ não bot lên GitHub cho tôi, kho để Private.</code></pre>
           <button type="button" data-copy="lenh-5">Sao chép</button>
-          <p><strong>Bạn thấy.</strong> AI tự cài Git (công cụ lưu và đẩy tệp lên GitHub) và GitHub CLI (công cụ dòng lệnh của GitHub) nếu máy chưa có. Máy chưa đăng nhập GitHub thì AI dừng và nhờ bạn chạy lệnh <code>gh auth login</code>. Bạn tự đăng nhập, vì AI không được nhập mật khẩu của bạn:</p>
-          <ol>
-            <li>Mở PowerShell: bấm nút Start, gõ PowerShell, bấm Enter.</li>
-            <li>Gõ <code>gh auth login</code> rồi bấm Enter.</li>
-            <li>Lệnh hỏi vài câu. Dùng phím mũi tên để chọn, bấm Enter để xác nhận: chọn <strong>GitHub.com</strong>, chọn <strong>HTTPS</strong>, trả lời <strong>Yes</strong> khi hỏi có dùng tài khoản này cho Git không, chọn <strong>Login with a web browser</strong>.</li>
-            <li>Lệnh hiện một mã gồm 8 ký tự. Ghi lại mã này, bấm Enter. Trình duyệt mở trang GitHub.</li>
-            <li>Đăng nhập GitHub, dán mã vào trang, bấm nút xác nhận.</li>
-            <li>PowerShell báo đăng nhập xong. Quay lại chat, nhắn AI "đã đăng nhập".</li>
-          </ol>
+          <p><strong>Bạn thấy.</strong> Máy chưa đăng nhập GitHub thì AI mở trang đăng nhập GitHub trong trình duyệt và gửi bạn một mã 8 ký tự. Bạn đăng nhập GitHub, nhập mã vào trang, bấm xác nhận, rồi quay lại chat nhắn AI "đã đăng nhập". AI không được nhập mật khẩu thay bạn.</p>
           <p>Sau đó AI tự tạo kho tên <code>bot-zalo-bo-nao</code> để Private và đưa bộ não lên.</p>
           <p><strong>Xong khi.</strong> Mở github.com, vào kho <code>bot-zalo-bo-nao</code>: trang kho hiện chữ Private, có đủ các tệp <code>.md</code> và không có thư mục <code>.he-thong</code>.</p>
           <p><strong>Mỗi lần sửa bộ não xong</strong>, gửi AI câu dưới đây để GitHub có bản mới nhất. Không đẩy lên thì bản trên GitHub vẫn là bản cũ.</p>
@@ -107,13 +99,13 @@
             <li>Chép tệp <code>.backup</code> sang máy mới, qua Google Drive hoặc USB.</li>
             <li>Tắt chức năng tự chạy cùng máy tính ở máy cũ (phần đầu bài), rồi dừng bot ở máy cũ. Lý do: một Zalo Bot chỉ chạy được trên một máy tại một thời điểm, hai máy cùng chạy sẽ tranh nhau phiên Zalo. Không tắt thì lần sau bật máy cũ, bot lại tự chạy.</li>
           </ol>
-          <p><strong>Ở máy mới.</strong> Cài một AI chạy được lệnh trên máy, rồi gửi câu dưới đây, ghi thêm chỗ để tệp <code>.backup</code>.</p>
+          <p><strong>Ở máy mới.</strong> Cài một ứng dụng AI và đăng nhập, rồi gửi câu dưới đây, ghi thêm chỗ để tệp <code>.backup</code>.</p>
           <pre><code id="lenh-5b">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục G. Tôi đang chuyển bot Zalo sang máy này. Cài lại bot, lấy bộ não từ GitHub và khôi phục dữ liệu từ tệp sao lưu của tôi.</code></pre>
           <button type="button" data-copy="lenh-5b">Sao chép</button>
           <p><strong>Bạn thấy và làm.</strong></p>
           <ol>
             <li>AI cài bot như Bài 1: bạn chọn chỗ cài, chọn và đăng nhập AI soạn câu trả lời, quét QR bằng điện thoại của Zalo Bot, và làm các việc khác AI nhờ. AI không hỏi lại 5 câu cách nói chuyện, vì bộ não lấy từ GitHub về đã có.</li>
-            <li>AI nhờ bạn đăng nhập GitHub trên máy mới bằng <code>gh auth login</code>, như phần sao lưu bộ não, rồi lấy bộ não về.</li>
+            <li>AI nhờ bạn đăng nhập GitHub trên máy mới, như phần sao lưu bộ não, rồi lấy bộ não về.</li>
             <li>AI khôi phục dữ liệu: lần đầu chỉ cho xem trước những gì sẽ khôi phục, bạn đồng ý thì AI mới khôi phục thật. Cửa sổ của máy hỏi mật khẩu tệp sao lưu, bạn tự gõ.</li>
             <li>Nhóm nào bị tắt sau khôi phục thì nhắn riêng cho trợ lý từ Zalo Quản Lý <code>/batnhom Tên nhóm</code>. Chat riêng đang tắt thì nhắn <code>/bat</code>.</li>
           </ol>

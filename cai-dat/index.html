@@ -40,10 +40,10 @@
 
         <section class="lesson step lesson-section" id="cau-lenh">
           <h2>2. Câu lệnh cài đặt</h2>
-          <p>Mở AI của bạn trên máy tính, mở ở thư mục nào cũng được, rồi gửi câu dưới đây. Bạn không cần tự tạo thư mục, vì AI sẽ hỏi chỗ cài.</p>
+          <p>Mở ứng dụng AI trên máy tính rồi gửi câu dưới đây.</p>
           <pre><code id="lenh-1">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md rồi cài bot Zalo cho tôi.</code></pre>
           <button type="button" data-copy="lenh-1">Sao chép</button>
-          <p>Gửi xong, AI tự tải và cài những phần máy còn thiếu. Bạn chờ. Tới lúc cần bạn, AI dừng lại và hỏi.</p>
+          <p>Gửi xong, AI tự tải và cài những phần máy còn thiếu. Bạn chờ. Tới lúc cần bạn, AI dừng lại và hỏi. Ứng dụng AI xin quyền mở hoặc ghi thư mục thì bấm đồng ý.</p>
         </section>
 
         <section class="lesson step lesson-section" id="tra-loi">
@@ -63,7 +63,7 @@
           <ul>
             <li><strong>Thư mục đồng bộ lên mạng</strong> như OneDrive, Google Drive, Dropbox. Lý do: tin nhắn khách và phiên đăng nhập Zalo sẽ bị đẩy lên mạng.</li>
             <li><strong>Thư mục đã có tài liệu khác.</strong> Lý do: trợ lý đọc được mọi tệp chữ trong thư mục này, nên có thể đọc nhầm tài liệu không dành cho khách.</li>
-            <li><strong>Thư mục nằm trong một dự án hay bộ não khác của bạn.</strong> Lý do: AI mở ở đó sẽ đọc lẫn luật của nơi kia.</li>
+            <li><strong>Thư mục nằm trong một dự án hay bộ não khác của bạn.</strong> Lý do: trợ lý sẽ đọc lẫn luật của nơi kia.</li>
           </ul>
           <p><strong>Ví dụ:</strong> bạn gõ <code>1</code> rồi gửi.</p>
 
@@ -75,7 +75,7 @@
 3. Gemini (Antigravity)
 4. Cursor</code></pre>
           <p><strong>Bạn trả lời:</strong> số của AI bạn đã có tài khoản, thường là chính AI bạn đang dùng để cài. Lý do: tài khoản đó đã sẵn trên máy, bạn không phải đăng ký thêm. Không rõ thì trả lời "tuỳ bạn", AI sẽ chọn chính nó.</p>
-          <p><strong>Ví dụ:</strong> bạn đang cài bằng Claude Code thì gõ <code>1</code>.</p>
+          <p><strong>Ví dụ:</strong> bạn đang cài bằng Claude thì gõ <code>1</code>.</p>
 
           <h3>Câu 3. Tên hiển thị của Zalo Bot</h3>
           <p><strong>AI hỏi:</strong> "Zalo Bot (tài khoản Zalo dùng làm trợ lý) đang để tên hiển thị là gì?" AI hỏi câu này sau khi bạn làm xong mục 5.</p>
@@ -88,18 +88,8 @@
           <p>Bạn đăng nhập hai lần. AI không làm thay được, vì cần tài khoản hoặc điện thoại của bạn.</p>
 
           <h3>Đăng nhập AI soạn câu trả lời</h3>
-          <p>Sau khi bạn chọn AI ở câu 2, AI kiểm bản dòng lệnh của AI đó đã đăng nhập chưa. Chưa thì AI dừng lại và đưa bạn lệnh đăng nhập:</p>
-          <div class="table"><table>
-            <thead><tr><th>AI bạn chọn</th><th>Lệnh đăng nhập</th></tr></thead>
-            <tbody>
-              <tr><td>Claude</td><td><code>claude auth login</code></td></tr>
-              <tr><td>ChatGPT (Codex)</td><td><code>codex login</code></td></tr>
-              <tr><td>Gemini (Antigravity)</td><td>Chạy <code>agy</code> một lần</td></tr>
-              <tr><td>Cursor</td><td><code>cursor-agent login</code></td></tr>
-            </tbody>
-          </table></div>
-          <p>Lệnh thường mở trình duyệt. Bạn tự đăng nhập tài khoản AI trong đó, vì AI không được nhập mật khẩu hay mã đăng nhập của bạn.</p>
-          <p>Ứng dụng có cửa sổ đã đăng nhập rồi thì bản dòng lệnh vẫn phải đăng nhập riêng. Lý do: đó là hai chương trình khác nhau, và trợ lý chỉ gọi được bản dòng lệnh.</p>
+          <p>AI mở trang đăng nhập trong trình duyệt. Bạn đăng nhập tài khoản của AI đã chọn ở câu 2 (Claude, ChatGPT, Google hoặc Cursor) rồi quay lại cuộc trò chuyện.</p>
+          <p>Ứng dụng AI đã đăng nhập rồi thì vẫn có thể phải đăng nhập lần này, vì trợ lý cần đăng nhập riêng để tự soạn câu trả lời.</p>
           <p><strong>Xong khi:</strong> AI báo đã đăng nhập.</p>
 
           <h3>Đăng nhập Zalo Bot bằng mã QR</h3>
@@ -136,10 +126,8 @@
             <thead><tr><th>Bạn thấy</th><th>Cách xử lý</th></tr></thead>
             <tbody>
               <tr><td data-nhan="Bạn thấy">AI dừng giữa chừng, hoặc bạn lỡ đóng cuộc trò chuyện</td><td data-nhan="Cách xử lý">Gửi lại đúng câu lệnh cài ở mục 2. AI tìm thấy bản cài dở và hỏi có làm tiếp không. Trả lời có.</td></tr>
-              <tr><td data-nhan="Bạn thấy">Ứng dụng AI hỏi quyền ghi tệp ra ngoài thư mục đang mở</td><td data-nhan="Cách xử lý">Bấm đồng ý. Ứng dụng hỏi vì thư mục trợ lý khác thư mục bạn mở AI. AI cần ghi vào đó để cài.</td></tr>
               <tr><td data-nhan="Bạn thấy">Windows hiện hộp hỏi cho phép cài đặt</td><td data-nhan="Cách xử lý">Bấm <strong>Yes</strong>. AI đang cài phần mềm nền trợ lý cần. AI nhờ chạy bộ cài Node.js thì bấm <strong>Next</strong> tới hết.</td></tr>
               <tr><td data-nhan="Bạn thấy">Chọn "Chọn chỗ khác" mà cửa sổ chọn thư mục không hiện</td><td data-nhan="Cách xử lý">Mở thư mục muốn chọn trong File Explorer, bấm vào thanh địa chỉ ở trên cùng, sao chép đường dẫn rồi dán vào chat với AI.</td></tr>
-              <tr><td data-nhan="Bạn thấy">AI báo bản dòng lệnh của AI chưa đăng nhập, dù ứng dụng đã đăng nhập</td><td data-nhan="Cách xử lý">Chạy lệnh đăng nhập AI đưa và đăng nhập trong trình duyệt. Ứng dụng có cửa sổ không thay được bản dòng lệnh.</td></tr>
               <tr><td data-nhan="Bạn thấy">AI báo tài khoản AI đã hết lượt dùng</td><td data-nhan="Cách xử lý">Chờ tới khi có lượt mới rồi nhắn AI làm tiếp. Không tự chuyển sang dịch vụ tính phí.</td></tr>
               <tr><td data-nhan="Bạn thấy">Mã QR hết hạn trước khi kịp quét</td><td data-nhan="Cách xử lý">Nhắn AI tạo mã mới, rồi quét ngay khi mã hiện.</td></tr>
               <tr><td data-nhan="Bạn thấy">Đã nhắn <code>/id</code> hơn 1 phút mà AI chưa thấy</td><td data-nhan="Cách xử lý">Kiểm 3 điều: nhắn từ Zalo Quản Lý, không phải từ Zalo Bot; nhắn trong khung chat riêng với Zalo Bot, không phải trong nhóm; tin chỉ có đúng <code>/id</code>, không dấu cách. Rồi nhắn lại.</td></tr>

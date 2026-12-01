@@ -147,14 +147,14 @@ Hỏi người học: "Anh/chị muốn trợ lý trả lời bằng AI nào? Th
 
 1. Tìm chương trình dòng lệnh của AI đã chọn, lấy đường dẫn tuyệt đối:
 
-| AI | Tên chương trình | Cách tìm | Chưa có thì cài | Đăng nhập (người học tự làm) |
+| AI | Tên chương trình | Cách tìm | Chưa có thì cài | Lệnh đăng nhập (bạn chạy, người học đăng nhập trong trình duyệt) |
 |---|---|---|---|---|
 | Codex | `codex.exe` | `(Get-Command codex.exe -ErrorAction SilentlyContinue).Source`, rồi các tệp `codex.exe` trong `%LOCALAPPDATA%\OpenAI\Codex\bin` (nơi ứng dụng Codex cài vào), rồi `%APPDATA%\npm\node_modules\@openai\codex\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\bin\codex.exe` | `npm.cmd install -g @openai/codex` rồi tìm lại | `codex login`, kiểm bằng `codex login status` ra `Logged in using ChatGPT` |
 | Claude | `claude.exe` | `(Get-Command claude.exe).Source`, rồi `%USERPROFILE%\.local\bin\claude.exe` | `irm https://claude.ai/install.ps1 \| iex` | `claude auth login`, kiểm bằng `claude auth status` ra `"loggedIn": true` |
 | Gemini | `agy.exe` | `(Get-Command agy.exe).Source`, rồi `%LOCALAPPDATA%\agy\bin\agy.exe` | `irm https://antigravity.google/cli/install.ps1 \| iex` | Chạy `agy` một lần, đăng nhập Google |
 | Cursor | `cursor-agent.exe` | `(Get-Command cursor-agent.exe).Source` | Theo hướng dẫn cài Cursor CLI trên cursor.com | `cursor-agent login` |
 
-   Lấy đúng tệp `.exe`, không lấy tệp `.cmd` hay `.ps1` cùng tên. Chưa đăng nhập thì **dừng chờ người học** tự đăng nhập theo cột cuối. Ứng dụng máy tính (ứng dụng Codex, Claude Desktop, ứng dụng Antigravity, ứng dụng Cursor) không thay được chương trình dòng lệnh. Ứng dụng đã đăng nhập thì chương trình dòng lệnh vẫn phải đăng nhập riêng.
+   Lấy đúng tệp `.exe`, không lấy tệp `.cmd` hay `.ps1` cùng tên. Chưa đăng nhập thì tự chạy lệnh đăng nhập ở cột cuối, ở chế độ chạy nền. Lệnh mở trang đăng nhập trong trình duyệt; lệnh chỉ in địa chỉ thì mở địa chỉ đó trong trình duyệt. **Dừng chờ người học** đăng nhập tài khoản AI trong trình duyệt rồi quay lại chat. Lệnh không chạy được ở chế độ chạy nền (đòi bấm phím hay dán mã trong cửa sổ) thì mở lệnh đó trong một cửa sổ riêng bằng `Start-Process powershell -ArgumentList '-NoExit','-Command','<lệnh>'` và nói người học làm theo cửa sổ và trang đăng nhập vừa hiện. Không nhờ người học tự gõ lệnh. Xong thì kiểm lại bằng lệnh kiểm ở cột cuối. Ứng dụng máy tính (ứng dụng Codex, Claude Desktop, ứng dụng Antigravity, ứng dụng Cursor) không thay được chương trình dòng lệnh. Ứng dụng đã đăng nhập thì chương trình dòng lệnh vẫn phải đăng nhập riêng; nói với người học: "trợ lý cần đăng nhập riêng để tự soạn câu trả lời", không nói "dòng lệnh".
 2. Tải 3 tệp cầu nối vào `.he-thong/cau-noi/` rồi so mã kiểm. Mã kiểm lệch thì dừng, không chạy.
 
 ```powershell
@@ -331,7 +331,7 @@ Lệnh chủ bot nhắn riêng cho bot:
 Bộ não chỉ chứa chữ nên đưa lên GitHub được. Thư mục `.he-thong` (bộ chạy, phiên Zalo, dữ liệu chat) **không** đưa lên GitHub.
 
 1. Kiểm `git --version`. Thiếu thì cài: `winget install --id Git.Git -e`.
-2. Người học cần tài khoản GitHub. Chưa đăng nhập thì **dừng chờ**: cài GitHub CLI (`winget install --id GitHub.cli -e`), nhờ người học chạy `gh auth login` và tự đăng nhập.
+2. Người học cần tài khoản GitHub. Chưa đăng nhập thì cài GitHub CLI (`winget install --id GitHub.cli -e`), rồi tự chạy `gh auth login --hostname github.com --git-protocol https --web` ở chế độ chạy nền. Lệnh in một mã 8 ký tự và địa chỉ `https://github.com/login/device`. Mở địa chỉ đó trong trình duyệt, gửi người học mã, rồi **dừng chờ** người học đăng nhập GitHub, nhập mã, bấm xác nhận. Lệnh đòi bấm Enter hay chọn mục trong cửa sổ thì mở lệnh trong một cửa sổ riêng như Bước 5 mục 1. Không nhờ người học tự gõ lệnh. Xong thì chạy `gh auth setup-git`; đạt khi `gh auth status` báo đã đăng nhập.
 3. Kiểm `.gitignore` trong thư mục bot có dòng `.he-thong/`. Thiếu thì thêm trước khi làm gì khác.
 4. Trong thư mục bot: `git init`, `git add .`, rồi chạy `git status` và kiểm không có tệp nào trong `.he-thong`. Có thì dừng, sửa `.gitignore`. Đúng rồi mới `git commit -m "Bo nao bot Zalo"` và tạo kho **Private**: `gh repo create bot-zalo-bo-nao --private --source . --push`.
 5. Mỗi lần sửa bộ não xong: `git add .`, `git commit`, `git push`.
@@ -377,7 +377,7 @@ Báo người học: "Đã cài lại cầu nối. Chức năng trả lời tron
 | Trợ lý trong nhóm im lặng dù đã thêm Zalo Bot vào nhóm | Thêm Zalo Bot chưa đủ. Bật trả lời cho nhóm theo mục C. Zalo Quản Lý nhắn `/nhom` để xem nhóm đã có trong danh sách và đang bật chưa |
 | Trợ lý trong nhóm không trả lời theo bộ não | Kiểm trong `.he-thong\cau-noi\cau-noi.json`: `nhomDungBoNao` là `true`, `thuMucBoNao` là đường dẫn tuyệt đối của thư mục bot và thư mục đó có `AGENTS.md`. Xem `cau-noi.log` có dòng `khong doc duoc bo nao` không |
 | Đổi AI làm bộ não trả lời | Dừng bot, chạy lại lệnh cài cầu nối ở Bước 5 mục 3 với AI mới. `executable` trong `codex-project.json` giữ nguyên là `cau-noi.exe`. Mở lại bot |
-| `codex login status` báo chưa đăng nhập hoặc hết lượt | Người học tự đăng nhập lại bằng `codex login`. Hết lượt thì chờ lượt mới, không tự chuyển sang dịch vụ tính phí |
+| `codex login status` báo chưa đăng nhập hoặc hết lượt | Chạy lại `codex login` như Bước 5 mục 1, người học đăng nhập lại trong trình duyệt. Hết lượt thì chờ lượt mới, không tự chuyển sang dịch vụ tính phí |
 | QR hết hạn | Chạy lại lệnh ở Bước 6 để lấy QR mới |
 | Phiên Zalo hết hạn sau một thời gian | Bot tự khởi động sẽ tự dừng, không mở QR. Làm mục A: `npm.cmd start` mở trang QR, người học quét lại bằng Zalo Bot. Không cần cài lại, không cần bật lại tự khởi động |
 | `tu-khoi-dong` báo `STARTUP: Không đọc hoặc thay được mục tự khởi động` | Thường do lối tắt cũ trỏ tới đường dẫn khác, ví dụ Node.js đã cài lại ở chỗ khác hoặc thư mục bot bị chuyển. Mở thư mục `[Environment]::GetFolderPath('Startup')`, tìm tệp `Winnet-Zalo-PC-*.lnk` có đường dẫn trỏ vào thư mục bot này (đọc bằng `WScript.Shell` `CreateShortcut(...).Arguments`), xoá tệp đó rồi chạy lại `bat --xac-nhan` |

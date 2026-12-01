@@ -30,7 +30,7 @@
       <article>
         <section class="lesson">
           <h1>Bài 3 · Nạp dữ liệu cho trợ lý</h1>
-          <p>Sau Bài 2, trợ lý đã biết cách xưng hô và chào hỏi, nhưng các trang thông tin còn trống, nên gặp câu hỏi thật trợ lý chỉ trả lời được là chưa có thông tin. Bài này đưa thông tin thật của đơn vị bạn vào bộ não, để trợ lý trả lời đúng giá, đúng địa chỉ, đúng quy định.</p>
+          <p>Bài này đưa thông tin thật của đơn vị bạn vào bộ não, để trợ lý trả lời đúng giá, đúng địa chỉ, đúng quy định.</p>
 
           <figure class="so-do" id="so-do-du-lieu">
             <div class="so-do-ve" role="img" aria-label="Sơ đồ dữ liệu đi đâu: tài liệu của bạn để ngoài thư mục bot, AI đọc và lọc thông tin nội bộ rồi ghi vào bộ não; chỗ chưa khớp thành danh sách vấn đề, bạn trả lời một lần, AI cập nhật bộ não; tin nhắn của khách chỉ lưu ở vùng lưu riêng trên máy, trợ lý không đọc được.">
@@ -72,61 +72,23 @@
             <figcaption class="so-do-chu-thich">Sơ đồ cho thấy bốn điều. Tài liệu gốc để ngoài thư mục bot. Thông tin nội bộ như lương, giá nhập được AI lọc ra trước khi vào bộ não. AI hỏi một lần, bạn trả lời một lần. Tin nhắn của khách nằm ở vùng lưu riêng trên máy, trợ lý không đọc được.</figcaption>
           </figure>
 
-          <h3 id="cach-lam">Cách làm của bài này</h3>
-          <p>Bạn đưa toàn bộ tài liệu cho AI một lần. AI đọc hết, tự so sánh các tài liệu với nhau, rồi gửi bạn <strong>một danh sách</strong> những chỗ chưa khớp. Mỗi dòng trong danh sách đã có sẵn đề xuất cách xử lý. Bạn trả lời <strong>một tin</strong> cho cả danh sách, chỉ ghi những dòng muốn khác đề xuất. AI ghi tất cả vào bộ não trong một lượt.</p>
-          <p>Làm như vậy vì hai lý do. Thứ nhất, nhanh: bạn không phải ngồi chờ AI hỏi từng câu rồi trả lời từng câu. Thứ hai, chính xác hơn: AI chỉ hỏi sau khi đã đọc hết, nên thấy được chỗ hai tài liệu ghi khác nhau, và mỗi câu hỏi đều ghi rõ tài liệu nào nói gì để bạn tự kiểm.</p>
+          <h3 id="cach-lam">Cách làm</h3>
+          <p>Bạn đưa hết tài liệu một lần, AI đọc rồi gửi một danh sách chỗ cần xác minh, bạn trả lời một tin. Làm cả bài trong cùng một cuộc trò chuyện.</p>
 
-          <h3 id="chuan-bi">Trước khi bắt đầu: mở AI ở thư mục bot</h3>
-          <p><strong>Để làm gì.</strong> Trong thư mục bot có tệp <code>AGENTS.md</code> chứa luật ghi thông tin: lọc gì, ghi vào trang nào, ghi ngày áp dụng ra sao. AI mở ở thư mục bot sẽ đọc luật này trước, nên ghi đúng cách. AI cũng làm việc ngay trong thư mục bot, nên ghi thông tin vào đúng bộ não của trợ lý.</p>
-          <div id="mo-ai">
-            <h4>Cách mở AI ở thư mục bot</h4>
-            <p><strong>Làm bằng gì.</strong> Lối tắt <strong>Bot Zalo - [tên trợ lý]</strong> trên màn hình máy tính, do AI tạo lúc cài ở Bài 1. Lối tắt này chỉ mở thư mục bot trong File Explorer (cửa sổ xem thư mục và tệp của Windows). Lối tắt không tự mở AI. Bạn mở AI ở thư mục đó theo một trong hai cách dưới đây.</p>
-            <p><strong>Cách chung cho mọi AI: dùng cửa sổ dòng lệnh.</strong> Cửa sổ dòng lệnh là cửa sổ gõ lệnh bằng chữ. Đây là cách chắc chắn nhất, làm giống nhau cho cả Claude Code, Codex, Antigravity và Cursor.</p>
-            <ol>
-              <li>Bấm đúp lối tắt <strong>Bot Zalo</strong> trên màn hình. File Explorer mở đúng thư mục bot.</li>
-              <li>Bấm vào thanh địa chỉ phía trên cửa sổ, chỗ hiện đường dẫn thư mục. Xoá hết chữ trong đó, gõ <code>powershell</code> rồi bấm Enter. Một cửa sổ màu xanh hoặc màu đen hiện ra. Cửa sổ này đã đứng sẵn ở thư mục bot.</li>
-              <li>Gõ lệnh của AI bạn dùng, rồi bấm Enter.
-                <div class="table"><table>
-                  <thead><tr><th>AI bạn dùng</th><th>Lệnh gõ</th></tr></thead>
-                  <tbody>
-                    <tr><td>Claude (Claude Code)</td><td><code>claude</code></td></tr>
-                    <tr><td>ChatGPT (Codex)</td><td><code>codex</code></td></tr>
-                    <tr><td>Gemini (Antigravity)</td><td><code>agy</code></td></tr>
-                    <tr><td>Cursor</td><td><code>cursor-agent</code></td></tr>
-                  </tbody>
-                </table></div>
-              </li>
-            </ol>
-            <p><strong>Xong khi.</strong> AI chào bạn hoặc hiện ô để nhập. Gửi câu lệnh của bài vào ô đó.</p>
-            <p><strong>Nếu bạn dùng ứng dụng có cửa sổ.</strong> Claude, Codex, Antigravity và Cursor đều có bản ứng dụng dùng bằng chuột. Trong ứng dụng, chọn mở thư mục hoặc mở dự án, rồi chọn thư mục bot. Ví dụ trong Cursor: vào menu <strong>File</strong>, chọn <strong>Open Folder</strong>. Tên mục này khác nhau theo từng ứng dụng. Xong khi ứng dụng hiện tên thư mục bot là thư mục đang mở. Ứng dụng nào không có chỗ chọn thư mục thì dùng cách chung ở trên.</p>
-            <p><strong>Cách xem đường dẫn thư mục bot.</strong> Nhấp chuột phải vào lối tắt <strong>Bot Zalo</strong>, chọn <strong>Properties</strong> (Thuộc tính), xem ô <strong>Target</strong> (Đích). Cách khác: bấm đúp lối tắt, rồi bấm vào thanh địa chỉ của File Explorer. Nếu lúc cài bạn chọn chỗ mặc định, đường dẫn là <code>C:\Users\&lt;tên bạn&gt;\bot-zalo</code>.</p>
-            <p><strong>Nếu không được.</strong> Gõ <code>claude</code> (hoặc lệnh của AI khác) mà cửa sổ báo không nhận ra lệnh, nghĩa là AI bản dòng lệnh chưa được cài, hoặc cửa sổ này được mở trước khi cài. Đóng cửa sổ, mở lại theo bước 2, rồi gõ lại lệnh. Vẫn không được thì dùng ứng dụng có cửa sổ.</p>
-          </div>
-          <p>Làm cả bài trong cùng một cuộc trò chuyện, để AI nhớ tài liệu đã đọc ở các bước trước. Bạn làm việc với AI trên máy tính. Chỉ bước 8 cần tới Zalo.</p>
-
-          <h3 id="chuan-bi-tai-lieu">Chuẩn bị tài liệu cho AI đọc tiện và chính xác nhất</h3>
-          <p>Tài liệu càng gọn, AI càng ít chỗ phải hỏi lại, danh sách vấn đề càng ngắn.</p>
-          <div class="table"><table>
-            <thead><tr><th>Nên làm</th><th>Vì sao</th></tr></thead>
-            <tbody>
-              <tr><td>Để mọi tài liệu trong một thư mục ở <strong>ngoài</strong> thư mục bot, ví dụ <code>D:\tai-lieu-tro-ly</code></td><td>Tài liệu gốc hay lẫn thông tin nội bộ như giá nhập, lương. Trợ lý đọc được mọi tệp chữ trong thư mục bot, nên chỉ thông tin đã lọc mới được đưa vào đó.</td></tr>
-              <tr><td>Đặt tên tệp nói rõ nội dung và ngày, ví dụ <code>bang-gia-2026-11.xlsx</code></td><td>Khi hai tệp ghi khác nhau, AI biết tệp nào mới hơn để đề xuất đúng.</td></tr>
-              <tr><td>Chỉ để bản mới nhất. Bản cũ xoá hoặc chuyển ra chỗ khác</td><td>Bớt chỗ mâu thuẫn, bớt câu bạn phải trả lời.</td></tr>
-              <tr><td>Ảnh chụp thẳng, rõ chữ, đủ sáng</td><td>Chữ mờ hoặc nghiêng thì AI dễ đọc sai con số.</td></tr>
-              <tr><td>Google Docs, Google Sheets mở chia sẻ "Bất kỳ ai có đường liên kết đều xem được"</td><td>Link chỉ chia sẻ riêng thì AI không mở được.</td></tr>
-              <tr><td>Bảng giá Excel hoặc Google Sheets để mỗi dòng một sản phẩm, có cột tên, giá, ghi chú</td><td>AI chép đúng giá vào đúng sản phẩm, không bị lệch dòng.</td></tr>
-              <tr><td>Câu khách hay hỏi ghi thành từng cặp: câu hỏi, câu trả lời</td><td>Trợ lý dùng được ngay đúng câu trả lời bạn đã chốt.</td></tr>
-              <tr><td>Tài liệu lẫn thông tin nội bộ vẫn đưa được</td><td>AI tự lọc. Bạn chỉ cần đọc kỹ danh sách đã lọc ở bước 5.</td></tr>
-            </tbody>
-          </table></div>
-          <p>Chưa có tài liệu nào thì vẫn làm được: gõ thẳng thông tin vào chat, mỗi mục một đoạn. AI coi đoạn chữ đó là một tài liệu.</p>
+          <h3 id="chuan-bi-tai-lieu">Chuẩn bị tài liệu</h3>
+          <ul>
+            <li>Gom mọi tài liệu vào một thư mục ở <strong>ngoài</strong> thư mục bot, ví dụ <code>D:\tai-lieu-tro-ly</code>.</li>
+            <li>Chỉ để bản mới nhất, tên tệp ghi rõ nội dung và ngày, ví dụ <code>bang-gia-2026-11.xlsx</code>.</li>
+            <li>Ảnh chụp thẳng, rõ chữ, đủ sáng.</li>
+            <li>Google Docs, Google Sheets mở chia sẻ "Bất kỳ ai có đường liên kết đều xem được".</li>
+          </ul>
 
           <h3 id="gom-tai-lieu">Bước 1. Danh sách tài liệu cần có</h3>
           <p><strong>Để làm gì.</strong> Biết trợ lý cần những tài liệu nào, để bạn gom đủ trong một lần, không sót, không phải đưa thêm nhiều lần.</p>
-          <p><strong>Làm bằng gì.</strong> AI mở ở thư mục bot. Sao chép câu dưới rồi gửi AI.</p>
+          <p><strong>Làm bằng gì.</strong> Sao chép câu dưới rồi gửi AI.</p>
           <pre><code id="lenh-3a">Đọc https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu.md bước 1 rồi đề xuất danh sách tài liệu trợ lý Zalo của tôi cần có.</code></pre>
           <button type="button" data-copy="lenh-3a">Sao chép</button>
-          <p><strong>Bạn thấy.</strong> AI dựa vào câu trả lời của bạn ở Bài 2 (trợ lý là ai, làm việc với ai) để gửi một danh sách đánh số, viết riêng cho lĩnh vực của bạn. Ví dụ với phòng khám nha khoa: giới thiệu và giờ mở cửa, bảng giá dịch vụ kèm ngày áp dụng, cách đặt lịch, chính sách bảo hành, câu khách hay hỏi. AI gửi kèm các gợi ý chuẩn bị tài liệu như mục trên.</p>
+          <p><strong>Bạn thấy.</strong> AI dựa vào câu trả lời của bạn ở Bài 2 (trợ lý là ai, làm việc với ai) để gửi một danh sách đánh số, viết riêng cho lĩnh vực của bạn. Ví dụ với phòng khám nha khoa: giới thiệu và giờ mở cửa, bảng giá dịch vụ kèm ngày áp dụng, cách đặt lịch, chính sách bảo hành, câu khách hay hỏi.</p>
           <p><strong>Bạn trả lời.</strong> Một tin duy nhất: số nào có, nằm ở đâu (thư mục hoặc link), số nào chưa có. Ví dụ:</p>
           <pre><code id="lenh-3b">Có: 1, 2, 3 trong thư mục [đường dẫn thư mục]. 5 ở link [đường link]. Chưa có: 4, 6.</code></pre>
           <button type="button" data-copy="lenh-3b">Sao chép</button>
@@ -140,7 +102,7 @@
 Thư mục tài liệu: [đường dẫn thư mục]
 Các đường link: [mỗi link một dòng]</code></pre>
           <button type="button" data-copy="lenh-3c">Sao chép</button>
-          <p>Không có link thì xoá dòng link, không có thư mục thì xoá dòng thư mục. Ứng dụng AI hỏi quyền đọc thư mục tài liệu thì bấm đồng ý, vì thư mục này nằm ngoài thư mục bot.</p>
+          <p>Không có link thì xoá dòng link, không có thư mục thì xoá dòng thư mục.</p>
           <p><strong>AI tìm những gì.</strong></p>
           <div class="table"><table>
             <thead><tr><th>Loại vấn đề</th><th>Ví dụ</th></tr></thead>
@@ -237,11 +199,10 @@ Câu [số]: trợ lý nói [dán câu trả lời]. Đúng phải là [ghi các
           <p><strong>AI báo không mở được một link.</strong> Link chưa chia sẻ ở chế độ ai có link cũng xem được. Đổi chế độ chia sẻ rồi gửi lại link, hoặc chép chữ dán vào chat.</p>
           <p><strong>AI báo không đọc được một ảnh hay một tệp.</strong> Chụp lại ảnh cho thẳng và rõ chữ, hoặc mở tệp, chép chữ rồi dán vào chat. Gửi một lần cho mọi tệp còn thiếu.</p>
           <p><strong>AI vẫn hỏi lẻ từng câu.</strong> Nhắn AI: "Gom mọi câu cần hỏi vào một danh sách đánh số, mỗi dòng kèm đề xuất, tôi trả lời một lần."</p>
-          <p><strong>AI không biết bộ não trợ lý nằm ở đâu.</strong> Bạn chưa mở AI ở thư mục bot. Mở lại đúng thư mục theo phần "Trước khi bắt đầu". Máy có nhiều trợ lý thì AI hỏi bạn làm với trợ lý nào, trả lời bằng tên trợ lý.</p>
 
           <h3 id="cap-nhat">Cập nhật về sau</h3>
           <p><strong>Để làm gì.</strong> Có bảng giá mới, khuyến mãi mới hay quy định mới thì đưa vào bộ não, để trợ lý không trả lời theo thông tin cũ.</p>
-          <p><strong>Làm bằng gì.</strong> Mở AI ở thư mục bot. Gom mọi thay đổi vào một lần gửi: dán chữ, đính kèm tệp, hoặc ghi đường dẫn thư mục chứa tài liệu mới. Gửi kèm câu dưới đây.</p>
+          <p><strong>Làm bằng gì.</strong> Gom mọi thay đổi vào một lần gửi: dán chữ, đính kèm tệp, hoặc ghi đường dẫn thư mục chứa tài liệu mới. Gửi kèm câu dưới đây.</p>
           <pre><code id="lenh-3k">Đọc https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu.md phần Cập nhật về sau rồi cập nhật cho trợ lý Zalo của tôi: [dán chữ, đính kèm tệp, hoặc ghi đường dẫn thư mục]</code></pre>
           <button type="button" data-copy="lenh-3k">Sao chép</button>
           <p><strong>Bạn thấy.</strong> AI đối chiếu với bộ não đang có, rồi gửi một danh sách những chỗ sẽ bị thay (bản cũ ghi gì, bản mới ghi gì) và chỗ xung đột, mỗi dòng kèm đề xuất. Không có chỗ nào cần hỏi thì AI ghi luôn.</p>
