@@ -30,20 +30,20 @@
       <article>
         <section class="lesson">
           <h1>Bài 2 · Cài trợ lý bằng file GỐC</h1>
-          <p>Bài này cài những điều cơ bản cho trợ lý Chatbot: trợ lý là ai, đại diện cho ai, làm việc với những ai, xưng hô ra sao, và xử lý thế nào khi không trả lời được hoặc cần người thật.</p>
+          <p>Bài này cài năm điều cơ bản cho trợ lý Chatbot: trợ lý làm việc cho đơn vị nào với vai trò gì, trả lời tin nhắn của những ai, xưng hô ra sao (gọi người nam, người nữ và cách làm khi chưa rõ), xử lý thế nào khi chưa có thông tin, và xử lý thế nào khi người nhắn khiếu nại, bức xúc hoặc đề nghị việc cần quyết định cấp cao.</p>
           <p>Thư mục <code>bot-zalo</code> là bộ não riêng của trợ lý, <strong>không phải bộ não thứ 2 của bạn</strong>. Bộ não thứ 2 phục vụ riêng bạn. Trợ lý Chatbot trả lời người khác thay bạn, nên chỉ được biết những gì được phép nói ra. Hai bộ não để ở hai thư mục riêng, không lồng vào nhau.</p>
           <p>AI tự làm bài này ngay sau Bài 1, trong cùng cuộc trò chuyện: tải file GỐC, lưu thành <code>AGENTS.md</code> (tệp luật duy nhất của bộ não) trong thư mục bot, rồi hỏi bạn 5 câu. Bạn không cần gửi câu lệnh nào ở bài này.</p>
 
           <h3 id="cau-hoi">Năm câu AI sẽ hỏi</h3>
-          <p>AI hỏi từng câu. Mỗi câu có sẵn lựa chọn đánh số, bạn chỉ cần chọn số hoặc trả lời theo ý mình. Câu sau dùng câu trả lời trước để đưa gợi ý sát hơn.</p>
+          <p>AI hỏi từng câu, câu sau dựa vào câu trả lời trước để đưa gợi ý sát hơn. Mỗi câu có các phương án a, b, c, mỗi phương án một dòng; phương án a là phương án đề xuất. Dòng cuối "Khác" để bạn viết câu trả lời riêng.</p>
           <div class="table"><table>
             <thead><tr><th>Câu</th><th>AI hỏi</th><th>Lựa chọn</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td>Trợ lý là ai, đại diện cho ai khi trả lời tin nhắn?</td><td>Bạn trả lời một câu, ví dụ "trợ lý tư vấn của Nha khoa An Bình"</td></tr>
-              <tr><td>2</td><td>Trợ lý sẽ làm việc với những ai?</td><td>Khách hàng · Nhân sự nội bộ · Chỉ mình bạn (chọn một hoặc nhiều)</td></tr>
-              <tr><td>3</td><td>Trợ lý tự xưng là gì, gọi người nhắn là gì?</td><td>Gợi ý theo câu 2, ví dụ "em, anh/chị" hoặc "chúng tôi, quý khách"</td></tr>
-              <tr><td>4</td><td>Người nhắn hỏi điều chưa có thông tin thì trợ lý làm gì?</td><td>Nói thật rồi hướng dẫn liên hệ · Hỏi lại cho rõ trước · Xin số điện thoại để gọi lại</td></tr>
-              <tr><td>5</td><td>Lúc nào trợ lý phải chuyển sang người thật, và hướng dẫn liên hệ ai, bằng cách nào?</td><td>Muốn mua, đặt lịch · Phàn nàn · Đòi giảm giá · Đòi gặp người thật · Hỏi về tiền, đơn đã đặt</td></tr>
+              <tr><td>1</td><td>Trợ lý làm việc cho đơn vị nào, đảm nhận vai trò gì?</td><td>Tư vấn bán hàng · Chăm sóc khách hàng sau khi mua · Hỗ trợ nhân viên nội bộ · Khác. Ghi kèm tên đơn vị và lĩnh vực</td></tr>
+              <tr><td>2</td><td>Trợ lý trả lời tin nhắn của những ai?</td><td>Khách hàng · Nhân viên nội bộ · Chỉ mình bạn · Khác (chọn một hoặc nhiều)</td></tr>
+              <tr><td>3</td><td>Trợ lý xưng là gì; gọi người nam, người nữ là gì; chưa rõ nam hay nữ thì làm gì?</td><td>Ví dụ xưng "em", gọi nam là "anh", nữ là "chị". Chưa rõ thì gọi "quý khách" hoặc hỏi lịch sự ở tin đầu. Không gọi gộp "anh/chị"</td></tr>
+              <tr><td>4</td><td>Người nhắn hỏi điều trợ lý chưa có thông tin thì xử lý thế nào?</td><td>Nói rõ rồi đưa số người phụ trách · Hỏi lại cho rõ ý trước · Xin số người nhắn để người phụ trách gọi lại · Khác</td></tr>
+              <tr><td>5</td><td>Người nhắn khiếu nại, bức xúc hoặc đề nghị việc cần quyết định cấp cao thì xử lý thế nào? Người phụ trách tên gì, số điện thoại, giờ làm việc?</td><td>Xin lỗi, đưa số và giờ làm việc của người phụ trách · Xin số và nội dung sự việc để người phụ trách gọi lại · Đưa số quản lý cấp cao · Khác</td></tr>
             </tbody>
           </table></div>
           <p><strong>Tên trợ lý không cần hỏi.</strong> Tên trợ lý là tên hiển thị của tài khoản Zalo chạy trợ lý, AI đã ghi lại ở Bài 1. Muốn đổi tên thì đổi trong ứng dụng Zalo của tài khoản đó.</p>
