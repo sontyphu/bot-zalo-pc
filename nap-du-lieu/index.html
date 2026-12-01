@@ -89,9 +89,31 @@
           </table></div>
 
           <h3 id="chuan-bi">Trước khi bắt đầu: mở AI ở thư mục bot</h3>
-          <p><strong>Để làm gì.</strong> Trong thư mục bot có tệp <code>AGENTS.md</code> chứa luật ghi thông tin: lọc gì, ghi vào trang nào, ghi ngày áp dụng ra sao. AI mở ở thư mục bot sẽ đọc luật này trước, nên ghi đúng cách.</p>
-          <p><strong>Làm bằng gì.</strong> Bấm lối tắt <strong>Bot Zalo - [tên trợ lý]</strong> trên màn hình để thấy thư mục bot. Trong ứng dụng AI, chọn mở thư mục (hoặc mở dự án) và trỏ tới đúng thư mục này. Cách chọn thư mục khác nhau theo từng ứng dụng AI.</p>
-          <p><strong>Xong khi.</strong> Ứng dụng AI hiện tên thư mục bot là thư mục đang mở.</p>
+          <p><strong>Để làm gì.</strong> Trong thư mục bot có tệp <code>AGENTS.md</code> chứa luật ghi thông tin: lọc gì, ghi vào trang nào, ghi ngày áp dụng ra sao. AI mở ở thư mục bot sẽ đọc luật này trước, nên ghi đúng cách. AI cũng làm việc ngay trong thư mục bot, nên ghi thông tin vào đúng bộ não của trợ lý.</p>
+          <div id="mo-ai">
+            <h4>Cách mở AI ở thư mục bot</h4>
+            <p><strong>Làm bằng gì.</strong> Lối tắt <strong>Bot Zalo - [tên trợ lý]</strong> trên màn hình máy tính, do AI tạo lúc cài ở Bài 1. Lối tắt này chỉ mở thư mục bot trong File Explorer (cửa sổ xem thư mục và tệp của Windows). Lối tắt không tự mở AI. Bạn mở AI ở thư mục đó theo một trong hai cách dưới đây.</p>
+            <p><strong>Cách chung cho mọi AI: dùng cửa sổ dòng lệnh.</strong> Cửa sổ dòng lệnh là cửa sổ gõ lệnh bằng chữ. Đây là cách chắc chắn nhất, làm giống nhau cho cả Claude Code, Codex, Antigravity và Cursor.</p>
+            <ol>
+              <li>Bấm đúp lối tắt <strong>Bot Zalo</strong> trên màn hình. File Explorer mở đúng thư mục bot.</li>
+              <li>Bấm vào thanh địa chỉ phía trên cửa sổ, chỗ hiện đường dẫn thư mục. Xoá hết chữ trong đó, gõ <code>powershell</code> rồi bấm Enter. Một cửa sổ màu xanh hoặc màu đen hiện ra. Cửa sổ này đã đứng sẵn ở thư mục bot.</li>
+              <li>Gõ lệnh của AI bạn dùng, rồi bấm Enter.
+                <div class="table"><table>
+                  <thead><tr><th>AI bạn dùng</th><th>Lệnh gõ</th></tr></thead>
+                  <tbody>
+                    <tr><td>Claude (Claude Code)</td><td><code>claude</code></td></tr>
+                    <tr><td>ChatGPT (Codex)</td><td><code>codex</code></td></tr>
+                    <tr><td>Gemini (Antigravity)</td><td><code>agy</code></td></tr>
+                    <tr><td>Cursor</td><td><code>cursor-agent</code></td></tr>
+                  </tbody>
+                </table></div>
+              </li>
+            </ol>
+            <p><strong>Xong khi.</strong> AI chào bạn hoặc hiện ô để nhập. Gửi câu lệnh của bài vào ô đó.</p>
+            <p><strong>Nếu bạn dùng ứng dụng có cửa sổ.</strong> Claude, Codex, Antigravity và Cursor đều có bản ứng dụng dùng bằng chuột. Trong ứng dụng, chọn mở thư mục hoặc mở dự án, rồi chọn thư mục bot. Ví dụ trong Cursor: vào menu <strong>File</strong>, chọn <strong>Open Folder</strong>. Tên mục này khác nhau theo từng ứng dụng. Xong khi ứng dụng hiện tên thư mục bot là thư mục đang mở. Ứng dụng nào không có chỗ chọn thư mục thì dùng cách chung ở trên.</p>
+            <p><strong>Cách xem đường dẫn thư mục bot.</strong> Nhấp chuột phải vào lối tắt <strong>Bot Zalo</strong>, chọn <strong>Properties</strong> (Thuộc tính), xem ô <strong>Target</strong> (Đích). Cách khác: bấm đúp lối tắt, rồi bấm vào thanh địa chỉ của File Explorer. Nếu lúc cài bạn chọn chỗ mặc định, đường dẫn là <code>C:\Users\&lt;tên bạn&gt;\bot-zalo</code>.</p>
+            <p><strong>Nếu không được.</strong> Gõ <code>claude</code> (hoặc lệnh của AI khác) mà cửa sổ báo không nhận ra lệnh, nghĩa là AI bản dòng lệnh chưa được cài, hoặc cửa sổ này được mở trước khi cài. Đóng cửa sổ, mở lại theo bước 2, rồi gõ lại lệnh. Vẫn không được thì dùng ứng dụng có cửa sổ.</p>
+          </div>
           <p>Làm cả bài trong cùng một cuộc trò chuyện, để AI nhớ tài liệu đã đọc ở các bước trước. Bạn làm việc với AI trên máy tính. Chỉ bước 8 cần tới Zalo.</p>
 
           <h3 id="chuan-bi-tai-lieu">Chuẩn bị tài liệu cho AI đọc tiện và chính xác nhất</h3>
