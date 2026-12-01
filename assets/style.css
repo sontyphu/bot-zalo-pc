@@ -165,3 +165,19 @@ html{scroll-behavior:auto}[hidden]{display:none!important}.page{padding-bottom:3
   .so-do-nhanh>.so-do-hoi{flex:1 1 100%}
   .so-do-nhanh>.so-do-re{margin-left:22px}
 }
+
+/* BANG THE - bang tu 3 cot tro len, man hep thanh the xep doc
+   Cach dung: gan class="bang-the" vao the table, va data-nhan="Ten cot" vao tung td
+   (chep dung chu trong th cua cot do). Man rong tren 600px van la bang nhu cu.
+   Man hep: an hang tieu de (van doc duoc bang may doc man hinh), moi hang thanh mot the,
+   moi o hien ten cot o tren bang td::before. Bang 2 cot thuong khong can lop nay. */
+@media (max-width:600px){
+  table.bang-the,table.bang-the tbody,table.bang-the tr,table.bang-the td{display:block;width:100%}
+  table.bang-the{background:none;border:0}
+  table.bang-the thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  table.bang-the tr{background:#fff;border:1px solid #dce5ed;border-radius:12px;padding:4px 16px;margin:0 0 12px}
+  table.bang-the td{padding:10px 0;border-bottom:1px solid #edf2f6;overflow-wrap:anywhere}
+  table.bang-the td:last-child{border-bottom:0}
+  table.bang-the td:first-child{font-weight:700;color:#142a41}
+  table.bang-the td::before{content:attr(data-nhan);display:block;margin-bottom:2px;font-size:12px;font-weight:700;letter-spacing:.5px;line-height:1.4;color:#146b65}
+}
