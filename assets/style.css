@@ -181,3 +181,8 @@ html{scroll-behavior:auto}[hidden]{display:none!important}.page{padding-bottom:3
   table.bang-the td:first-child{font-weight:700;color:#142a41}
   table.bang-the td::before{content:attr(data-nhan);display:block;margin-bottom:2px;font-size:12px;font-weight:700;letter-spacing:.5px;line-height:1.4;color:#146b65}
 }
+
+/* So do Khai niem: dong chieu ve ngan duoi hang hop */
+.so-do-chieu-ve{margin:14px 0 0;font-size:15px;color:var(--so-do-chu-phu)}
+.so-do-chieu-ve::before{content:"\2190  ";color:var(--so-do-mui-ten);font-weight:700}
+@media (max-width:700px){.so-do-chieu-ve::before{content:"\2191  "}}
