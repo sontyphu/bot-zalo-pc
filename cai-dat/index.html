@@ -56,10 +56,23 @@
             <li><strong>Chọn chỗ cài.</strong> AI hỏi: dùng chỗ mặc định <code>C:\Users\&lt;tên bạn&gt;\bot-zalo</code>, hay chọn chỗ khác. Chọn chỗ khác thì AI mở cửa sổ chọn thư mục của Windows, bạn chọn hoặc tạo một thư mục trống rồi bấm Cài vào đây. AI không nhận thư mục đang đồng bộ lên mạng (OneDrive, Google Drive) hay thư mục đã có tài liệu khác, để tin nhắn khách không bị đẩy đi và trợ lý không đọc nhầm tài liệu.</li>
             <li><strong>Đăng nhập AI làm bộ não trả lời</strong> ở bản dòng lệnh, nếu chưa đăng nhập. Bạn tự đăng nhập trong trình duyệt. Ứng dụng trên máy đã đăng nhập vẫn phải đăng nhập bản dòng lệnh riêng.</li>
             <li><strong>Quét QR</strong> bằng Zalo trên điện thoại của nick làm trợ lý, rồi bấm xác nhận. Mã QR chỉ sống khoảng 100 giây, hết hạn thì AI tạo mã mới.</li>
-            <li><strong>Nhắn một câu bất kỳ</strong>, ví dụ "Chào", từ nick Zalo còn lại (nick bạn dùng hằng ngày cũng được) ngay sau khi quét QR. Tin này cho AI biết nick nào là chủ trợ lý, để chỉ bạn điều khiển được trợ lý. Lúc này trợ lý chưa trả lời là bình thường.</li>
+            <li><strong>Nhắn <code>/id</code></strong> từ nick Zalo còn lại (nick bạn dùng hằng ngày cũng được) vào chat riêng với nick trợ lý, ngay sau khi quét QR. Gõ đúng 3 ký tự <code>/id</code>, không thêm chữ khác. Trợ lý không trả lời trong chat là bình thường: AI đọc mã trên máy rồi hỏi bạn xác nhận đúng tên nick. Xem <a href="#ma-chu">vì sao cần bước này</a>.</li>
             <li><strong>Trả lời 5 câu</strong> về cách trợ lý nói chuyện (Bài 2). AI hỏi ngay sau đó, trong cùng cuộc trò chuyện.</li>
             <li><strong>Nhắn thử một câu</strong> khi AI báo đã cài xong, ví dụ "Chào em". Trợ lý trả lời đúng câu chào, đúng xưng hô bạn chọn, tức là Zalo đã nối, trợ lý gọi được AI và đọc được bộ não. Câu trả lời thường đến sau 20 đến 60 giây.</li>
           </ol>
+
+          <h3 id="ma-chu">Nick quản lý và mã chủ</h3>
+          <p>Mỗi nick Zalo có một mã số riêng, gọi là ID. Tên hiển thị thì ai cũng đặt trùng được, còn mã thì không. Khi bạn nhắn <code>/id</code>, bot in mã của nick bạn ra máy, AI ghi mã đó vào cài đặt. Từ đó nick này là nick quản lý của trợ lý.</p>
+          <div class="table"><table>
+            <thead><tr><th>Mã chủ dùng để</th><th>Cụ thể</th></tr></thead>
+            <tbody>
+              <tr><td>Ra lệnh cho trợ lý</td><td>Chỉ nick quản lý gõ được các lệnh như <code>/tat</code>, <code>/bat</code>, <code>/themnhom</code>. Người khác gõ, trợ lý không làm theo, kể cả khi họ tự nhận là chủ.</td></tr>
+              <tr><td>Được trợ lý trả lời</td><td>Trợ lý chỉ trả lời người có quyền. Cài xong, chỉ nick quản lý có quyền.</td></tr>
+              <tr><td>Dùng trợ lý trong nhóm</td><td>Phần hỏi đáp trong nhóm Zalo chỉ bật khi đã có nick quản lý.</td></tr>
+            </tbody>
+          </table></div>
+          <p>Chưa có mã chủ thì trợ lý chạy nhưng không trả lời ai. Lúc đó trợ lý chỉ nhận đúng tin <code>/id</code>, mọi tin khác, kể cả "Chào", đều bị bỏ qua.</p>
+          <p class="callout">Cài xong, khách và nhân viên nhắn vào thì trợ lý vẫn im lặng. Bạn cấp quyền cho từng người ở <a href="../dung-tro-ly/">Bài 4</a>, sau khi đã nạp dữ liệu và nhắn thử đạt ở <a href="../nap-du-lieu/">Bài 3</a>.</p>
 
           <p>Cài xong, AI ghi lại chỗ cài vào một sổ trên máy và tạo lối tắt Bot Zalo trên màn hình. Nhờ sổ này, về sau bạn mở AI ở đâu, AI cũng tìm được trợ lý của bạn.</p>
         </section>

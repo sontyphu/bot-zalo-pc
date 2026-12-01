@@ -34,7 +34,7 @@ Thư mục bot khác thư mục đang mở thì ghi tệp vào thư mục bot; A
 
 Gặp bản cài cũ có thư mục `bot` và `bo-nao` ở cùng cấp thì chuyển sang cấu trúc mới trước: chuyển `bot`, `cau-noi`, `tien-do.md`, `kiem-tra.md` vào `.he-thong`, chuyển mọi thứ trong `bo-nao` ra thư mục bot rồi xoá `bo-nao` trống, sửa `workspace` và `executable` trong `.he-thong/bot/codex-project.json` theo đường dẫn mới, thêm dòng vào sổ chỗ cài. Hỏi chủ trợ lý trước khi chuyển, và dừng bot đang chạy.
 
-**Tài khoản quản lý** là nick Zalo chủ trợ lý đã dùng để nhắn câu đầu tiên cho trợ lý lúc cài. Chủ trợ lý hỏi thì giải thích như vậy.
+**Tài khoản quản lý** là nick Zalo chủ trợ lý đã dùng để nhắn `/id` cho trợ lý lúc cài. Chủ trợ lý hỏi thì giải thích như vậy.
 
 **Tên trợ lý không hỏi.** Tên trợ lý chính là tên hiển thị của tài khoản Zalo đang chạy trợ lý, người nhắn nhìn thấy tên này trên Zalo. Đọc tên đó ở dòng "Tên Zalo của trợ lý" trong `.he-thong/tien-do.md`, ghi lúc cài. Không có dòng đó thì hỏi đúng một câu: "Tài khoản Zalo dùng làm trợ lý đang để tên hiển thị là gì?" Muốn đổi tên trợ lý thì chủ trợ lý đổi tên trong ứng dụng Zalo của tài khoản đó.
 

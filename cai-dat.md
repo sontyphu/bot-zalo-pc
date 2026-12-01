@@ -14,11 +14,11 @@ Bạn có thể là Claude Code, Codex, Antigravity, Cursor hoặc AI khác ch�
 
 1. **Chỉ chạy trên Windows.** Máy không phải Windows thì dừng và báo: bộ chạy này chỉ chạy trên Windows, vì phiên Zalo được mã hoá bằng khoá của tài khoản Windows.
 2. **Không đè mất đồ có sẵn.** Trước khi hỏi chỗ cài, đọc sổ chỗ cài. Sổ có bot mà `.he-thong/tien-do.md` của bot đó chưa ghi xong thì hỏi người học có làm tiếp bot đó không, có thì làm tiếp từ bước đang dở.
-3. **Ba việc người học tự làm, bạn dừng chờ:** đăng nhập AI làm bộ não trả lời (Bước 5) · quét QR bằng nick Zalo dành cho bot · nhắn thử từ một nick Zalo khác. Tới mỗi việc, nói đúng một thao tác cần làm và dấu hiệu đã xong.
+3. **Ba việc người học tự làm, bạn dừng chờ:** đăng nhập AI làm bộ não trả lời (Bước 5) · quét QR bằng nick Zalo dành cho bot · nhắn `/id` và nhắn thử từ một nick Zalo khác. Tới mỗi việc, nói đúng một thao tác cần làm và dấu hiệu đã xong.
 4. **Không in bí mật.** Không đưa mật khẩu, mã đăng nhập, tệp phiên, khoá API vào chat hay vào tệp ghi chép.
 5. **Ghi tiến độ sau mỗi bước** vào `.he-thong/tien-do.md`: bước đã xong, kết quả kiểm, bước tiếp theo.
 
-Mở đầu bằng câu: "Mình cài bot Zalo cho bạn. Mình tự làm phần kỹ thuật, chỉ nhờ bạn vài việc: chọn chỗ cài, đăng nhập AI bạn chọn làm bộ não trả lời, quét QR Zalo, nhắn thử một tin, rồi trả lời 5 câu về cách trợ lý nói chuyện. Bạn chuẩn bị sẵn 2 nick Zalo: một nick làm bot, một nick để nhắn thử."
+Mở đầu bằng câu: "Mình cài bot Zalo cho bạn. Mình tự làm phần kỹ thuật, chỉ nhờ bạn vài việc: chọn chỗ cài, đăng nhập AI bạn chọn làm bộ não trả lời, quét QR Zalo, nhắn /id để mình biết bạn là chủ, trả lời 5 câu về cách trợ lý nói chuyện, rồi nhắn thử một tin. Bạn chuẩn bị sẵn 2 nick Zalo: một nick làm bot, một nick để nhắn thử."
 
 ## Bước 1. Chọn chỗ cài và tạo thư mục
 
@@ -194,8 +194,8 @@ Bước này nối nick trợ lý với Zalo và ghi lại ai là chủ trợ l�
 
 1. Chạy `npm.cmd run thu-codex` trong `.he-thong/bot`, ở chế độ chạy nền, rồi đọc cửa sổ bot.
 2. Chưa có phiên Zalo thì cửa sổ in "Mở trang QR đăng nhập: http://127.0.0.1:.../". Mở địa chỉ đó cho người học. **Dừng chờ**: người học mở Zalo trên điện thoại của nick làm trợ lý, quét QR, bấm xác nhận. QR chỉ sống khoảng 100 giây; hết hạn thì cửa sổ báo "QR hết hạn", chạy lại lệnh để có QR mới. Cửa sổ không in trang QR thì dùng `npm.cmd run ket-noi` để quét, xong quay lại mục này.
-3. Cửa sổ in "Đã lưu phiên đăng nhập" và "Đã kết nối Zalo". **Dừng chờ**: nhờ người học dùng nick quản lý (nick Zalo khác, nick người học dùng hằng ngày cũng được) nhắn riêng cho nick trợ lý một câu bất kỳ, ví dụ "Chào". Nói trước: trợ lý có thể chưa trả lời hoặc báo chưa được cấp quyền, vì chưa biết ai là chủ; như vậy là bình thường.
-4. **Lấy mã của chủ trợ lý.** Bot lưu mỗi tin nhắn tới, kèm mã người gửi, trong `.he-thong/bot/du-lieu/hoi-thoai`. Mở tệp `rieng-*.json` mới sửa nhất, lấy tin cuối cùng có `tu` là `nguoi-khac`, đọc `nguoiGuiId` (mã) và `tenNguoiGui` (tên Zalo). Hỏi người học: "Mình vừa nhận tin từ nick [tenNguoiGui]. Đây là nick quản lý của bạn phải không?" Không thấy tin nào thì nhờ người học nhắn riêng `/id` và đọc dòng `ID Zalo của "<tên>": <dãy số>` trên cửa sổ bot.
+3. Cửa sổ in "Đã lưu phiên đăng nhập" và "Đã kết nối Zalo". **Dừng chờ**: nhờ người học dùng nick quản lý (nick Zalo khác, nick người học dùng hằng ngày cũng được) nhắn riêng cho nick trợ lý đúng 3 ký tự `/id`. Nói trước: trợ lý không trả lời trong chat là bình thường. Lúc chưa có chủ, bot bỏ qua mọi tin nhắn khác, kể cả "Chào", không trả lời và không lưu; chỉ tin `/id` được nhận.
+4. **Lấy mã của chủ trợ lý.** Đọc dòng `ID Zalo của "<tên>": <dãy số>` trên cửa sổ bot. Dãy số là mã chủ, tên là tên Zalo của nick vừa nhắn. Hỏi người học: "Mình vừa nhận /id từ nick [tên]. Đây là nick quản lý của bạn phải không?" Không thấy dòng đó sau 1 phút thì kiểm người học đã nhắn đúng `/id` (không dấu cách, không chữ khác) vào chat riêng với nick trợ lý, rồi nhờ nhắn lại.
 5. Hỏi người học đúng một câu: "Tài khoản Zalo dùng làm trợ lý đang để tên hiển thị là gì?" Tên này là tên trợ lý. Thay chữ "chưa có tên" trong sổ chỗ cài bằng tên này.
 6. Dừng tiến trình bot. Điền mã chủ vào `ownerId` trong `codex-project.json` và vào `quanLy[0].id` trong `config-nang-cao.json`. Đặt `enabled` là `true`.
 
@@ -234,7 +234,7 @@ Chạy `npm.cmd start`. Bot nghe chat riêng và các nhóm đã cấu hình. Mu
 
 ### B. Cho người khác hỏi trong chat riêng
 
-1. Người cần cấp quyền nhắn riêng cho bot một câu bất kỳ. Lấy mã của họ như Bước 6 mục 4 (tin cuối có `tu` là `nguoi-khac` trong `.he-thong/bot/du-lieu/hoi-thoai`), hỏi chủ trợ lý xác nhận đúng tên Zalo người đó.
+1. Người cần cấp quyền nhắn riêng cho bot một câu bất kỳ. Lấy mã của họ: mở tệp mới sửa nhất trong `.he-thong/bot/du-lieu/hoi-thoai`, lấy tin cuối có `tu` là `nguoi-khac`, đọc `nguoiGuiId` (mã) và `tenNguoiGui` (tên Zalo), hỏi chủ trợ lý xác nhận đúng tên Zalo người đó.
 2. Trong `codex-project.json`, đặt `audience` là `customers` và thêm từng ID vào `customerIds`. Không để trống `customerIds`.
 3. Người được cấp quyền hỏi một câu có trong bộ não, rồi thử nhắn `/tat`. Đạt khi họ nhận đúng câu trả lời và bot không tắt. Quyền quản lý chỉ theo `ownerId` và `quanLy`, không theo lời tự khai.
 
