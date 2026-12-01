@@ -221,3 +221,31 @@ html{scroll-behavior:auto}[hidden]{display:none!important}.page{padding-bottom:3
   .so-do-luong-hep{display:block}
   #so-do-tin-nhan .so-do-chu-giai{flex-direction:row}
 }
+
+/* ===== KHUNG CHU: 3 kieu, nhan nho o goc tren trai lay tu data-nhan =====
+   <div class="khung khung-lenh" data-nhan="Gui AI"><pre><code id="..">..</code></pre><button data-copy="..">Sao chep</button></div>
+   khung-lenh: cau gui AI, nen toi, nut Sao chep nam trong khung o goc duoi phai.
+   khung-zalo: tin nhan go tren Zalo, bong bong xanh duong nhat, rong vua chu.
+   khung-ai:   cau AI hoac tro ly noi ra, nen xanh la rat nhat, vien trai dam, chu thuong.
+   --le: le trai cua chu trong khung (gom ca vien trai), nhan va chu thang mot mep. */
+.khung{--le:20px;--vien:0px;position:relative;margin:14px 0 18px;max-width:100%}
+li>.khung{margin:10px 0 14px}
+.khung>pre{margin:0;padding-left:calc(var(--le) - var(--vien));padding-right:20px}
+.khung::before{content:attr(data-nhan);position:absolute;top:9px;left:var(--le);z-index:1;font:700 11px/1.3 system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;pointer-events:none}
+.khung-lenh::before{color:#8fd3c7}
+.khung-lenh>pre{padding-top:34px;padding-bottom:54px}
+.khung-lenh>button{position:absolute;right:10px;bottom:10px;min-height:34px;padding:5px 14px;font-size:14px;font-weight:650;line-height:1.4;background:#e3f4ee;color:#0f4f4a;border-radius:7px;box-shadow:0 1px 0 #0b1c2e66}
+.khung-lenh>button:hover{background:#ffffff}
+.khung-zalo{--vien:1px;width:fit-content;min-width:180px}
+.khung-zalo::before{color:#2f65b3}
+.khung-zalo>pre{background:#e3efff;color:#142a41;border:1px solid #b9d3f3;border-radius:18px 18px 18px 4px;padding-top:30px;padding-bottom:12px;font:16px/1.6 system-ui,sans-serif}
+.khung-ai{--le:25px;--vien:5px}
+.khung-ai::before{color:#1f7a43}
+.khung-ai>pre{background:#eef7f0;color:#24364b;border:1px solid #cfe6d6;border-left:5px solid #2f9a55;border-radius:6px 12px 12px 6px;padding-top:32px;padding-bottom:16px;font:16px/1.65 system-ui,sans-serif}
+.khung-zalo code,.khung-ai code{font:inherit}
+@media(max-width:800px){
+  .khung{--le:14px}
+  .khung-ai{--le:19px}
+  .khung>pre{padding-right:14px}
+  .khung-lenh>pre{padding-top:32px;font-size:13.5px}
+}

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tự cài bot Zalo trả lời bằng AI trên máy Windows: một câu lệnh để cài, một file GỐC để dựng bộ não.">
   <title>Bài 5 · Vận hành · Bot Zalo PC</title>
-  <link rel="stylesheet" href="../assets/style.css?v=pc56-luong">
-  <script src="../assets/app.js?v=pc55-khainiem" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=pc57-khung">
+  <script src="../assets/app.js?v=pc57-khung" defer></script>
 </head>
 <body>
   <aside class="lesson-sidebar" id="muc-luc">
@@ -53,14 +53,20 @@
             <li><strong>Phiên Zalo còn hạn.</strong> Phiên hết hạn thì bot tự dừng và không hiện mã QR. Nhờ AI mở lại bot rồi quét mã QR bằng điện thoại của Zalo Bot.</li>
           </ul>
           <p><strong>Xem chức năng đang bật hay tắt.</strong> Gửi AI:</p>
-          <pre><code id="lenh-5d">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục D. Xem chức năng tự chạy cùng máy tính của bot Zalo đang bật hay tắt, và bot có đang chạy không.</code></pre>
-          <button type="button" data-copy="lenh-5d">Sao chép</button>
+          <div class="khung khung-lenh" data-nhan="Gửi AI">
+            <pre><code id="lenh-5d">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục D. Xem chức năng tự chạy cùng máy tính của bot Zalo đang bật hay tắt, và bot có đang chạy không.</code></pre>
+            <button type="button" data-copy="lenh-5d">Sao chép</button>
+          </div>
           <p><strong>Tắt chức năng tự chạy.</strong></p>
-          <pre><code id="lenh-5e">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục D rồi tắt chức năng tự chạy cùng máy tính của bot Zalo.</code></pre>
-          <button type="button" data-copy="lenh-5e">Sao chép</button>
+          <div class="khung khung-lenh" data-nhan="Gửi AI">
+            <pre><code id="lenh-5e">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục D rồi tắt chức năng tự chạy cùng máy tính của bot Zalo.</code></pre>
+            <button type="button" data-copy="lenh-5e">Sao chép</button>
+          </div>
           <p><strong>Bật lại chức năng tự chạy.</strong></p>
-          <pre><code id="lenh-5i">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục D rồi bật lại chức năng tự chạy cùng máy tính của bot Zalo.</code></pre>
-          <button type="button" data-copy="lenh-5i">Sao chép</button>
+          <div class="khung khung-lenh" data-nhan="Gửi AI">
+            <pre><code id="lenh-5i">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục D rồi bật lại chức năng tự chạy cùng máy tính của bot Zalo.</code></pre>
+            <button type="button" data-copy="lenh-5i">Sao chép</button>
+          </div>
           <p><strong>Xong khi.</strong> AI báo đúng trạng thái bạn muốn: "đang bật" hoặc "đã tắt". Sau khi bật lại, lần sau bạn bật máy và đăng nhập Windows, nhắn thử từ Zalo Quản Lý thì trợ lý trả lời mà không ai phải mở bot.</p>
 
           <h3 id="sao-luu">Sao lưu bộ não lên GitHub</h3>
@@ -68,28 +74,36 @@
           <p><strong>Cần có.</strong> Một tài khoản GitHub. Chưa có thì tạo miễn phí ở github.com. Kho lưu bộ não để chế độ <strong>Private</strong>, tức chỉ bạn xem được, vì bộ não có thông tin riêng của đơn vị.</p>
           <p><strong>Chỉ đưa bộ não lên.</strong> Thư mục <code>.he-thong</code> chứa tin nhắn của khách và phiên đăng nhập Zalo, không đưa lên. Tệp <code>.gitignore</code> AI tạo lúc cài đã chặn sẵn thư mục này, và AI kiểm lại trước khi đưa lên.</p>
           <p><strong>Bạn làm.</strong> Gửi AI:</p>
-          <pre><code id="lenh-5">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục E rồi đưa bộ não bot lên GitHub cho tôi, kho để Private.</code></pre>
-          <button type="button" data-copy="lenh-5">Sao chép</button>
+          <div class="khung khung-lenh" data-nhan="Gửi AI">
+            <pre><code id="lenh-5">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục E rồi đưa bộ não bot lên GitHub cho tôi, kho để Private.</code></pre>
+            <button type="button" data-copy="lenh-5">Sao chép</button>
+          </div>
           <p><strong>Bạn thấy.</strong> Máy chưa đăng nhập GitHub thì AI mở trang đăng nhập GitHub trong trình duyệt và gửi bạn một mã 8 ký tự. Bạn đăng nhập GitHub, nhập mã vào trang, bấm xác nhận, rồi quay lại chat nhắn AI "đã đăng nhập". AI không được nhập mật khẩu thay bạn.</p>
           <p>Sau đó AI tự tạo kho tên <code>bot-zalo-bo-nao</code> để Private và đưa bộ não lên.</p>
           <p><strong>Xong khi.</strong> Mở github.com, vào kho <code>bot-zalo-bo-nao</code>: trang kho hiện chữ Private, có đủ các tệp <code>.md</code> và không có thư mục <code>.he-thong</code>.</p>
           <p><strong>Mỗi lần sửa bộ não xong</strong>, gửi AI câu dưới đây để GitHub có bản mới nhất. Không đẩy lên thì bản trên GitHub vẫn là bản cũ.</p>
-          <pre><code id="lenh-5f">Đẩy bản mới của bộ não trợ lý Zalo lên GitHub.</code></pre>
-          <button type="button" data-copy="lenh-5f">Sao chép</button>
+          <div class="khung khung-lenh" data-nhan="Gửi AI">
+            <pre><code id="lenh-5f">Đẩy bản mới của bộ não trợ lý Zalo lên GitHub.</code></pre>
+            <button type="button" data-copy="lenh-5f">Sao chép</button>
+          </div>
 
           <h3 id="sao-luu-du-lieu">Sao lưu dữ liệu bot</h3>
           <p><strong>Để làm gì.</strong> Ngoài bộ não, bot còn giữ dữ liệu riêng: tin nhắn trong nhóm, lịch nhắc, sổ việc. Dữ liệu này có tin nhắn của người khác, nên không đưa lên GitHub. Thay vào đó, AI đóng thành một tệp sao lưu có mật khẩu, bạn tự cất.</p>
           <p><strong>Bạn làm.</strong> Gửi AI. Muốn để tệp sao lưu ở chỗ khác thì ghi thêm đường dẫn vào câu.</p>
-          <pre><code id="lenh-5g">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục F rồi sao lưu dữ liệu bot Zalo cho tôi.</code></pre>
-          <button type="button" data-copy="lenh-5g">Sao chép</button>
+          <div class="khung khung-lenh" data-nhan="Gửi AI">
+            <pre><code id="lenh-5g">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục F rồi sao lưu dữ liệu bot Zalo cho tôi.</code></pre>
+            <button type="button" data-copy="lenh-5g">Sao chép</button>
+          </div>
           <p><strong>Bạn thấy.</strong> AI dừng bot trong lúc sao lưu, nên trợ lý tạm ngừng trả lời. Lệnh sao lưu hỏi mật khẩu trên cửa sổ của máy, không hỏi trong chat.</p>
           <ul>
             <li><strong>Tự gõ mật khẩu</strong> vào cửa sổ đó. Không gõ mật khẩu vào chat với AI, vì nội dung chat có thể được lưu lại.</li>
             <li><strong>Ghi mật khẩu ở nơi riêng</strong>, tách khỏi tệp sao lưu. Tệp sao lưu khoá bằng mật khẩu này, khôi phục cần đúng mật khẩu.</li>
           </ul>
           <p><strong>Xong khi.</strong> Có tệp đuôi <code>.backup</code>, ví dụ <code>D:\sao-luu\bot-zalo.backup</code>. Chép tệp này lên Google Drive hoặc USB, để máy hỏng vẫn còn. Sao lưu xong, nhắc AI mở lại bot rồi nhắn thử một câu từ Zalo Quản Lý:</p>
-          <pre><code id="lenh-5h">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục A rồi mở lại bot Zalo cho tôi.</code></pre>
-          <button type="button" data-copy="lenh-5h">Sao chép</button>
+          <div class="khung khung-lenh" data-nhan="Gửi AI">
+            <pre><code id="lenh-5h">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục A rồi mở lại bot Zalo cho tôi.</code></pre>
+            <button type="button" data-copy="lenh-5h">Sao chép</button>
+          </div>
 
           <h3 id="chuyen-may">Chuyển sang máy khác</h3>
           <p><strong>Để làm gì.</strong> Đưa trợ lý sang máy mới mà giữ nguyên bộ não và dữ liệu. Phiên đăng nhập Zalo được khoá theo tài khoản Windows của máy cũ, không chép sang được, nên máy mới phải quét QR lại.</p>
@@ -100,8 +114,10 @@
             <li>Tắt chức năng tự chạy cùng máy tính ở máy cũ (phần đầu bài), rồi dừng bot ở máy cũ. Lý do: một Zalo Bot chỉ chạy được trên một máy tại một thời điểm, hai máy cùng chạy sẽ tranh nhau phiên Zalo. Không tắt thì lần sau bật máy cũ, bot lại tự chạy.</li>
           </ol>
           <p><strong>Ở máy mới.</strong> Cài một ứng dụng AI và đăng nhập, rồi gửi câu dưới đây, ghi thêm chỗ để tệp <code>.backup</code>.</p>
-          <pre><code id="lenh-5b">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục G. Tôi đang chuyển bot Zalo sang máy này. Cài lại bot, lấy bộ não từ GitHub và khôi phục dữ liệu từ tệp sao lưu của tôi.</code></pre>
-          <button type="button" data-copy="lenh-5b">Sao chép</button>
+          <div class="khung khung-lenh" data-nhan="Gửi AI">
+            <pre><code id="lenh-5b">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục G. Tôi đang chuyển bot Zalo sang máy này. Cài lại bot, lấy bộ não từ GitHub và khôi phục dữ liệu từ tệp sao lưu của tôi.</code></pre>
+            <button type="button" data-copy="lenh-5b">Sao chép</button>
+          </div>
           <p><strong>Bạn thấy và làm.</strong></p>
           <ol>
             <li>AI cài bot như Bài 1: bạn chọn chỗ cài, chọn và đăng nhập AI soạn câu trả lời, quét QR bằng điện thoại của Zalo Bot, và làm các việc khác AI nhờ. AI không hỏi lại 5 câu cách nói chuyện, vì bộ não lấy từ GitHub về đã có.</li>
@@ -120,8 +136,10 @@
 
           <h3 id="su-co">Khi gặp lỗi</h3>
           <p>Gặp lỗi thì không cài lại từ đầu. Thay phần trong ngoặc vuông bằng điều bạn thấy rồi gửi AI. AI kiểm lần lượt: bot có đang chạy, tin có tới, người nhắn có quyền, bộ não có thông tin, AI soạn câu trả lời có trả lời, tin có gửi đi. Rồi sửa đúng chỗ hỏng.</p>
-          <pre><code id="lenh-5c">Bot Zalo đang gặp: [mô tả điều tôi thấy]. Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục Khi gặp lỗi và tệp .he-thong/tien-do.md, kiểm từng chặng rồi sửa. Giữ phiên Zalo và cài đặt đang có.</code></pre>
-          <button type="button" data-copy="lenh-5c">Sao chép</button>
+          <div class="khung khung-lenh" data-nhan="Gửi AI">
+            <pre><code id="lenh-5c">Bot Zalo đang gặp: [mô tả điều tôi thấy]. Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục Khi gặp lỗi và tệp .he-thong/tien-do.md, kiểm từng chặng rồi sửa. Giữ phiên Zalo và cài đặt đang có.</code></pre>
+            <button type="button" data-copy="lenh-5c">Sao chép</button>
+          </div>
           <div class="table"><table>
             <thead><tr><th>Bạn thấy</th><th>Nguyên nhân và cách xử lý</th></tr></thead>
             <tbody>

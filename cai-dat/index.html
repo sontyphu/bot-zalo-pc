@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tự cài bot Zalo trả lời bằng AI trên máy Windows: một câu lệnh để cài, một file GỐC để dựng bộ não.">
   <title>Bài 1 · Cài đặt · Bot Zalo PC</title>
-  <link rel="stylesheet" href="../assets/style.css?v=pc56-luong">
-  <script src="../assets/app.js?v=pc55-khainiem" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=pc57-khung">
+  <script src="../assets/app.js?v=pc57-khung" defer></script>
 </head>
 <body>
   <aside class="lesson-sidebar" id="muc-luc">
@@ -41,8 +41,10 @@
         <section class="lesson step lesson-section" id="cau-lenh">
           <h2>2. Câu lệnh cài đặt</h2>
           <p>Mở ứng dụng AI trên máy tính rồi gửi câu dưới đây.</p>
-          <pre><code id="lenh-1">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md rồi cài bot Zalo cho tôi.</code></pre>
-          <button type="button" data-copy="lenh-1">Sao chép</button>
+          <div class="khung khung-lenh" data-nhan="Gửi AI">
+            <pre><code id="lenh-1">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md rồi cài bot Zalo cho tôi.</code></pre>
+            <button type="button" data-copy="lenh-1">Sao chép</button>
+          </div>
           <p>Gửi xong, AI tự tải và cài những phần máy còn thiếu. Bạn chờ. Tới lúc cần bạn, AI dừng lại và hỏi. Ứng dụng AI xin quyền mở hoặc ghi thư mục thì bấm đồng ý.</p>
         </section>
 
@@ -51,9 +53,11 @@
 
           <h3>Câu 1. Cài trợ lý vào thư mục nào</h3>
           <p><strong>AI hỏi:</strong></p>
-          <pre><code>Trợ lý Zalo sẽ được cài vào thư mục nào?
+          <div class="khung khung-ai" data-nhan="AI hỏi">
+            <pre><code>Trợ lý Zalo sẽ được cài vào thư mục nào?
 1. Chỗ mặc định: C:\Users\&lt;tên bạn&gt;\bot-zalo (đề xuất)
 2. Chọn chỗ khác</code></pre>
+          </div>
           <p><strong>Bạn trả lời:</strong></p>
           <ul>
             <li><strong>1</strong>, nếu không có lý do riêng. Nên chọn cách này, vì đây là cách nhanh nhất và thư mục mặc định là thư mục trống, an toàn.</li>
@@ -69,11 +73,13 @@
 
           <h3>Câu 2. Trợ lý trả lời bằng AI nào</h3>
           <p><strong>AI hỏi:</strong></p>
-          <pre><code>Anh/chị muốn trợ lý trả lời bằng AI nào? Thường chọn chính AI anh/chị đang dùng.
+          <div class="khung khung-ai" data-nhan="AI hỏi">
+            <pre><code>Anh/chị muốn trợ lý trả lời bằng AI nào? Thường chọn chính AI anh/chị đang dùng.
 1. Claude (Claude Code)
 2. ChatGPT (Codex)
 3. Gemini (Antigravity)
 4. Cursor</code></pre>
+          </div>
           <p><strong>Bạn trả lời:</strong> số của AI bạn đã có tài khoản, thường là chính AI bạn đang dùng để cài. Lý do: tài khoản đó đã sẵn trên máy, bạn không phải đăng ký thêm. Không rõ thì trả lời "tuỳ bạn", AI sẽ chọn chính nó.</p>
           <p><strong>Ví dụ:</strong> bạn đang cài bằng Claude thì gõ <code>1</code>.</p>
 
@@ -112,7 +118,9 @@
             <li>Gõ đúng 3 ký tự <code>/id</code> rồi gửi. Không thêm dấu cách hay chữ nào khác.</li>
             <li>Zalo Bot không trả lời. Như vậy là bình thường: lúc chưa có Zalo Quản Lý, trợ lý bỏ qua mọi tin, kể cả "Chào", chỉ nhận tin <code>/id</code>.</li>
             <li>Trong cuộc trò chuyện với AI, AI hỏi:
-              <pre><code>Mình vừa nhận /id từ tài khoản [tên]. Đây là Zalo Quản Lý của bạn phải không?</code></pre>
+              <div class="khung khung-ai" data-nhan="AI hỏi">
+                <pre><code>Mình vừa nhận /id từ tài khoản [tên]. Đây là Zalo Quản Lý của bạn phải không?</code></pre>
+              </div>
             </li>
             <li>Đúng tên Zalo Quản Lý thì trả lời "Đúng". Sai tên thì trả lời "Không phải", rồi nhắn lại <code>/id</code> từ đúng Zalo Quản Lý.</li>
           </ol>

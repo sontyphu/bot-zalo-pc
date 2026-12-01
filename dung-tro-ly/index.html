@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tự cài bot Zalo trả lời bằng AI trên máy Windows: một câu lệnh để cài, một file GỐC để dựng bộ não.">
   <title>Bài 4 · Dùng trợ lý · Bot Zalo PC</title>
-  <link rel="stylesheet" href="../assets/style.css?v=pc56-luong">
-  <script src="../assets/app.js?v=pc55-khainiem" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=pc57-khung">
+  <script src="../assets/app.js?v=pc57-khung" defer></script>
 </head>
 <body>
   <aside class="lesson-sidebar" id="muc-luc">
@@ -57,8 +57,10 @@
           <ol>
             <li>Mở ứng dụng AI trên máy tính.</li>
             <li>Gửi AI:
-              <pre><code id="lenh-4">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục A rồi mở bot Zalo cho tôi.</code></pre>
-              <button type="button" data-copy="lenh-4">Sao chép</button>
+              <div class="khung khung-lenh" data-nhan="Gửi AI">
+                <pre><code id="lenh-4">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục A rồi mở bot Zalo cho tôi.</code></pre>
+                <button type="button" data-copy="lenh-4">Sao chép</button>
+              </div>
             </li>
             <li>AI kiểm trợ lý đã chạy chưa. Đã chạy thì AI báo đang chạy và không mở thêm, vì một Zalo Bot chỉ chạy được một trợ lý. Chưa chạy thì AI mở trợ lý. Phiên Zalo hết hạn thì AI mở mã QR, bạn quét bằng điện thoại của Zalo Bot.</li>
             <li>Cửa sổ hiện dòng <code>Đã kết nối Zalo.</code> là trợ lý đã nối với Zalo. Để cửa sổ này mở suốt thời gian dùng.</li>
@@ -86,8 +88,10 @@
           <ol>
             <li><strong>Người cần cấp quyền nhắn riêng cho Zalo Bot một câu bất kỳ</strong>, bằng Zalo của chính họ. Vì sao: mỗi tài khoản Zalo có một mã số riêng. Tin nhắn này giúp máy ghi lại mã số của người đó để AI lấy ra.</li>
             <li><strong>Bạn gửi AI câu dưới đây</strong>, trên máy chạy trợ lý.
-              <pre><code id="lenh-4b">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục B. Cấp quyền hỏi bot trong chat riêng cho người vừa nhắn tin cho bot. Chỉ cấp cho đúng người đó.</code></pre>
-              <button type="button" data-copy="lenh-4b">Sao chép</button>
+              <div class="khung khung-lenh" data-nhan="Gửi AI">
+                <pre><code id="lenh-4b">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục B. Cấp quyền hỏi bot trong chat riêng cho người vừa nhắn tin cho bot. Chỉ cấp cho đúng người đó.</code></pre>
+                <button type="button" data-copy="lenh-4b">Sao chép</button>
+              </div>
               <p>AI tìm tin vừa nhắn và đọc ra tên Zalo của người gửi. AI hỏi bạn đó có đúng người không. Bạn trả lời đúng hoặc không đúng. Đúng thì AI ghi mã số người đó vào danh sách được hỏi.</p>
             </li>
             <li><strong>Người đó hỏi thử một câu có trong bộ não.</strong></li>
@@ -208,8 +212,10 @@
           <ol>
             <li>Mở ứng dụng AI trên máy tính.</li>
             <li>Thay phần trong ngoặc vuông bằng tên nhóm đã ghi ở Bước 1, rồi gửi AI:
-              <pre><code id="lenh-4c">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục C. Bật trả lời cho nhóm Zalo [tên nhóm đúng như trên Zalo]. Hỏi tôi ai được hỏi trợ lý trong nhóm và có cho trợ lý đọc tệp gửi trong nhóm không.</code></pre>
-              <button type="button" data-copy="lenh-4c">Sao chép</button>
+              <div class="khung khung-lenh" data-nhan="Gửi AI">
+                <pre><code id="lenh-4c">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục C. Bật trả lời cho nhóm Zalo [tên nhóm đúng như trên Zalo]. Hỏi tôi ai được hỏi trợ lý trong nhóm và có cho trợ lý đọc tệp gửi trong nhóm không.</code></pre>
+                <button type="button" data-copy="lenh-4c">Sao chép</button>
+              </div>
             </li>
             <li>AI hỏi: <strong>"Trong nhóm này, ai được hỏi trợ lý? 1. Chỉ bạn 2. Một số người 3. Mọi thành viên"</strong>. Bạn chọn một số:
               <ul>
@@ -257,8 +263,10 @@
           <ul>
             <li>Cho mọi thành viên hỏi: nhắn <code>/mothanhvien</code> kèm tên nhóm (xem phần 5).</li>
             <li>Chỉ cho một số người hỏi, hoặc tắt đọc tệp: gửi AI câu dưới đây.
-              <pre><code id="lenh-4e">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục C. Đổi cài đặt trả lời cho nhóm Zalo [tên nhóm đúng như trên Zalo]. Hỏi tôi ai được hỏi trợ lý trong nhóm và có cho trợ lý đọc tệp gửi trong nhóm không.</code></pre>
-              <button type="button" data-copy="lenh-4e">Sao chép</button>
+              <div class="khung khung-lenh" data-nhan="Gửi AI">
+                <pre><code id="lenh-4e">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục C. Đổi cài đặt trả lời cho nhóm Zalo [tên nhóm đúng như trên Zalo]. Hỏi tôi ai được hỏi trợ lý trong nhóm và có cho trợ lý đọc tệp gửi trong nhóm không.</code></pre>
+                <button type="button" data-copy="lenh-4e">Sao chép</button>
+              </div>
             </li>
           </ul>
           <p><strong>Xong khi</strong>: trợ lý trả lời <code>Đã nối nhóm [tên nhóm] để hỏi đáp.</code></p>
@@ -300,11 +308,15 @@
           <h3>Cách tắt và bật lại</h3>
           <p>Gửi AI trên máy chạy trợ lý một trong hai câu. Đổi xong có tác dụng từ câu hỏi kế tiếp, không cần mở lại trợ lý.</p>
           <p>Tắt chức năng:</p>
-          <pre><code id="lenh-4d">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục C. Tắt trả lời nhóm theo bộ não.</code></pre>
-          <button type="button" data-copy="lenh-4d">Sao chép</button>
+          <div class="khung khung-lenh" data-nhan="Gửi AI">
+            <pre><code id="lenh-4d">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục C. Tắt trả lời nhóm theo bộ não.</code></pre>
+            <button type="button" data-copy="lenh-4d">Sao chép</button>
+          </div>
           <p>Bật lại chức năng:</p>
-          <pre><code id="lenh-4f">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục C. Bật trả lời nhóm theo bộ não.</code></pre>
-          <button type="button" data-copy="lenh-4f">Sao chép</button>
+          <div class="khung khung-lenh" data-nhan="Gửi AI">
+            <pre><code id="lenh-4f">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục C. Bật trả lời nhóm theo bộ não.</code></pre>
+            <button type="button" data-copy="lenh-4f">Sao chép</button>
+          </div>
           <div class="part-result">
             <h3>Xong khi</h3>
             <p>AI báo đã đổi. Trong nhóm, hỏi trợ lý một câu chỉ bộ não mới biết. Chức năng bật thì trợ lý trả lời được câu đó. Chức năng tắt thì trợ lý không dùng thông tin đó để trả lời.</p>
@@ -312,8 +324,10 @@
           <div class="step-help">
             <h3>Bạn cài trợ lý trước ngày 01/12/2026</h3>
             <p>Bản cài trước ngày này chưa có chức năng trả lời trong nhóm theo bộ não. Chức năng nằm trong cầu nối, tức chương trình nhỏ đứng giữa trợ lý và AI soạn câu trả lời. Bạn cần cài lại cầu nối một lần bằng cách gửi AI:</p>
-            <pre><code id="lenh-4g">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục H rồi cài lại cầu nối cho bot Zalo của tôi, giữ nguyên cài đặt khác.</code></pre>
-            <button type="button" data-copy="lenh-4g">Sao chép</button>
+            <div class="khung khung-lenh" data-nhan="Gửi AI">
+              <pre><code id="lenh-4g">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục H rồi cài lại cầu nối cho bot Zalo của tôi, giữ nguyên cài đặt khác.</code></pre>
+              <button type="button" data-copy="lenh-4g">Sao chép</button>
+            </div>
             <p>AI tạm dừng trợ lý, cài lại cầu nối với đúng AI bạn đang dùng, rồi mở lại trợ lý. Phiên Zalo, các nhóm đã bật và bộ não giữ nguyên, bạn không phải quét QR. Xong khi AI báo đã cài lại cầu nối và chức năng trả lời trong nhóm theo bộ não đang bật.</p>
           </div>
         </section>
