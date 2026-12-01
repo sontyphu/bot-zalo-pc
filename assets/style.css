@@ -40,3 +40,73 @@ html{scroll-behavior:auto}[hidden]{display:none!important}.page{padding-bottom:3
   }
 }
 .lesson>h1{margin-top:0}
+
+/* ===== So do (dung chung cho cac bai) =====
+   Cach dung:
+   <figure class="so-do">
+     <div class="so-do-ve" role="img" aria-label="Mot cau mo ta ca so do">
+       <div class="so-do-luong">                      mot luong (mot hang)
+         <p class="so-do-tieu-de">Ten luong</p>
+         <div class="so-do-day">                       cac hop noi nhau
+           <div class="so-do-hop so-do-vung-ban">...</div>
+           <span class="so-do-mui-ten" aria-hidden="true"></span>
+           <div class="so-do-hop so-do-vung-nao">...</div>
+         </div>
+       </div>
+       <ul class="so-do-chu-giai">                     chu giai mau vung
+         <li><i class="so-do-vung-ban"></i>Ten vung</li>
+       </ul>
+     </div>
+     <figcaption class="so-do-chu-thich">Mot cau noi so do cho biet dieu gi.</figcaption>
+   </figure>
+   Mau vung: so-do-vung-ban (tai lieu cua ban), so-do-vung-nao (bo nao),
+   so-do-vung-kin (vung kin .he-thong), khong ghi lop vung = buoc AI lam (nen trang).
+   Them so-do-hop-nho trong hop cho dong chu phu. Mui ten tu doi: man rong la ngang,
+   man hep (duoi 700px) cac hop xep doc va mui ten chi xuong.
+   Trang hien chua co che do toi; ban mau toi nam san o khoi duoi,
+   bat bang cach gan data-che-do="toi" vao the html khi trang co che do toi. */
+.so-do{
+  --so-do-nen:#ffffff;--so-do-vien:#c9d6e2;--so-do-chu:#24364b;--so-do-chu-phu:#53677d;
+  --so-do-mui-ten:#146b65;
+  --so-do-ban-nen:#fff4dc;--so-do-ban-vien:#d9a640;
+  --so-do-nao-nen:#e3f4ee;--so-do-nao-vien:#3c9a82;
+  --so-do-kin-nen:#ece9f6;--so-do-kin-vien:#8a7cc2;
+  margin:26px 0;color:var(--so-do-chu)
+}
+@media (prefers-color-scheme:dark){
+  :root[data-che-do="toi"] .so-do{
+    --so-do-nen:#1b2b3d;--so-do-vien:#3a5068;--so-do-chu:#e6edf5;--so-do-chu-phu:#aebdcd;
+    --so-do-mui-ten:#6fd1c0;
+    --so-do-ban-nen:#3d3218;--so-do-ban-vien:#c9973a;
+    --so-do-nao-nen:#173a32;--so-do-nao-vien:#4fb59a;
+    --so-do-kin-nen:#2c2846;--so-do-kin-vien:#9d8fdb
+  }
+}
+.so-do-ve{background:var(--so-do-nen);border:1px solid var(--so-do-vien);border-radius:15px;padding:22px}
+.so-do-luong+.so-do-luong{margin-top:22px;padding-top:20px;border-top:1px dashed var(--so-do-vien)}
+.so-do-tieu-de{margin:0 0 12px;font-weight:750;font-size:16px;color:var(--so-do-chu)}
+.so-do-tieu-de span{font-weight:400;color:var(--so-do-chu-phu)}
+.so-do-day{display:flex;align-items:stretch;gap:8px}
+.so-do-day+.so-do-day{margin-top:12px}
+.so-do-hop{flex:1 1 0;min-width:0;padding:12px 14px;border:2px solid var(--so-do-vien);border-radius:11px;background:var(--so-do-nen);font-size:16px;line-height:1.5;color:var(--so-do-chu);overflow-wrap:anywhere}
+.so-do-hop strong{display:block}
+.so-do-hop-nho{display:block;margin-top:4px;font-size:15px;color:var(--so-do-chu-phu)}
+.so-do-hop code{font-weight:700}
+.so-do-vung-ban{background:var(--so-do-ban-nen);border-color:var(--so-do-ban-vien)}
+.so-do-vung-nao{background:var(--so-do-nao-nen);border-color:var(--so-do-nao-vien)}
+.so-do-vung-kin{background:var(--so-do-kin-nen);border-color:var(--so-do-kin-vien);border-style:dashed}
+.so-do-mui-ten{flex:0 0 26px;display:flex;align-items:center;justify-content:center;color:var(--so-do-mui-ten);font-size:24px;font-weight:700;line-height:1}
+.so-do-mui-ten::before{content:"\2192"}
+.so-do-chu-giai{list-style:none;margin:20px 0 0;padding:14px 0 0;border-top:1px solid var(--so-do-vien);display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:var(--so-do-chu-phu)}
+.so-do-chu-giai li{display:flex;align-items:center;gap:8px}
+:where(.so-do-chu-giai) i{flex:0 0 22px;height:16px;border:2px solid var(--so-do-vien);border-radius:4px;background:var(--so-do-nen)}
+.so-do-chu-giai i.so-do-vung-kin{border-style:dashed}
+.so-do-chu-thich{margin-top:10px;font-size:15px;line-height:1.65;color:var(--so-do-chu-phu)}
+@media (max-width:700px){
+  .so-do-ve{padding:16px}
+  .so-do-day{flex-direction:column;gap:4px}
+  .so-do-hop{flex:none}
+  .so-do-mui-ten{flex:none;height:26px}
+  .so-do-mui-ten::before{content:"\2193"}
+  .so-do-chu-giai{flex-direction:column}
+}

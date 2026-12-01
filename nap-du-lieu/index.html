@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tự cài bot Zalo trả lời bằng AI trên máy Windows: một câu lệnh để cài, một file GỐC để dựng bộ não.">
   <title>Bài 3 · Nạp dữ liệu · Bot Zalo PC</title>
-  <link rel="stylesheet" href="../assets/style.css?v=pc51-1">
+  <link rel="stylesheet" href="../assets/style.css?v=pc52-sodo">
   <script src="../assets/app.js?v=pc51-1" defer></script>
 </head>
 <body>
@@ -31,6 +31,46 @@
         <section class="lesson">
           <h1>Bài 3 · Nạp dữ liệu cho trợ lý</h1>
           <p>Sau Bài 2, trợ lý đã biết cách xưng hô và chào hỏi, nhưng các trang thông tin còn trống, nên gặp câu hỏi thật trợ lý chỉ trả lời được là chưa có thông tin. Bài này đưa thông tin thật của đơn vị bạn vào bộ não, để trợ lý trả lời đúng giá, đúng địa chỉ, đúng quy định.</p>
+
+          <figure class="so-do" id="so-do-du-lieu">
+            <div class="so-do-ve" role="img" aria-label="Sơ đồ dữ liệu đi đâu: tài liệu của bạn để ngoài thư mục bot, AI đọc và lọc thông tin nội bộ rồi ghi vào bộ não; chỗ chưa khớp thành danh sách vấn đề, bạn trả lời một lần, AI cập nhật bộ não; tin nhắn của khách chỉ lưu ở vùng kín .he-thong.">
+              <div class="so-do-luong">
+                <p class="so-do-tieu-de">Khi nạp tài liệu</p>
+                <div class="so-do-day">
+                  <div class="so-do-hop so-do-vung-ban"><strong>Thư mục tài liệu của bạn</strong><span class="so-do-hop-nho">ngoài thư mục bot</span></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop"><strong>AI đọc, lọc thông tin nội bộ</strong><span class="so-do-hop-nho">lương, giá nhập bị bỏ lại</span></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-nao"><strong>Bộ não</strong><span class="so-do-hop-nho">trợ lý đọc được</span></div>
+                </div>
+              </div>
+              <div class="so-do-luong">
+                <p class="so-do-tieu-de">Khi AI thấy chỗ chưa khớp <span>(nhánh từ bước AI đọc)</span></p>
+                <div class="so-do-day">
+                  <div class="so-do-hop"><strong>Danh sách vấn đề</strong><span class="so-do-hop-nho">AI gửi, mỗi dòng có đề xuất</span></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-ban"><strong>Bạn trả lời 1 lần</strong><span class="so-do-hop-nho">một tin cho cả danh sách</span></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-nao"><strong>AI cập nhật Bộ não</strong><span class="so-do-hop-nho">ghi tất cả trong một lượt</span></div>
+                </div>
+              </div>
+              <div class="so-do-luong">
+                <p class="so-do-tieu-de">Khi trợ lý trò chuyện</p>
+                <div class="so-do-day">
+                  <div class="so-do-hop"><strong>Tin nhắn của khách</strong><span class="so-do-hop-nho">qua Zalo</span></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-kin" style="flex-grow:2"><strong><code>.he-thong</code></strong><span class="so-do-hop-nho">chỉ lưu trên máy, trợ lý không đọc được, không lên GitHub</span></div>
+                </div>
+              </div>
+              <ul class="so-do-chu-giai">
+                <li><i class="so-do-vung-ban"></i>Tài liệu và việc của bạn</li>
+                <li><i class="so-do-vung-nao"></i>Bộ não, trợ lý đọc được</li>
+                <li><i class="so-do-vung-kin"></i>Vùng kín, trợ lý không đọc được</li>
+                <li><i></i>Việc AI làm, tin nhắn đi qua</li>
+              </ul>
+            </div>
+            <figcaption class="so-do-chu-thich">Sơ đồ cho thấy bốn điều. Tài liệu gốc để ngoài thư mục bot. Thông tin nội bộ như lương, giá nhập được AI lọc ra trước khi vào bộ não. AI hỏi một lần, bạn trả lời một lần. Tin nhắn của khách nằm ở vùng kín <code>.he-thong</code>, trợ lý không đọc được.</figcaption>
+          </figure>
 
           <h3 id="cach-lam">Cách làm của bài này</h3>
           <p>Bạn đưa toàn bộ tài liệu cho AI một lần. AI đọc hết, tự so sánh các tài liệu với nhau, rồi gửi bạn <strong>một danh sách</strong> những chỗ chưa khớp. Mỗi dòng trong danh sách đã có sẵn đề xuất cách xử lý. Bạn trả lời <strong>một tin</strong> cho cả danh sách, chỉ ghi những dòng muốn khác đề xuất. AI ghi tất cả vào bộ não trong một lượt.</p>
