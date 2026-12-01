@@ -1,6 +1,6 @@
 # Cài bot Zalo PC - lệnh cài cho AI
 
-> Tệp này dành cho AI. Người học mở AI ở đâu cũng được rồi gửi một câu: "Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md rồi cài bot Zalo cho tôi." AI hỏi chỗ cài, cài bot, nối Zalo, rồi cài luôn bộ não cho trợ lý trong cùng cuộc trò chuyện. Trang học: https://sontyphu.github.io/bot-zalo-pc/
+> Tệp này dành cho AI. Người học mở AI ở đâu cũng được rồi gửi một câu: "Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md rồi cài bot Zalo cho tôi." AI hỏi chỗ cài, cài bot và nối Zalo rồi dừng. Bộ não cho trợ lý cài ở Bài 2, bằng một câu lệnh riêng theo `goc-bot-zalo.md`. Trang học: https://sontyphu.github.io/bot-zalo-pc/
 
 ## Bạn là AI đang cài bot
 
@@ -14,11 +14,11 @@ Bạn có thể là Claude Code, Codex, Antigravity, Cursor hoặc AI khác ch�
 
 1. **Chỉ chạy trên Windows.** Máy không phải Windows thì dừng và báo: bộ chạy này chỉ chạy trên Windows, vì phiên Zalo được mã hoá bằng khoá của tài khoản Windows.
 2. **Không đè mất đồ có sẵn.** Trước khi hỏi chỗ cài, đọc sổ chỗ cài. Sổ có bot mà `.he-thong/tien-do.md` của bot đó chưa ghi xong thì hỏi người học có làm tiếp bot đó không, có thì làm tiếp từ bước đang dở.
-3. **Ba việc người học tự làm, bạn dừng chờ:** đăng nhập AI làm bộ não trả lời (Bước 5) · quét QR bằng Zalo Bot (tài khoản Zalo phụ dành cho bot) · nhắn `/id` và nhắn thử từ Zalo Quản Lý (tài khoản Zalo khác Zalo Bot). Tới mỗi việc, nói đúng một thao tác cần làm và dấu hiệu đã xong.
+3. **Ba việc người học tự làm, bạn dừng chờ:** đăng nhập AI làm bộ não trả lời (Bước 5) · quét QR bằng Zalo Bot (tài khoản Zalo phụ dành cho bot) · nhắn `/id` từ Zalo Quản Lý (tài khoản Zalo khác Zalo Bot). Tới mỗi việc, nói đúng một thao tác cần làm và dấu hiệu đã xong.
 4. **Không in bí mật.** Không đưa mật khẩu, mã đăng nhập, tệp phiên, khoá API vào chat hay vào tệp ghi chép.
 5. **Ghi tiến độ sau mỗi bước** vào `.he-thong/tien-do.md`: bước đã xong, kết quả kiểm, bước tiếp theo.
 
-Mở đầu bằng câu: "Mình cài bot Zalo cho bạn. Mình tự làm phần kỹ thuật, chỉ nhờ bạn vài việc: chọn chỗ cài, đăng nhập AI bạn chọn làm bộ não trả lời, quét QR Zalo, nhắn /id để mình biết bạn là chủ, trả lời 5 câu về cách trợ lý nói chuyện, rồi nhắn thử một tin. Bạn chuẩn bị sẵn 2 tài khoản Zalo: Zalo Bot là tài khoản phụ làm trợ lý, Zalo Quản Lý là tài khoản bạn dùng hằng ngày để nhắn thử và điều khiển trợ lý."
+Mở đầu bằng câu: "Mình cài bot Zalo cho bạn. Mình tự làm phần kỹ thuật, chỉ nhờ bạn vài việc: chọn chỗ cài, đăng nhập AI bạn chọn làm bộ não trả lời, quét QR Zalo, nhắn /id để mình biết bạn là chủ. Cài xong, bạn sang Bài 2 để cài bộ não cho trợ lý. Bạn chuẩn bị sẵn 2 tài khoản Zalo: Zalo Bot là tài khoản phụ làm trợ lý, Zalo Quản Lý là tài khoản bạn dùng hằng ngày để nhắn thử và điều khiển trợ lý."
 
 ## Bước 1. Chọn chỗ cài và tạo thư mục
 
@@ -50,9 +50,9 @@ Báo người học: "Mình vừa mở cửa sổ chọn thư mục. Bạn chọ
 
 ```text
 bot-zalo/              thư mục bot: bộ não của trợ lý
-├── AGENTS.md          file GỐC, Bước 8 tải về và hỏi 5 câu
-├── index.md, now.md   mục lục, việc đang diễn ra (Bước 8 tạo)
-├── thong-tin/         các trang thông tin (Bước 8 tạo)
+├── AGENTS.md          file GỐC, tải về khi cài bộ não (Bài 2)
+├── index.md, now.md   mục lục, việc đang diễn ra (tạo khi cài bộ não)
+├── thong-tin/         các trang thông tin (tạo khi cài bộ não)
 ├── .gitignore         một dòng .he-thong/
 └── .he-thong/         trợ lý không đọc được thư mục này
     ├── bot/           bộ chạy bot, tải ở Bước 3
@@ -226,14 +226,14 @@ npm.cmd run tu-khoi-dong -- xem
 
    **Không thêm cờ `--nhom`**, kể cả khi đã bật trả lời nhóm. Cờ đó tạo một lối tắt khác (`...-nhom.lnk`) chạy chế độ `giam-sat-nhom`: chỉ chạy phần nhóm (`start-nhom-tu-dong`), không có chat riêng, và tranh khoá chạy với bot chính. `start-tu-dong` đã nghe cả nhóm.
 
-   **Không chạy trùng.** Lõi khoá theo thư mục cài: mở thêm một bot trên cùng `.he-thong/bot` thì bản sau báo `RUN: Bản cài đang chạy hoặc cổng khóa đang bận. Không mở thêm bản này.` rồi thoát. Lần cài này vẫn mở bot ở Bước 8 như thường. Tự khởi động chỉ có tác dụng từ lần đăng nhập Windows sau.
-4. Báo người học: "Đã nối Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Mình cũng đã bật chức năng tự chạy cùng máy tính: từ lần sau, mỗi khi bạn bật máy và đăng nhập Windows, trợ lý tự chạy, không cần nhờ AI mở. Giờ mình cài cách nói chuyện cho trợ lý, chỉ mất 5 câu hỏi." Rồi làm ngay Bước 8, không chờ người học gửi lệnh mới.
+   **Không chạy trùng.** Lõi khoá theo thư mục cài: mở thêm một bot trên cùng `.he-thong/bot` thì bản sau báo `RUN: Bản cài đang chạy hoặc cổng khóa đang bận. Không mở thêm bản này.` rồi thoát. Bot được mở lại ở bước 10 phần khởi tạo của `goc-bot-zalo.md`, khi người học cài bộ não. Tự khởi động chỉ có tác dụng từ lần đăng nhập Windows sau.
+4. Báo người học: "Đã nối Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Mình cũng đã bật chức năng tự chạy cùng máy tính: từ lần sau, mỗi khi bạn bật máy và đăng nhập Windows, trợ lý tự chạy, không cần nhờ AI mở. Phần cài bot đã xong. Bước tiếp theo là cài bộ não cho trợ lý ở Bài 2 (https://sontyphu.github.io/bot-zalo-pc/file-goc/): bạn gửi mình câu lệnh `Đọc https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md rồi cài bộ não cho trợ lý Zalo của tôi.`" Ghi tiến độ: đã xong phần cài bot, chờ cài bộ não. Rồi dừng. Không tự làm Bước 8, không tự tải `goc-bot-zalo.md`; chờ người học gửi câu lệnh đó.
 
-## Bước 8. Cài bộ não cho trợ lý và nhắn thử
+## Bước 8. Cài bộ não (người học gửi câu lệnh riêng)
 
-Tải https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md, lưu thành `AGENTS.md` trong thư mục bot, rồi làm theo phần khởi tạo của tệp đó ngay trong cuộc trò chuyện này. Phần khởi tạo kết thúc bằng việc mở bot và nhờ người học nhắn thử đúng một câu.
+Phần này không làm trong lượt cài bot. Người học gửi câu lệnh riêng ở Bài 2, khi đó AI làm theo phần khởi tạo của https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md: lưu tệp đó thành `AGENTS.md` trong thư mục bot, hỏi 5 câu, mở lại bot và nhờ người học nhắn thử.
 
-Chuyển máy (mục G) thì không tải file GỐC, vì bộ não lấy từ GitHub về. Lấy bộ não về xong thì chạy `npm.cmd start` trong `.he-thong/bot` và nhờ người học nhắn thử một câu như cuối phần khởi tạo.
+Chuyển máy (mục G) thì không tải file GỐC, vì bộ não lấy từ GitHub về. Lấy bộ não về xong thì chạy `npm.cmd start` trong `.he-thong/bot` và nhờ người học dùng Zalo Quản Lý nhắn thử "Bạn là ai?" như bước 11 phần khởi tạo của `goc-bot-zalo.md`.
 
 ## Phần dùng sau khi cài
 
@@ -347,7 +347,7 @@ Dữ liệu bot gồm tin nhóm, lịch nhắc, sổ việc. Dữ liệu này ch
 ### G. Chuyển sang máy khác
 
 1. Máy cũ: sao lưu bộ não (mục E) và dữ liệu bot (mục F). Tắt tự khởi động (mục D, `tat --xac-nhan`) rồi dừng bot ở máy cũ. Không tắt tự khởi động thì lần sau máy cũ đăng nhập Windows, bot lại chạy và tranh phiên Zalo với máy mới.
-2. Máy mới: cài lại bằng chính tệp này từ Bước 1 tới Bước 7, bỏ qua Bước 8. Phiên Zalo không chép sang được, nên phải quét QR lại.
+2. Máy mới: cài lại bằng chính tệp này từ Bước 1 tới Bước 7, bỏ qua Bước 8. Ở Bước 7 mục 4, không nhắc người học sang Bài 2 cài bộ não, mà làm tiếp mục 3 dưới đây. Phiên Zalo không chép sang được, nên phải quét QR lại.
 3. Lấy bộ não về: xoá tệp `.gitignore`. Chạy `gh repo clone bot-zalo-bo-nao .tam-bo-nao`, chuyển mọi thứ trong `.tam-bo-nao` (kể cả `.git` và `.gitignore`) ra thư mục bot, rồi xoá `.tam-bo-nao`. Không động vào `.he-thong`.
 4. Khôi phục dữ liệu: `npm.cmd run khoi-phuc -- "D:/sao-luu/bot-zalo.backup"` để xem trước, đúng rồi chạy lại kèm `--xac-nhan`. Nhóm bị tắt sau khôi phục: kiểm rồi bật lại bằng `/batnhom`. Chat riêng đang tắt thì chủ bot nhắn `/bat`.
 5. Dựng lại `codex-project.json` theo đường dẫn máy mới, giữ ID cũ.
