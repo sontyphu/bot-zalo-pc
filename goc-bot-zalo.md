@@ -289,14 +289,15 @@ Phần này cho AI mà chủ trợ lý mở trên máy để thêm hoặc sửa 
 3. **Ghi đúng trang** trong `thong-tin/`, theo danh sách trang ở mục trên. Có trang mới thì thêm vào `index.md`. Thông tin liên quan nằm ở trang khác thì ghi đường dẫn dạng `[[ten-trang]]`, để trợ lý đọc trang này tìm được trang kia.
 4. **Giá và quy định có ngày áp dụng.** Ghi dòng "Áp dụng từ dd/MM/yyyy". Chủ trợ lý không nhớ ngày thì ghi "Đang áp dụng, cập nhật ngày dd/MM/yyyy" bằng ngày ghi.
 5. **Việc có thời hạn ghi vào `now.md`** kèm ngày kết thúc: khuyến mãi, lịch nghỉ, hàng tạm hết, thông báo. Hết hạn thì xoá. Ưu đãi lâu dài ghi vào trang giá.
-6. **Thông tin hiểu được hai cách, hoặc hai tài liệu ghi khác nhau về cùng một thông tin, thì hỏi chủ trợ lý trước khi ghi.** Ví dụ: hai ưu đãi có được cộng dồn không, miễn phí giao hàng tính trước hay sau khi giảm giá.
+6. **Hỏi gom một lượt, không hỏi lẻ.** Thông tin hiểu được hai cách, hai tài liệu ghi khác nhau về cùng một thông tin, thông tin thiếu hay có vẻ cũ: đọc hết tài liệu trước, không hỏi giữa chừng, rồi gom mọi chỗ vào một danh sách đánh số, mỗi dòng ghi nguồn nào nói gì và kèm đề xuất xử lý. Chủ trợ lý trả lời một tin cho cả danh sách, chỉ ghi dòng muốn khác đề xuất. Ví dụ chỗ cần hỏi: hai ưu đãi có được cộng dồn không, miễn phí giao hàng tính trước hay sau khi giảm giá.
 7. **Sửa đè, không giữ hai bản.** Thông tin mới thay bản cũ trong cùng trang. Một thông tin chỉ ghi ở một trang; trang khác cần thì ghi đường dẫn tới trang đó.
 8. **Tin nhắn mẫu và hội thoại mẫu phải sạch.** Xoá tên, số điện thoại, mã số của người nhận. Bỏ câu nói về việc trợ lý không làm được (ví dụ "đã lên đơn", "đơn đã được duyệt") và câu khẳng định điều trợ lý không biết (ví dụ "còn size L"). Mục Tin nhắn mẫu trong file này chỉ giữ 2 đến 3 tin ngắn nhất; các cuộc trò chuyện đầy đủ lưu ở `phong-cach.md`, đầu mỗi cuộc ghi một dòng tình huống.
-9. **Điều cấm mâu thuẫn với tài liệu** (ví dụ cấm báo giá chính xác nhưng tài liệu có giá) thì hỏi chủ trợ lý rồi ghi rõ cách nói, ví dụ "báo giá tham khảo, giá chính xác sau khi khám".
+9. **Điều cấm mâu thuẫn với tài liệu** (ví dụ cấm báo giá chính xác nhưng tài liệu có giá) thì gom vào cùng danh sách ở luật 6, mỗi chỗ kèm đề xuất cách nói, ví dụ "báo giá tham khảo, giá chính xác sau khi khám". Chủ trợ lý trả lời xong mới ghi.
 10. **Chỉ tệp chữ.** Thư mục bộ não chỉ chứa tệp `.md`. Ảnh, PDF, video để ở nơi khác.
 11. **Đổi tên trợ lý** thì sửa cả `botName`, `tenGoiBot` trong `.he-thong/bot/config-nang-cao.json` và nhắc mở lại trợ lý.
 12. **File này chỉ đổi khi chủ trợ lý đồng ý.** Muốn đổi Danh tính, Tình huống hay mục Không bao giờ thì nêu đổi gì, vì sao, chủ trợ lý đồng ý mới ghi.
 13. **Câu nhắn thử để ở `.he-thong/kiem-tra.md`**, để trợ lý không thấy trước đáp án. Mỗi câu ghi kèm thế nào là trả lời đạt. Sửa thông tin xong thì nhắc chủ trợ lý nhắn thử lại các câu liên quan.
+14. **Nạp nhiều tài liệu một lúc** (lần đầu hoặc cập nhật lớn) thì làm theo https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu.md.
 
 ## Luật riêng của trợ lý
 
