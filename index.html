@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tự cài bot Zalo trả lời bằng AI trên máy Windows: một câu lệnh để cài, một file GỐC để dựng bộ não.">
-  <title>Bot Zalo PC · Lộ trình</title>
-  <link rel="stylesheet" href="assets/style.css?v=pc54-bang">
-  <script src="assets/app.js?v=pc51-1" defer></script>
+  <title>Bot Zalo PC · Khái niệm</title>
+  <link rel="stylesheet" href="assets/style.css?v=pc55-khainiem">
+  <script src="assets/app.js?v=pc55-khainiem" defer></script>
 </head>
 <body>
   <aside class="lesson-sidebar" id="muc-luc">
     <div class="brand">BOT ZALO PC</div>
     <div class="sub">Học bằng thực hành trên Windows</div>
     <nav class="side-links" aria-label="Các bài học">
-      <a href="./" class="active" aria-current="page">Lộ trình</a>
+      <a href="./" class="active" aria-current="page">Khái niệm</a>
       <a href="cai-dat/" class="nav-lesson">1 · Cài đặt</a>
       <a href="file-goc/" class="nav-lesson">2 · File GỐC</a>
       <a href="nap-du-lieu/" class="nav-lesson">3 · Nạp dữ liệu</a>
@@ -28,23 +28,123 @@
     </header>
     <main>
       <article>
-        <section id="lo-trinh">
-          <h1>Tự cài bot Zalo trả lời bằng AI</h1>
-          <p class="lead">Bot chạy ngay trên máy Windows của bạn, đọc tài liệu bạn đưa và trả lời trên Zalo. Bạn dùng AI quen tay nào cũng cài được: Claude Code, Codex, Antigravity hay Cursor.</p>
-          <div class="panel" id="tong-hop">
-            <h2>Lộ trình</h2>
-            <div class="table"><table class="bang-the">
-              <thead><tr><th>Bài</th><th>Bạn gửi AI</th><th>Bạn tự làm</th><th>Xong khi</th></tr></thead>
-              <tbody>
-                <tr><td data-nhan="Bài">1. Cài đặt</td><td data-nhan="Bạn gửi AI">Câu lệnh cài trong Bài 1</td><td data-nhan="Bạn tự làm">Chọn chỗ cài, đăng nhập AI làm bộ não trả lời, quét QR bằng nick Zalo của trợ lý, nhắn /id từ nick khác để làm nick quản lý</td><td data-nhan="Xong khi">AI báo đã nối Zalo, trên màn hình có lối tắt Bot Zalo</td></tr>
-                <tr><td data-nhan="Bài">2. File GỐC</td><td data-nhan="Bạn gửi AI">Không cần gửi: AI tự làm tiếp sau Bài 1</td><td data-nhan="Bạn tự làm">Trả lời 5 câu, duyệt câu chào và tin mẫu</td><td data-nhan="Xong khi">Trợ lý chào đúng xưng hô bạn chọn</td></tr>
-                <tr><td data-nhan="Bài">3. Nạp dữ liệu</td><td data-nhan="Bạn gửi AI">Một câu lệnh cho mỗi bước: số hóa, làm sạch, bảo mật, phong cách, câu thử</td><td data-nhan="Bạn tự làm">Gom tài liệu vào một thư mục hoặc danh sách link, chọn điều cấm, chọn cuộc trò chuyện mẫu, nhắn thử 10 câu</td><td data-nhan="Xong khi">Trợ lý trả lời đạt cả 10 câu</td></tr>
-                <tr><td data-nhan="Bài">4. Dùng trợ lý</td><td data-nhan="Bạn gửi AI">Câu lệnh mở trợ lý, cấp quyền, cài nhóm</td><td data-nhan="Bạn tự làm">Thêm nick trợ lý vào nhóm Zalo, bật trả lời cho nhóm bằng AI hoặc lệnh /themnhom</td><td data-nhan="Xong khi">Trợ lý trả lời đúng trong chat riêng và trong nhóm</td></tr>
-                <tr><td data-nhan="Bài">5. Vận hành</td><td data-nhan="Bạn gửi AI">Câu lệnh sao lưu, chuyển máy, báo lỗi</td><td data-nhan="Bạn tự làm">Đăng nhập GitHub, giữ mật khẩu sao lưu</td><td data-nhan="Xong khi">Bộ não có bản sao trên GitHub</td></tr>
-              </tbody>
-            </table></div>
-            <a class="button" href="cai-dat/">Bắt đầu Bài 1</a>
-          </div>
+        <section class="lesson" id="khai-niem">
+          <h1>Khái niệm</h1>
+          <p class="lead">Đọc trang này trước khi cài. Trang trả lời ba câu hỏi: bạn đang lập cái gì, trợ lý làm được gì, và bạn cần chuẩn bị những gì.</p>
+        </section>
+
+        <section class="lesson step lesson-section" id="dang-lap-gi">
+          <h2>1. Bạn đang lập cái gì</h2>
+          <p>Bạn đang lập một <strong>trợ lý tự trả lời tin nhắn Zalo thay bạn</strong>.</p>
+          <ul>
+            <li><strong>Trợ lý chạy trên máy tính Windows của bạn.</strong> Đó là một chương trình nhỏ, gọi là bot. Bot đọc tin nhắn gửi tới một tài khoản Zalo và gửi câu trả lời.</li>
+            <li><strong>Trợ lý trả lời dựa trên thông tin bạn nạp vào.</strong> Phần thông tin này gọi là <strong>bộ não</strong>: các trang ghi về đơn vị của bạn, như sản phẩm, giá, quy trình, câu hỏi hay gặp.</li>
+            <li><strong>Trợ lý nhờ một AI soạn từng câu trả lời.</strong> Bạn chọn AI này lúc cài, ví dụ Claude hoặc ChatGPT. Bot gửi câu hỏi kèm thông tin trong bộ não cho AI, AI soạn câu trả lời, bot gửi lại qua Zalo.</li>
+          </ul>
+          <p>Sơ đồ dưới đây cho thấy một tin nhắn đi qua những đâu.</p>
+
+          <figure class="so-do" id="so-do-tin-nhan">
+            <div class="so-do-ve" role="img" aria-label="Sơ đồ tin nhắn đi qua những đâu: khách nhắn Zalo tới Zalo Bot, chương trình bot trên máy tính của bạn nhận tin, chuyển qua cầu nối tới AI bạn chọn; bot hoặc cầu nối đọc bộ não rồi gửi kèm câu hỏi cho AI; AI soạn câu trả lời, câu trả lời đi ngược lại qua cầu nối, chương trình bot, Zalo Bot tới khách.">
+              <div class="so-do-luong">
+                <p class="so-do-tieu-de">Đi <span>(tin nhắn của khách tới AI)</span></p>
+                <div class="so-do-day">
+                  <div class="so-do-hop so-do-vung-zalo"><strong>Khách nhắn tin</strong><span class="so-do-hop-nho">trên Zalo</span></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-zalo"><strong>Zalo Bot</strong><span class="so-do-hop-nho">nhận tin trên Zalo</span></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-ban"><strong>Chương trình bot</strong><span class="so-do-hop-nho">chạy trên máy tính của bạn</span></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-ban"><strong>Cầu nối</strong><span class="so-do-hop-nho">chạy trên máy tính của bạn</span></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop"><strong>AI soạn câu trả lời</strong><span class="so-do-hop-nho">Claude, ChatGPT...</span></div>
+                </div>
+                <div class="so-do-day">
+                  <div class="so-do-hop so-do-o-trong"></div>
+                  <span class="so-do-mui-ten so-do-o-trong" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-o-trong"></div>
+                  <span class="so-do-mui-ten so-do-o-trong" aria-hidden="true"></span>
+                  <div class="so-do-cot-noi" style="flex:2 1 42px">
+                    <span class="so-do-mui-ten-len">đọc</span>
+                    <div class="so-do-hop so-do-vung-nao"><strong>Bộ não</strong><span class="so-do-hop-nho">bot đọc khi chat riêng, cầu nối đọc khi trả lời trong nhóm, rồi gửi kèm câu hỏi cho AI</span></div>
+                  </div>
+                  <span class="so-do-mui-ten so-do-o-trong" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-o-trong"></div>
+                </div>
+              </div>
+              <div class="so-do-luong">
+                <p class="so-do-tieu-de">Về <span>(AI gửi câu trả lời về cầu nối)</span></p>
+                <div class="so-do-day">
+                  <div class="so-do-hop so-do-vung-ban"><strong>Cầu nối</strong></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-ban"><strong>Chương trình bot</strong></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-zalo"><strong>Zalo Bot</strong></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-zalo"><strong>Khách nhận câu trả lời</strong></div>
+                </div>
+              </div>
+              <ul class="so-do-chu-giai">
+                <li><i class="so-do-vung-zalo"></i>Zalo</li>
+                <li><i class="so-do-vung-ban"></i>Chạy trên máy tính của bạn</li>
+                <li><i class="so-do-vung-nao"></i>Bộ não, nằm trên máy tính của bạn</li>
+                <li><i></i>Dịch vụ AI bạn chọn</li>
+              </ul>
+            </div>
+            <figcaption class="so-do-chu-thich">Sơ đồ cho thấy bốn điều. Chương trình bot và cầu nối chạy trên máy tính của bạn, nên máy phải bật và đã đăng nhập Windows thì trợ lý mới trả lời. AI được gọi từ máy tính đó, nên bản dòng lệnh của AI phải đăng nhập trên máy. AI không tự đọc tệp: bot hoặc cầu nối đọc bộ não rồi gửi kèm câu hỏi cho AI. Tin nhắn chỉ đi qua Zalo và dịch vụ AI bạn chọn, không qua máy chủ trung gian nào khác.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson step lesson-section" id="chuc-nang">
+          <h2>2. Trợ lý có những chức năng gì</h2>
+          <ul>
+            <li><strong>Tự trả lời tin nhắn riêng suốt 24 giờ</strong>, miễn là máy tính đang bật.</li>
+            <li><strong>Trả lời đúng thông tin trong bộ não.</strong> Gặp câu hỏi bộ não chưa có, trợ lý không tự đoán mà xử lý theo cách bạn chọn lúc cài.</li>
+            <li><strong>Xưng hô theo cách bạn chọn và nói như người thật nhắn tin</strong>, không kể đã đọc tài liệu nào.</li>
+            <li><strong>Chỉ trả lời người bạn cho phép.</strong> Mới cài, trợ lý chỉ trả lời Zalo Quản Lý. Người khác được trả lời khi bạn cấp quyền cho từng người.</li>
+            <li><strong>Trả lời trong nhóm Zalo khi được gắn tên</strong>, ở những nhóm bạn đã bật trả lời.</li>
+            <li><strong>Đọc tệp và link gửi trong nhóm</strong> khi bạn cho phép, và chỉ khi Zalo Quản Lý hỏi.</li>
+            <li><strong>Nhận lệnh từ Zalo Quản Lý ngay trên điện thoại</strong>: tạm dừng, bật lại, thêm nhóm, không cần mở máy tính.</li>
+            <li><strong>Tự chạy mỗi khi bạn bật máy</strong> và đăng nhập Windows.</li>
+            <li><strong>Sao lưu bộ não lên GitHub</strong>, để máy hỏng vẫn còn bản sao và chuyển sang máy mới được.</li>
+          </ul>
+          <h3>Trợ lý không làm những việc sau</h3>
+          <ul>
+            <li><strong>Không tự chuyển tin nhắn cho người khác.</strong> Cần người phụ trách xử lý thì trợ lý hướng dẫn người nhắn liên hệ người đó.</li>
+            <li><strong>Không tạo đơn, không đặt lịch, không xác nhận đã nhận tiền.</strong> Lý do: trợ lý không xem được đơn hàng, lịch hẹn hay tài khoản ngân hàng, nên không được nói những việc đó đã xong.</li>
+            <li><strong>Không trả lời khi máy tính tắt, đang ngủ hoặc chưa đăng nhập Windows.</strong> Lý do: chương trình trợ lý chạy ngay trên máy đó.</li>
+          </ul>
+        </section>
+
+        <section class="lesson step lesson-section" id="chuan-bi">
+          <h2>3. Cần chuẩn bị những gì</h2>
+          <div class="table"><table class="bang-the">
+            <thead><tr><th>Cần có</th><th>Vì sao</th></tr></thead>
+            <tbody>
+              <tr><td data-nhan="Cần có">Máy tính Windows, có mạng</td><td data-nhan="Vì sao">Trợ lý chạy ngay trên máy này và chỉ chạy được trên Windows. Lý do: phiên đăng nhập Zalo được khoá bằng khoá của tài khoản Windows.</td></tr>
+              <tr><td data-nhan="Cần có">Một AI chạy được lệnh trên máy: Claude Code, Codex, Antigravity hoặc Cursor</td><td data-nhan="Vì sao">AI này làm hộ bạn toàn bộ phần cài đặt. Máy thiếu phần mềm nào, AI tự cài.</td></tr>
+              <tr><td data-nhan="Cần có">Tài khoản của AI đó (Claude, ChatGPT, Google hoặc Cursor), đăng nhập được bản dòng lệnh</td><td data-nhan="Vì sao">Trợ lý gọi AI này để soạn từng câu trả lời. Bản dòng lệnh là phiên bản AI chạy bằng lệnh gõ chữ, khác với ứng dụng có cửa sổ bạn hay dùng.</td></tr>
+              <tr><td data-nhan="Cần có"><strong>Zalo Quản Lý</strong>: tài khoản Zalo chính bạn dùng hằng ngày, trên điện thoại hoặc máy tính</td><td data-nhan="Vì sao">Để điều khiển trợ lý và nhắn thử. Xem <a href="#zalo-quan-ly">Zalo Quản Lý là gì</a>.</td></tr>
+              <tr><td data-nhan="Cần có"><strong>Zalo Bot</strong>: một tài khoản Zalo phụ, kèm điện thoại đang đăng nhập tài khoản đó</td><td data-nhan="Vì sao">Trợ lý dùng tài khoản này để trả lời. Điện thoại dùng để quét mã QR lúc cài. Xem <a href="#zalo-bot">vì sao phải là tài khoản phụ</a>.</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3 id="zalo-quan-ly">Zalo Quản Lý là gì</h3>
+          <p>Zalo Quản Lý là tài khoản Zalo bạn dùng để quản lý trợ lý. Tài khoản bạn dùng hằng ngày làm Zalo Quản Lý được. Zalo Quản Lý quan trọng vì ba lý do:</p>
+          <ul>
+            <li><strong>Chỉ Zalo Quản Lý ra lệnh được.</strong> Tạm dừng, bật lại hay thêm trợ lý vào nhóm Zalo đều phải nhắn từ Zalo Quản Lý.</li>
+            <li><strong>Được trả lời đầu tiên.</strong> Ngay sau khi cài, Zalo Quản Lý là tài khoản duy nhất trợ lý trả lời. Chưa có Zalo Quản Lý thì trợ lý không trả lời ai.</li>
+            <li><strong>Không ai giả được.</strong> Trợ lý nhận ra Zalo Quản Lý qua mã số riêng của tài khoản, không theo tên hiển thị. Người khác đặt tên giống bạn cũng không điều khiển được trợ lý.</li>
+          </ul>
+          <p>Lúc cài, bạn dùng Zalo Quản Lý nhắn <code>/id</code> cho Zalo Bot để trợ lý ghi lại mã số này.</p>
+
+          <h3 id="zalo-bot">Vì sao Zalo Bot phải là tài khoản phụ</h3>
+          <ul>
+            <li><strong>Tài khoản chạy trợ lý có thể bị khoá.</strong> Trợ lý nối với Zalo qua thư viện mã nguồn mở <code>zca-js</code>. Đây là cách kết nối không chính thức, không phải công cụ do Zalo cung cấp, và tác giả thư viện cảnh báo tài khoản dùng nó có thể bị khoá. Dùng tài khoản phụ thì nếu có chuyện, tài khoản chính của bạn không bị ảnh hưởng.</li>
+            <li><strong>Tin nhắn riêng của bạn không lẫn với tin của khách.</strong> Chương trình trợ lý nhận mọi tin nhắn gửi tới tài khoản này và lưu lại trên máy. Dùng tài khoản phụ thì trợ lý chỉ làm việc với tin của khách.</li>
+            <li><strong>Zalo Quản Lý phải là một tài khoản khác.</strong> Bạn cần một tài khoản khác Zalo Bot để nhắn <code>/id</code> và ra lệnh cho trợ lý.</li>
+          </ul>
+
+          <a class="button" href="cai-dat/">Bắt đầu Bài 1</a>
         </section>
 
         <footer>Bot, bộ não và dữ liệu chat nằm trên máy của bạn. Không có máy chủ trung gian.</footer>

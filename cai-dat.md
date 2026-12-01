@@ -14,11 +14,11 @@ Bạn có thể là Claude Code, Codex, Antigravity, Cursor hoặc AI khác ch�
 
 1. **Chỉ chạy trên Windows.** Máy không phải Windows thì dừng và báo: bộ chạy này chỉ chạy trên Windows, vì phiên Zalo được mã hoá bằng khoá của tài khoản Windows.
 2. **Không đè mất đồ có sẵn.** Trước khi hỏi chỗ cài, đọc sổ chỗ cài. Sổ có bot mà `.he-thong/tien-do.md` của bot đó chưa ghi xong thì hỏi người học có làm tiếp bot đó không, có thì làm tiếp từ bước đang dở.
-3. **Ba việc người học tự làm, bạn dừng chờ:** đăng nhập AI làm bộ não trả lời (Bước 5) · quét QR bằng nick Zalo dành cho bot · nhắn `/id` và nhắn thử từ một nick Zalo khác. Tới mỗi việc, nói đúng một thao tác cần làm và dấu hiệu đã xong.
+3. **Ba việc người học tự làm, bạn dừng chờ:** đăng nhập AI làm bộ não trả lời (Bước 5) · quét QR bằng Zalo Bot (tài khoản Zalo phụ dành cho bot) · nhắn `/id` và nhắn thử từ Zalo Quản Lý (tài khoản Zalo khác Zalo Bot). Tới mỗi việc, nói đúng một thao tác cần làm và dấu hiệu đã xong.
 4. **Không in bí mật.** Không đưa mật khẩu, mã đăng nhập, tệp phiên, khoá API vào chat hay vào tệp ghi chép.
 5. **Ghi tiến độ sau mỗi bước** vào `.he-thong/tien-do.md`: bước đã xong, kết quả kiểm, bước tiếp theo.
 
-Mở đầu bằng câu: "Mình cài bot Zalo cho bạn. Mình tự làm phần kỹ thuật, chỉ nhờ bạn vài việc: chọn chỗ cài, đăng nhập AI bạn chọn làm bộ não trả lời, quét QR Zalo, nhắn /id để mình biết bạn là chủ, trả lời 5 câu về cách trợ lý nói chuyện, rồi nhắn thử một tin. Bạn chuẩn bị sẵn 2 nick Zalo: một nick làm bot, một nick để nhắn thử."
+Mở đầu bằng câu: "Mình cài bot Zalo cho bạn. Mình tự làm phần kỹ thuật, chỉ nhờ bạn vài việc: chọn chỗ cài, đăng nhập AI bạn chọn làm bộ não trả lời, quét QR Zalo, nhắn /id để mình biết bạn là chủ, trả lời 5 câu về cách trợ lý nói chuyện, rồi nhắn thử một tin. Bạn chuẩn bị sẵn 2 tài khoản Zalo: Zalo Bot là tài khoản phụ làm trợ lý, Zalo Quản Lý là tài khoản bạn dùng hằng ngày để nhắn thử và điều khiển trợ lý."
 
 ## Bước 1. Chọn chỗ cài và tạo thư mục
 
@@ -187,18 +187,18 @@ Ghi vào tiến độ: AI đã chọn và đường dẫn dùng cho Bước 6.
 
 ## Bước 6. Nối Zalo
 
-Bước này nối nick trợ lý với Zalo và ghi lại ai là chủ trợ lý. Phép thử trả lời làm một lần ở cuối, sau khi cài xong bộ não.
+Bước này nối Zalo Bot với Zalo và ghi lại ai là chủ trợ lý. Phép thử trả lời làm một lần ở cuối, sau khi cài xong bộ não.
 
 **Chuẩn bị cài đặt.** Trong `.he-thong/bot`, chép `codex-project.example.json` thành `codex-project.json`. Điền: `primary` là `true`, `enabled` là `false`, `workspace` là đường dẫn tuyệt đối của thư mục bot (không phải `.he-thong`), `executable` là đường dẫn `cau-noi.exe` ghi ở Bước 5 (kể cả khi chọn Codex), giữ `backend` là `bo-doc`, `audience` là `owner`, xoá trường `model`.
 
 1. Chạy `npm.cmd run thu-codex` trong `.he-thong/bot`, ở chế độ chạy nền, rồi đọc cửa sổ bot.
-2. Chưa có phiên Zalo thì cửa sổ in "Mở trang QR đăng nhập: http://127.0.0.1:.../". Mở địa chỉ đó cho người học. **Dừng chờ**: người học mở Zalo trên điện thoại của nick làm trợ lý, quét QR, bấm xác nhận. QR chỉ sống khoảng 100 giây; hết hạn thì cửa sổ báo "QR hết hạn", chạy lại lệnh để có QR mới. Cửa sổ không in trang QR thì dùng `npm.cmd run ket-noi` để quét, xong quay lại mục này.
-3. Cửa sổ in "Đã lưu phiên đăng nhập" và "Đã kết nối Zalo". **Dừng chờ**: nhờ người học dùng nick quản lý (nick Zalo khác, nick người học dùng hằng ngày cũng được) nhắn riêng cho nick trợ lý đúng 3 ký tự `/id`. Nói trước: trợ lý không trả lời trong chat là bình thường. Lúc chưa có chủ, bot bỏ qua mọi tin nhắn khác, kể cả "Chào", không trả lời và không lưu; chỉ tin `/id` được nhận.
-4. **Lấy mã của chủ trợ lý.** Đọc dòng `ID Zalo của "<tên>": <dãy số>` trên cửa sổ bot. Dãy số là mã chủ, tên là tên Zalo của nick vừa nhắn. Hỏi người học: "Mình vừa nhận /id từ nick [tên]. Đây là nick quản lý của bạn phải không?" Không thấy dòng đó sau 1 phút thì kiểm người học đã nhắn đúng `/id` (không dấu cách, không chữ khác) vào chat riêng với nick trợ lý, rồi nhờ nhắn lại.
-5. Hỏi người học đúng một câu: "Tài khoản Zalo dùng làm trợ lý đang để tên hiển thị là gì?" Tên này là tên trợ lý. Thay chữ "chưa có tên" trong sổ chỗ cài bằng tên này.
+2. Chưa có phiên Zalo thì cửa sổ in "Mở trang QR đăng nhập: http://127.0.0.1:.../". Mở địa chỉ đó cho người học. **Dừng chờ**: người học mở Zalo trên điện thoại của Zalo Bot, quét QR, bấm xác nhận. QR chỉ sống khoảng 100 giây; hết hạn thì cửa sổ báo "QR hết hạn", chạy lại lệnh để có QR mới. Cửa sổ không in trang QR thì dùng `npm.cmd run ket-noi` để quét, xong quay lại mục này.
+3. Cửa sổ in "Đã lưu phiên đăng nhập" và "Đã kết nối Zalo". **Dừng chờ**: nhờ người học dùng Zalo Quản Lý (tài khoản Zalo khác Zalo Bot, tài khoản người học dùng hằng ngày cũng được) nhắn riêng cho Zalo Bot đúng 3 ký tự `/id`. Nói trước: trợ lý không trả lời trong chat là bình thường. Lúc chưa có chủ, bot bỏ qua mọi tin nhắn khác, kể cả "Chào", không trả lời và không lưu; chỉ tin `/id` được nhận.
+4. **Lấy mã của chủ trợ lý.** Đọc dòng `ID Zalo của "<tên>": <dãy số>` trên cửa sổ bot. Dãy số là mã chủ, tên là tên Zalo của tài khoản vừa nhắn. Hỏi người học: "Mình vừa nhận /id từ tài khoản [tên]. Đây là Zalo Quản Lý của bạn phải không?" Không thấy dòng đó sau 1 phút thì kiểm người học đã nhắn đúng `/id` (không dấu cách, không chữ khác) vào chat riêng với Zalo Bot, rồi nhờ nhắn lại.
+5. Hỏi người học đúng một câu: "Zalo Bot (tài khoản Zalo dùng làm trợ lý) đang để tên hiển thị là gì?" Tên này là tên trợ lý. Thay chữ "chưa có tên" trong sổ chỗ cài bằng tên này.
 6. Dừng tiến trình bot. Điền mã chủ vào `ownerId` trong `codex-project.json` và vào `quanLy[0].id` trong `config-nang-cao.json`. Đặt `enabled` là `true`.
 
-Không chạy bot khác bằng cùng nick trong lúc cài.
+Không chạy bot khác bằng cùng Zalo Bot trong lúc cài.
 
 ## Bước 7. Ghi lại và tạo lối tắt
 
@@ -237,7 +237,7 @@ Chuyển máy (mục G) thì không tải file GỐC, vì bộ não lấy từ G
 
 ## Phần dùng sau khi cài
 
-Các mục dưới đây làm khi người học tới Bài 4 và Bài 5 và gửi lệnh tương ứng. Một nick Zalo chỉ chạy một tiến trình bot.
+Các mục dưới đây làm khi người học tới Bài 4 và Bài 5 và gửi lệnh tương ứng. Một Zalo Bot chỉ chạy một tiến trình bot.
 
 **Tìm thư mục bot trước.** Thư mục đang mở có `.he-thong/bot` thì dùng luôn. Không có thì đọc sổ chỗ cài `%USERPROFILE%\.bot-zalo-pc\noi-cai.txt`: một dòng thì dùng dòng đó, nhiều dòng thì hỏi người học làm với trợ lý nào (gọi theo tên Zalo). Không có sổ thì tìm thư mục có `.he-thong\bot\package.json` ở `%USERPROFILE%`, màn hình chính, Documents và gốc các ổ đĩa (sâu tối đa 2 cấp), tìm thấy thì ghi lại vào sổ. Không thấy thì hỏi người học đường dẫn. Mọi lệnh npm chạy trong `.he-thong/bot` của thư mục bot đó.
 
@@ -253,7 +253,7 @@ Bot tự mở có dòng lệnh chứa đường dẫn `.he-thong\bot` của thư
 
 Bình thường bot đã tự chạy sau khi người học đăng nhập Windows (mục D). Dùng mục này khi bot không chạy: người học đã tắt tự khởi động, phiên Zalo hết hạn nên bot tự dừng, hoặc cửa sổ bot bị đóng.
 
-Chạy `npm.cmd start` trong `.he-thong/bot` ở chế độ chạy nền. Lệnh báo `RUN: Bản cài đang chạy hoặc cổng khóa đang bận. Không mở thêm bản này.` nghĩa là bot đang chạy sẵn: báo người học, không mở thêm. Phiên Zalo hết hạn thì `npm.cmd start` mở trang QR như Bước 6 mục 2: nhờ người học quét bằng nick trợ lý. Đạt khi cửa sổ in "Đã kết nối Zalo". Đổi `config-nang-cao.json` thì dừng rồi mở lại bot. Đổi thông tin trong bộ não thì không cần mở lại.
+Chạy `npm.cmd start` trong `.he-thong/bot` ở chế độ chạy nền. Lệnh báo `RUN: Bản cài đang chạy hoặc cổng khóa đang bận. Không mở thêm bản này.` nghĩa là bot đang chạy sẵn: báo người học, không mở thêm. Phiên Zalo hết hạn thì `npm.cmd start` mở trang QR như Bước 6 mục 2: nhờ người học quét bằng Zalo Bot. Đạt khi cửa sổ in "Đã kết nối Zalo". Đổi `config-nang-cao.json` thì dừng rồi mở lại bot. Đổi thông tin trong bộ não thì không cần mở lại.
 
 ### B. Cho người khác hỏi trong chat riêng
 
@@ -263,13 +263,13 @@ Chạy `npm.cmd start` trong `.he-thong/bot` ở chế độ chạy nền. Lện
 
 ### C. Bật trả lời cho nhóm
 
-Thêm nick bot vào nhóm chưa làm bot trả lời trong nhóm đó: bot chỉ trả lời trong những nhóm có tên trong `.he-thong/bot/du-lieu/tong-hop-nhom.json`, vì ai cũng kéo được nick bot vào nhóm lạ. Người học gửi "Bật trả lời cho nhóm Zalo [tên nhóm]" thì làm các bước dưới đây. Cách này dùng được cho mọi nhóm, và là cách duy nhất cho nhóm đầu tiên.
+Thêm Zalo Bot vào nhóm chưa làm bot trả lời trong nhóm đó: bot chỉ trả lời trong những nhóm có tên trong `.he-thong/bot/du-lieu/tong-hop-nhom.json`, vì ai cũng kéo được Zalo Bot vào nhóm lạ. Người học gửi "Bật trả lời cho nhóm Zalo [tên nhóm]" thì làm các bước dưới đây. Cách này dùng được cho mọi nhóm, và là cách duy nhất cho nhóm đầu tiên.
 
-**Nhóm đầu tiên phải do bạn ghi.** Phần nhóm của bot, kể cả các lệnh `/themnhom`, `/nhom`, `/tatnhom`, `/batnhom`, `/mothanhvien`, `/dongthanhvien`, chỉ bật khi tệp trên tồn tại, `bat` là `true`, `tenNhom` là tên đúng một nhóm có thật mà nick bot đang ở, và đã có chủ bot (`ownerId`). Khi người học hỏi vì sao, giải thích bằng lời thường: "Lần đầu, trợ lý chưa có phần quản lý nhóm. Tôi tạo phần này và ghi nhóm đầu tiên vào đó. Từ nhóm thứ hai, bạn nhắn lệnh /themnhom ngay trên Zalo cũng được."
+**Nhóm đầu tiên phải do bạn ghi.** Phần nhóm của bot, kể cả các lệnh `/themnhom`, `/nhom`, `/tatnhom`, `/batnhom`, `/mothanhvien`, `/dongthanhvien`, chỉ bật khi tệp trên tồn tại, `bat` là `true`, `tenNhom` là tên đúng một nhóm có thật mà Zalo Bot đang ở, và đã có chủ bot (`ownerId`). Khi người học hỏi vì sao, giải thích bằng lời thường: "Lần đầu, trợ lý chưa có phần quản lý nhóm. Tôi tạo phần này và ghi nhóm đầu tiên vào đó. Từ nhóm thứ hai, bạn nhắn lệnh /themnhom ngay trên Zalo cũng được."
 
-**Từ nhóm thứ hai, người học có thể tự làm bằng `/themnhom`.** Nick quản lý nhắn riêng cho nick bot `/themnhom Tên nhóm` (chữ lệnh không phân biệt hoa thường, tên nhóm phải giống hệt tên trên Zalo, có dấu, đúng hoa thường). Bot tìm nhóm, thêm một mục vào `nhomThem` với `nguoiDuocHoi` là mã chủ bot và `docTaiLieu` là `true`, rồi trả lời ngay trong nhóm đó, không cần mở lại bot. Thành công thì bot nhắn `Đã nối nhóm [tên] để hỏi đáp.` Bot báo `Bot cần tìm đúng một nhóm có tên này...` thì nick bot chưa ở trong nhóm, tên gõ sai, hoặc có hai nhóm trùng tên. Muốn đổi ai được hỏi hay quyền đọc tệp của nhóm thêm bằng lệnh thì làm theo đoạn "Đổi người được hỏi" ở cuối mục này.
+**Từ nhóm thứ hai, người học có thể tự làm bằng `/themnhom`.** Zalo Quản Lý nhắn riêng cho Zalo Bot `/themnhom Tên nhóm` (chữ lệnh không phân biệt hoa thường, tên nhóm phải giống hệt tên trên Zalo, có dấu, đúng hoa thường). Bot tìm nhóm, thêm một mục vào `nhomThem` với `nguoiDuocHoi` là mã chủ bot và `docTaiLieu` là `true`, rồi trả lời ngay trong nhóm đó, không cần mở lại bot. Thành công thì bot nhắn `Đã nối nhóm [tên] để hỏi đáp.` Bot báo `Bot cần tìm đúng một nhóm có tên này...` thì Zalo Bot chưa ở trong nhóm, tên gõ sai, hoặc có hai nhóm trùng tên. Muốn đổi ai được hỏi hay quyền đọc tệp của nhóm thêm bằng lệnh thì làm theo đoạn "Đổi người được hỏi" ở cuối mục này.
 
-1. **Người học thêm nick bot vào nhóm** Zalo bằng điện thoại. Hỏi tên nhóm đúng như trên Zalo, có dấu. Hai nhóm bot đang ở mà trùng tên thì nhờ người học đổi tên một nhóm.
+1. **Người học thêm Zalo Bot vào nhóm** Zalo bằng điện thoại. Hỏi tên nhóm đúng như trên Zalo, có dấu. Hai nhóm bot đang ở mà trùng tên thì nhờ người học đổi tên một nhóm.
 2. **Hỏi người học hai câu** cho từng nhóm:
    - "Trong nhóm này, ai được hỏi trợ lý? 1. Chỉ bạn 2. Một số người 3. Mọi thành viên". Chọn 1: `nguoiDuocHoi` là `["<mã chủ bot>"]` (lấy `ownerId` trong `codex-project.json`). Chọn 2: mã của từng người, lấy như mục B bước 1, thêm cả mã chủ bot. Chọn 3: `choThanhVienHoi` là `true`. Không để `nguoiDuocHoi` trống khi `choThanhVienHoi` là `false`: bot sẽ tắt hỏi đáp ở nhóm đó.
    - "Có cho trợ lý đọc tệp và link gửi trong nhóm không?". Có: `docTaiLieu` là `true`. Bot chỉ mở tệp hoặc link khi chính chủ bot bấm Trả lời vào tệp đó rồi @ bot kèm câu hỏi.
@@ -291,7 +291,7 @@ Thêm nick bot vào nhóm chưa làm bot trả lời trong nhóm đó: bot chỉ
    `ai` luôn là `"codex"`, kể cả khi trợ lý trả lời bằng Claude, Antigravity hay Cursor, vì bot gọi mọi AI qua cầu nối. `baoCao` là `false` thì không cần `thuMucBaoCao`. Mỗi nhóm sau thêm một mục vào `nhomThem`: `{ "tenNhom": "Nhóm 2", "nguoiDuocHoi": ["..."], "choThanhVienHoi": false, "docTaiLieu": false }`. Mã người là chuỗi chữ số trong ngoặc kép. Hai nhóm không được trùng tên.
 4. **Đọc lại tệp vừa ghi** bằng `Get-Content -LiteralPath .\du-lieu\tong-hop-nhom.json -Raw | ConvertFrom-Json` trong `.he-thong/bot`: lệnh không báo lỗi, `bat` là `true`, `ai` là `codex`, mỗi nhóm có ít nhất một mã trong `nguoiDuocHoi` hoặc `choThanhVienHoi` là `true`.
 5. **Mở lại bot** bằng `npm.cmd start` trong `.he-thong/bot`. Xem cửa sổ bot không có dòng báo lỗi bắt đầu bằng `CONFIG:`. Có thì sửa tệp theo dòng báo, dừng bot, mở lại.
-6. **Thử trong nhóm.** Nhờ chủ bot vào nhóm, chọn đúng nick bot trong danh sách @ rồi hỏi một câu có trong bộ não, hoặc bấm Trả lời dưới một tin của bot. Bot trả lời ngay dưới tin hỏi. Khi chức năng trả lời nhóm theo bộ não đang bật (mặc định), bot trả lời dựa trên bộ não và tối đa 24 tin chữ gần nhất của nhóm. Khi chức năng này tắt, bot chỉ dựa trên tin trong nhóm và tệp được gửi.
+6. **Thử trong nhóm.** Nhờ chủ bot vào nhóm, chọn đúng Zalo Bot trong danh sách @ rồi hỏi một câu có trong bộ não, hoặc bấm Trả lời dưới một tin của bot. Bot trả lời ngay dưới tin hỏi. Khi chức năng trả lời nhóm theo bộ não đang bật (mặc định), bot trả lời dựa trên bộ não và tối đa 24 tin chữ gần nhất của nhóm. Khi chức năng này tắt, bot chỉ dựa trên tin trong nhóm và tệp được gửi.
 
 Lệnh chủ bot nhắn riêng cho bot:
 
@@ -352,7 +352,7 @@ Dữ liệu bot gồm tin nhóm, lịch nhắc, sổ việc. Dữ liệu này ch
 4. Khôi phục dữ liệu: `npm.cmd run khoi-phuc -- "D:/sao-luu/bot-zalo.backup"` để xem trước, đúng rồi chạy lại kèm `--xac-nhan`. Nhóm bị tắt sau khôi phục: kiểm rồi bật lại bằng `/batnhom`. Chat riêng đang tắt thì chủ bot nhắn `/bat`.
 5. Dựng lại `codex-project.json` theo đường dẫn máy mới, giữ ID cũ.
 
-Không chạy cùng một nick trên hai máy một lúc, vì hai máy sẽ tranh nhau phiên Zalo.
+Không chạy cùng một Zalo Bot trên hai máy một lúc, vì hai máy sẽ tranh nhau phiên Zalo.
 
 ### H. Cài lại cầu nối
 
@@ -374,15 +374,15 @@ Báo người học: "Đã cài lại cầu nối. Chức năng trả lời tron
 | `npm` báo lỗi quyền chạy tập lệnh | Dùng `npm.cmd` thay cho `npm` |
 | `codex` không nhận lệnh dù đã cài ứng dụng Codex | Dùng đường dẫn đầy đủ tới `codex.exe` tìm ở Bước 5 mục 1 |
 | Bot báo lỗi khi gọi AI | Mọi AI đều qua cầu nối. Kiểm `executable` trong `codex-project.json` là đường dẫn `cau-noi.exe`. Chạy `.he-thong\cau-noi\cau-noi.exe login status`. Không ra `Logged in` thì đường dẫn AI trong `cau-noi.json` sai, hoặc (với Codex) Codex chưa đăng nhập. Ra rồi mà vẫn lỗi thì kiểm AI đó đã đăng nhập chưa (`claude auth status`, `codex login status`), hoặc đã hết lượt dùng. Lỗi và cảnh báo của cầu nối ghi ở `.he-thong\cau-noi\cau-noi.log` |
-| Trợ lý trong nhóm im lặng dù đã thêm nick vào nhóm | Thêm nick chưa đủ. Bật trả lời cho nhóm theo mục C. Nick quản lý nhắn `/nhom` để xem nhóm đã có trong danh sách và đang bật chưa |
+| Trợ lý trong nhóm im lặng dù đã thêm Zalo Bot vào nhóm | Thêm Zalo Bot chưa đủ. Bật trả lời cho nhóm theo mục C. Zalo Quản Lý nhắn `/nhom` để xem nhóm đã có trong danh sách và đang bật chưa |
 | Trợ lý trong nhóm không trả lời theo bộ não | Kiểm trong `.he-thong\cau-noi\cau-noi.json`: `nhomDungBoNao` là `true`, `thuMucBoNao` là đường dẫn tuyệt đối của thư mục bot và thư mục đó có `AGENTS.md`. Xem `cau-noi.log` có dòng `khong doc duoc bo nao` không |
 | Đổi AI làm bộ não trả lời | Dừng bot, chạy lại lệnh cài cầu nối ở Bước 5 mục 3 với AI mới. `executable` trong `codex-project.json` giữ nguyên là `cau-noi.exe`. Mở lại bot |
 | `codex login status` báo chưa đăng nhập hoặc hết lượt | Người học tự đăng nhập lại bằng `codex login`. Hết lượt thì chờ lượt mới, không tự chuyển sang dịch vụ tính phí |
 | QR hết hạn | Chạy lại lệnh ở Bước 6 để lấy QR mới |
-| Phiên Zalo hết hạn sau một thời gian | Bot tự khởi động sẽ tự dừng, không mở QR. Làm mục A: `npm.cmd start` mở trang QR, người học quét lại bằng nick trợ lý. Không cần cài lại, không cần bật lại tự khởi động |
+| Phiên Zalo hết hạn sau một thời gian | Bot tự khởi động sẽ tự dừng, không mở QR. Làm mục A: `npm.cmd start` mở trang QR, người học quét lại bằng Zalo Bot. Không cần cài lại, không cần bật lại tự khởi động |
 | `tu-khoi-dong` báo `STARTUP: Không đọc hoặc thay được mục tự khởi động` | Thường do lối tắt cũ trỏ tới đường dẫn khác, ví dụ Node.js đã cài lại ở chỗ khác hoặc thư mục bot bị chuyển. Mở thư mục `[Environment]::GetFolderPath('Startup')`, tìm tệp `Winnet-Zalo-PC-*.lnk` có đường dẫn trỏ vào thư mục bot này (đọc bằng `WScript.Shell` `CreateShortcut(...).Arguments`), xoá tệp đó rồi chạy lại `bat --xac-nhan` |
 | Mã kiểm bộ chạy không khớp | Dừng, không giải nén, báo người hướng dẫn |
 | Bot không trả lời | Kiểm theo thứ tự: tiến trình bot có chạy, tin có tới, ID người nhắn có quyền, bộ não có tài liệu, AI làm bộ não có trả lời, tin có gửi đi. Không cài lại từ đầu |
-| Hai cửa sổ bot cùng chạy | Chỉ giữ một tiến trình cho một nick Zalo. Lõi đã chặn hai bot trên cùng thư mục cài; hai bot cùng nick thường là hai thư mục cài khác nhau hoặc hai máy. Tìm tiến trình (đầu Phần dùng sau khi cài), dừng bản thừa, và tắt tự khởi động ở bản thừa |
+| Hai cửa sổ bot cùng chạy | Chỉ giữ một tiến trình cho một Zalo Bot. Lõi đã chặn hai bot trên cùng thư mục cài; hai bot cùng Zalo Bot thường là hai thư mục cài khác nhau hoặc hai máy. Tìm tiến trình (đầu Phần dùng sau khi cài), dừng bản thừa, và tắt tự khởi động ở bản thừa |
 | Trợ lý trả lời sai hoặc nói chưa có thông tin | Bộ não thiếu trang hoặc trang ghi chưa rõ: bổ sung đúng trang trong `thong-tin` theo luật ghi thông tin trong `AGENTS.md` |
 | Trợ lý không trả lời sau khi khởi động lại máy | Kiểm lần lượt: người học đã đăng nhập Windows chưa (máy bật mà còn ở màn hình đăng nhập thì bot chưa chạy); máy có đang ngủ không; `tu-khoi-dong -- xem` còn bật không (tắt thì bật lại theo mục D); có tiến trình `start-tu-dong` không. Không có tiến trình thì làm mục A. Phiên Zalo hết hạn thì bot tự dừng, không mở QR: mục A mở trang QR để người học quét lại |

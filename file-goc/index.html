@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tự cài bot Zalo trả lời bằng AI trên máy Windows: một câu lệnh để cài, một file GỐC để dựng bộ não.">
   <title>Bài 2 · File GỐC · Bot Zalo PC</title>
-  <link rel="stylesheet" href="../assets/style.css?v=pc54-bang">
-  <script src="../assets/app.js?v=pc51-1" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=pc55-khainiem">
+  <script src="../assets/app.js?v=pc55-khainiem" defer></script>
 </head>
 <body>
   <aside class="lesson-sidebar" id="muc-luc">
     <div class="brand">BOT ZALO PC</div>
     <div class="sub">Học bằng thực hành trên Windows</div>
     <nav class="side-links" aria-label="Các bài học">
-      <a href="../">Lộ trình</a>
+      <a href="../">Khái niệm</a>
       <a href="../cai-dat/" class="nav-lesson">1 · Cài đặt</a>
       <a href="../file-goc/" class="nav-lesson active" aria-current="page">2 · File GỐC</a>
       <a href="../nap-du-lieu/" class="nav-lesson">3 · Nạp dữ liệu</a>
@@ -30,7 +30,7 @@
       <article>
         <section class="lesson">
           <h1>Bài 2 · Cài trợ lý bằng file GỐC</h1>
-          <p>Hết Bài 1, bot đã nối với nick trợ lý nhưng chưa trả lời ai, vì trợ lý chưa biết mình là ai và nói chuyện thế nào. Bài này cài năm điều cơ bản đó: trợ lý làm việc cho đơn vị nào với vai trò gì, trả lời tin nhắn của những ai, xưng hô ra sao, xử lý thế nào khi chưa có thông tin, và xử lý thế nào khi người nhắn khiếu nại, bức xúc hoặc đề nghị việc cần quyết định cấp cao.</p>
+          <p>Hết Bài 1, bot đã nối với Zalo Bot nhưng chưa trả lời ai, vì trợ lý chưa biết mình là ai và nói chuyện thế nào. Bài này cài năm điều cơ bản đó: trợ lý làm việc cho đơn vị nào với vai trò gì, trả lời tin nhắn của những ai, xưng hô ra sao, xử lý thế nào khi chưa có thông tin, và xử lý thế nào khi người nhắn khiếu nại, bức xúc hoặc đề nghị việc cần quyết định cấp cao.</p>
           <p><strong>File GỐC</strong> là tệp mẫu chứa sẵn luật làm việc cho mọi trợ lý, kèm 5 câu hỏi để điền phần riêng của bạn. AI tải tệp này, lưu thành <code>AGENTS.md</code> trong thư mục bot. <code>AGENTS.md</code> là tệp luật duy nhất của trợ lý: trợ lý đọc nó trước mỗi câu trả lời.</p>
           <p>Thư mục bot là bộ não riêng của trợ lý, <strong>không phải bộ não thứ 2 của bạn</strong>. Bộ não thứ 2 phục vụ riêng bạn. Trợ lý trả lời người khác thay bạn, nên chỉ được biết những gì được phép nói ra. Hai bộ não để ở hai thư mục riêng, không lồng vào nhau.</p>
 
@@ -38,7 +38,7 @@
           <ul>
             <li><strong>Không cần gửi câu lệnh.</strong> AI tự làm bài này ngay sau Bài 1, trong cùng cuộc trò chuyện trên máy tính.</li>
             <li><strong>Bạn trả lời trong chat với AI</strong> trên máy tính, từng câu một.</li>
-            <li><strong>Cuối bài, bạn dùng nick quản lý</strong> (nick đã nhắn <code>/id</code> ở Bài 1), trên điện thoại hay máy tính đều được, để nhắn thử cho nick trợ lý.</li>
+            <li><strong>Cuối bài, bạn dùng Zalo Quản Lý</strong> (tài khoản đã nhắn <code>/id</code> ở Bài 1), trên điện thoại hay máy tính đều được, để nhắn thử cho Zalo Bot.</li>
           </ul>
 
           <h3 id="dien-ra">Diễn ra thế nào</h3>
@@ -49,7 +49,7 @@
             <li><strong>Bạn làm: duyệt bản tóm tắt.</strong> AI gửi bản tóm tắt và 2 tin nhắn mẫu để bạn đồng ý hoặc sửa.</li>
             <li><strong>AI cài vào bộ não.</strong> Bạn chờ.</li>
             <li><strong>AI mở lại trợ lý</strong> để trợ lý nhận cài đặt mới. Bạn chờ.</li>
-            <li><strong>Bạn làm: nhắn thử một câu</strong> từ nick quản lý.</li>
+            <li><strong>Bạn làm: nhắn thử một câu</strong> từ Zalo Quản Lý.</li>
           </ol>
           <p>Việc được tách như vậy để bạn xem và sửa trước khi AI ghi gì vào bộ não. Không có gì được cài cho tới khi bạn đồng ý ở bước 4.</p>
 
@@ -111,7 +111,7 @@ Người phụ trách tên gì, số điện thoại bao nhiêu, làm việc gi�
 .....</code></pre>
           <p>Câu 4 đã có tên và số người phụ trách thì phần hai rút còn một dòng: "Dùng luôn [tên, số] cho việc này, hay một người khác?" Ghi số điện thoại, không chỉ ghi "nhắn tôi", vì người nhắn tìm Zalo bằng số điện thoại.</p>
 
-          <p><strong>Tên trợ lý không cần hỏi.</strong> Tên trợ lý là tên hiển thị của nick trợ lý, AI đã ghi lại ở Bài 1. Muốn đổi tên thì đổi trong ứng dụng Zalo của nick trợ lý.</p>
+          <p><strong>Tên trợ lý không cần hỏi.</strong> Tên trợ lý là tên hiển thị của Zalo Bot, AI đã ghi lại ở Bài 1. Muốn đổi tên thì đổi trong ứng dụng Zalo của Zalo Bot.</p>
 
           <h3 id="duyet">Bước 4. Duyệt trước khi cài</h3>
           <p><strong>Để làm gì.</strong> Để bạn thấy trợ lý sẽ nói chuyện thế nào trước khi AI ghi vào bộ não.</p>
@@ -133,14 +133,14 @@ Người phụ trách tên gì, số điện thoại bao nhiêu, làm việc gi�
 
           <h3 id="nhan-thu">Bước 7. Nhắn thử một câu</h3>
           <p><strong>Để làm gì.</strong> Kiểm cùng lúc 3 việc: Zalo đã nối, trợ lý gọi được AI soạn câu trả lời, và trợ lý đọc được bộ não.</p>
-          <p><strong>Bạn thấy.</strong> AI báo: "Đã cài xong. Anh/chị dùng nick Zalo quản lý nhắn cho trợ lý một câu bất kỳ, ví dụ: Chào em. Trợ lý trả lời sau khoảng 20 đến 60 giây."</p>
-          <p><strong>Bạn làm.</strong> Dùng <strong>nick quản lý</strong>, mở khung chat riêng với nick trợ lý, nhắn một câu, ví dụ "Chào em". Chờ tới 1 phút. Không dùng nick khác, vì lúc này trợ lý chỉ trả lời nick quản lý.</p>
+          <p><strong>Bạn thấy.</strong> AI báo: "Đã cài xong. Anh/chị dùng Zalo Quản Lý nhắn cho trợ lý một câu bất kỳ, ví dụ: Chào em. Trợ lý trả lời sau khoảng 20 đến 60 giây."</p>
+          <p><strong>Bạn làm.</strong> Dùng <strong>Zalo Quản Lý</strong>, mở khung chat riêng với Zalo Bot, nhắn một câu, ví dụ "Chào em". Chờ tới 1 phút. Không dùng tài khoản khác, vì lúc này trợ lý chỉ trả lời Zalo Quản Lý.</p>
           <p><strong>Xong khi.</strong> Trợ lý gửi lại đúng câu chào lần đầu bạn đã duyệt, đúng cách xưng hô bạn đã chọn. Sau đó AI báo trợ lý đã chạy, và dặn: từ giờ, mỗi lần thêm hoặc sửa thông tin cho trợ lý, mở AI ở thư mục bot (bấm lối tắt Bot Zalo trên màn hình để thấy thư mục), để AI đọc đúng luật của trợ lý.</p>
 
-          <p class="callout">Xong Bài 2 khi bạn nhắn thử một câu từ nick quản lý và nhận lại đúng câu chào, đúng xưng hô bạn đã chọn.</p>
+          <p class="callout">Xong Bài 2 khi bạn nhắn thử một câu từ Zalo Quản Lý và nhận lại đúng câu chào, đúng xưng hô bạn đã chọn.</p>
 
           <h3 id="neu-khong-duoc">Nếu không được</h3>
-          <p><strong>Quá 2 phút trợ lý chưa trả lời.</strong> Nhắn AI biết trong cùng cuộc trò chuyện. AI kiểm lần lượt: bot có đang chạy không, tin có tới không, nick nhắn có phải nick quản lý không, AI soạn câu trả lời còn đăng nhập và còn lượt dùng không. Cuộc trò chuyện đã đóng thì mở AI ở thư mục bot và gửi:</p>
+          <p><strong>Quá 2 phút trợ lý chưa trả lời.</strong> Nhắn AI biết trong cùng cuộc trò chuyện. AI kiểm lần lượt: bot có đang chạy không, tin có tới không, tài khoản nhắn có phải Zalo Quản Lý không, AI soạn câu trả lời còn đăng nhập và còn lượt dùng không. Cuộc trò chuyện đã đóng thì mở AI ở thư mục bot và gửi:</p>
           <pre><code id="lenh-2c">Trợ lý Zalo không trả lời tin nhắn thử sau 2 phút. Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục Khi gặp lỗi, kiểm từng chặng rồi sửa. Giữ phiên Zalo và cài đặt đang có.</code></pre>
           <button type="button" data-copy="lenh-2c">Sao chép</button>
           <p><strong>AI báo không tự mở lại bot được.</strong> Gửi AI câu dưới đây, rồi nhắn thử lại:</p>
@@ -188,7 +188,7 @@ Người phụ trách tên gì, số điện thoại bao nhiêu, làm việc gi�
             <li><strong>2</strong>: AI hỏi lại đủ 5 câu, gửi bản tóm tắt để duyệt như lần đầu, rồi thay phần danh tính. Thông tin đã nạp cho trợ lý (các trang trong <code>thong-tin/</code>, <code>now.md</code>, điều cấm riêng, tin nhắn mẫu) được giữ nguyên.</li>
             <li><strong>3</strong>: nói số câu muốn sửa, ví dụ "3, câu 3". AI chỉ hỏi lại câu đó, sửa đúng dòng tương ứng, giữ nguyên mọi phần khác.</li>
           </ul>
-          <p><strong>Xong khi.</strong> Với lựa chọn 2 và 3, AI mở lại trợ lý và nhờ bạn nhắn thử từ nick quản lý. Trợ lý trả lời theo cách nói chuyện mới là xong.</p>
+          <p><strong>Xong khi.</strong> Với lựa chọn 2 và 3, AI mở lại trợ lý và nhờ bạn nhắn thử từ Zalo Quản Lý. Trợ lý trả lời theo cách nói chuyện mới là xong.</p>
         </section>
 
         <footer>Bot, bộ não và dữ liệu chat nằm trên máy của bạn. Không có máy chủ trung gian.</footer>

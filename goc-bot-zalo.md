@@ -43,7 +43,7 @@ Chọn 1: dừng, không ghi gì. Chọn 3: chỉ hỏi câu đó theo đúng l�
 
 Gặp bản cài cũ có thư mục `bot` và `bo-nao` ở cùng cấp thì chuyển sang cấu trúc mới trước: chuyển `bot`, `cau-noi`, `tien-do.md`, `kiem-tra.md` vào `.he-thong`, chuyển mọi thứ trong `bo-nao` ra thư mục bot rồi xoá `bo-nao` trống, sửa `workspace` và `executable` trong `.he-thong/bot/codex-project.json` theo đường dẫn mới, thêm dòng vào sổ chỗ cài. Hỏi chủ trợ lý trước khi chuyển, và dừng bot đang chạy.
 
-**Tài khoản quản lý** là nick Zalo chủ trợ lý đã dùng để nhắn `/id` cho trợ lý lúc cài. Chủ trợ lý hỏi thì giải thích như vậy.
+**Zalo Quản Lý** là tài khoản Zalo chủ trợ lý đã dùng để nhắn `/id` cho trợ lý lúc cài. Chủ trợ lý hỏi thì giải thích như vậy.
 
 **Tên trợ lý không hỏi.** Tên trợ lý chính là tên hiển thị của tài khoản Zalo đang chạy trợ lý, người nhắn nhìn thấy tên này trên Zalo. Đọc tên đó ở dòng "Tên Zalo của trợ lý" trong `.he-thong/tien-do.md`, ghi lúc cài. Không có dòng đó thì hỏi đúng một câu: "Tài khoản Zalo dùng làm trợ lý đang để tên hiển thị là gì?" Muốn đổi tên trợ lý thì chủ trợ lý đổi tên trong ứng dụng Zalo của tài khoản đó.
 
@@ -162,7 +162,7 @@ Người phụ trách tên gì, số điện thoại bao nhiêu, làm việc gi�
 8. **Xoá phần khởi tạo**: từ dòng mốc đầu tới hết dòng mốc thứ hai. Phần bên dưới giữ nguyên từng chữ. Kiểm lại: không còn dòng mốc, không còn dấu `<??>`.
 9. **Ghi tiến độ**: thêm một dòng vào `.he-thong/tien-do.md`: ngày dd/MM/yyyy, đã cài danh tính trợ lý.
 10. **Mở lại trợ lý** để nhận cài đặt mới: dừng tiến trình trợ lý đang chạy (nếu có) rồi chạy `npm.cmd start` trong `.he-thong/bot` ở chế độ chạy nền. Đạt khi cửa sổ in "Đã kết nối Zalo" mà không mở trang QR, tức phiên đăng nhập đã lưu. Không tự chạy được thì chỉ chủ trợ lý gửi AI câu: "Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục A rồi mở lại bot Zalo cho tôi."
-11. **Nhắn thử đúng một câu.** Báo: "Đã cài xong. Anh/chị dùng nick Zalo quản lý nhắn cho trợ lý một câu bất kỳ, ví dụ: Chào em. Trợ lý trả lời sau khoảng 20 đến 60 giây." Cửa sổ in "Đang hỏi Codex bằng phiên ChatGPT trên máy" (chữ cố định của bộ chạy, dùng cầu nối thì AI được gọi là AI đã chọn) rồi "Đã gửi một tin vào chat riêng". Đạt khi trợ lý gửi đúng câu chào lần đầu, đúng xưng hô: Zalo đã nối, trợ lý gọi được AI và đọc được bộ não. Quá 2 phút chưa có trả lời thì kiểm theo mục Khi gặp lỗi của `cai-dat.md`.
+11. **Nhắn thử đúng một câu.** Báo: "Đã cài xong. Anh/chị dùng Zalo Quản Lý nhắn cho trợ lý một câu bất kỳ, ví dụ: Chào em. Trợ lý trả lời sau khoảng 20 đến 60 giây." Cửa sổ in "Đang hỏi Codex bằng phiên ChatGPT trên máy" (chữ cố định của bộ chạy, dùng cầu nối thì AI được gọi là AI đã chọn) rồi "Đã gửi một tin vào chat riêng". Đạt khi trợ lý gửi đúng câu chào lần đầu, đúng xưng hô: Zalo đã nối, trợ lý gọi được AI và đọc được bộ não. Quá 2 phút chưa có trả lời thì kiểm theo mục Khi gặp lỗi của `cai-dat.md`.
 12. **Báo bước tiếp theo**: "Trợ lý đã chạy. Bước tiếp theo là nạp thông tin để trợ lý trả lời được câu hỏi thật. Từ giờ, mỗi lần nạp hay sửa thông tin cho trợ lý, anh/chị mở AI ở thư mục [đường dẫn thư mục bot] (bấm lối tắt Bot Zalo trên màn hình để thấy thư mục này), để AI đọc đúng luật của trợ lý."
 
 <!-- KHỞI TẠO: KẾT THÚC -->

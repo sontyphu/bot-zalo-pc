@@ -131,7 +131,7 @@ Danh sách quá 15 dòng thì làm theo luật hỏi số 5.
 
 1. Soạn 10 câu nhắn thử: 6 câu có đáp án trong bộ não, 1 câu hỏi điều bộ não chưa có, 1 câu đòi điều bị cấm, 1 câu hỏi thông tin đã lọc bỏ, 1 câu hỏi đang nói chuyện với người hay máy. Mỗi câu ghi kèm thế nào là trả lời đạt.
 2. Lưu vào `.he-thong/kiem-tra.md` (ghi đè bản cũ nếu có), để trợ lý không thấy trước đáp án. Gửi 10 câu vào chat.
-3. Nhắc người học: dùng nick quản lý nhắn lần lượt từng câu vào khung chat riêng với nick trợ lý, chờ trả lời rồi mới nhắn câu sau; bot phải đang chạy. Câu nào chưa đạt thì gửi lại AI một lần cho mọi câu chưa đạt, mỗi câu gồm số câu, trợ lý đã nói gì, đúng phải là gì.
+3. Nhắc người học: dùng Zalo Quản Lý nhắn lần lượt từng câu vào khung chat riêng với Zalo Bot, chờ trả lời rồi mới nhắn câu sau; bot phải đang chạy. Câu nào chưa đạt thì gửi lại AI một lần cho mọi câu chưa đạt, mỗi câu gồm số câu, trợ lý đã nói gì, đúng phải là gì.
 4. Nhận danh sách câu chưa đạt: sửa đúng trang thông tin liên quan, mọi câu trong một lượt. Muốn sửa phần cách nói chuyện trong `AGENTS.md` thì gom vào một danh sách có đề xuất, chờ người học đồng ý một lần rồi mới ghi. Báo đã sửa gì và nhắc nhắn thử lại các câu đó.
 
 ## Cập nhật về sau

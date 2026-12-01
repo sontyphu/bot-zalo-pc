@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tự cài bot Zalo trả lời bằng AI trên máy Windows: một câu lệnh để cài, một file GỐC để dựng bộ não.">
   <title>Bài 1 · Cài đặt · Bot Zalo PC</title>
-  <link rel="stylesheet" href="../assets/style.css?v=pc54-bang">
-  <script src="../assets/app.js?v=pc51-1" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=pc55-khainiem">
+  <script src="../assets/app.js?v=pc55-khainiem" defer></script>
 </head>
 <body>
   <aside class="lesson-sidebar" id="muc-luc">
     <div class="brand">BOT ZALO PC</div>
     <div class="sub">Học bằng thực hành trên Windows</div>
     <nav class="side-links" aria-label="Các bài học">
-      <a href="../">Lộ trình</a>
+      <a href="../">Khái niệm</a>
       <a href="../cai-dat/" class="nav-lesson active" aria-current="page">1 · Cài đặt</a>
       <a href="../file-goc/" class="nav-lesson">2 · File GỐC</a>
       <a href="../nap-du-lieu/" class="nav-lesson">3 · Nạp dữ liệu</a>
@@ -29,196 +29,137 @@
     <main>
       <article>
         <section class="lesson">
-          <h1>Bài 1 · Cài đặt trong một câu lệnh</h1>
-          <p>Bài này cài bot lên máy tính của bạn và nối bot với một nick Zalo. Bot là chương trình chạy trên máy, tự đọc tin nhắn Zalo gửi tới nick đó và gửi câu trả lời. Nick Zalo bot dùng để nói chuyện gọi là <strong>nick trợ lý</strong>.</p>
-          <p>Bạn chỉ gửi một câu lệnh cho AI chạy trên máy. AI tự làm phần kỹ thuật. Có 5 việc AI không làm thay được, vì chúng cần tài khoản hoặc điện thoại của bạn: chọn chỗ cài, chọn và đăng nhập AI soạn câu trả lời, quét mã QR, nhắn <code>/id</code>, cho biết tên nick trợ lý. Tới mỗi việc, AI dừng lại, nói rõ bạn cần làm gì và thế nào là xong.</p>
+          <h1>Bài 1 · Cài đặt</h1>
+          <p class="lead">Bài này có sáu mục: bước này là gì, câu lệnh cài, các câu AI hỏi, đăng nhập, cài Zalo Quản Lý, rồi điều kiện và lỗi thường gặp.</p>
+        </section>
 
-          <figure class="so-do" id="so-do-tin-nhan">
-            <div class="so-do-ve" role="img" aria-label="Sơ đồ tin nhắn đi qua những đâu: khách nhắn Zalo tới nick trợ lý, chương trình bot trên máy tính của bạn nhận tin, chuyển qua cầu nối tới AI bạn chọn; bot hoặc cầu nối đọc bộ não rồi gửi kèm câu hỏi cho AI; AI soạn câu trả lời, câu trả lời đi ngược lại qua cầu nối, chương trình bot, nick trợ lý tới khách.">
-              <div class="so-do-luong">
-                <p class="so-do-tieu-de">Đi <span>(tin nhắn của khách tới AI)</span></p>
-                <div class="so-do-day">
-                  <div class="so-do-hop so-do-vung-zalo"><strong>Khách nhắn tin</strong><span class="so-do-hop-nho">trên Zalo</span></div>
-                  <span class="so-do-mui-ten" aria-hidden="true"></span>
-                  <div class="so-do-hop so-do-vung-zalo"><strong>Nick trợ lý</strong><span class="so-do-hop-nho">nhận tin trên Zalo</span></div>
-                  <span class="so-do-mui-ten" aria-hidden="true"></span>
-                  <div class="so-do-hop so-do-vung-ban"><strong>Chương trình bot</strong><span class="so-do-hop-nho">chạy trên máy tính của bạn</span></div>
-                  <span class="so-do-mui-ten" aria-hidden="true"></span>
-                  <div class="so-do-hop so-do-vung-ban"><strong>Cầu nối</strong><span class="so-do-hop-nho">chạy trên máy tính của bạn</span></div>
-                  <span class="so-do-mui-ten" aria-hidden="true"></span>
-                  <div class="so-do-hop"><strong>AI soạn câu trả lời</strong><span class="so-do-hop-nho">Claude, ChatGPT...</span></div>
-                </div>
-                <div class="so-do-day">
-                  <div class="so-do-hop so-do-o-trong"></div>
-                  <span class="so-do-mui-ten so-do-o-trong" aria-hidden="true"></span>
-                  <div class="so-do-hop so-do-o-trong"></div>
-                  <span class="so-do-mui-ten so-do-o-trong" aria-hidden="true"></span>
-                  <div class="so-do-cot-noi" style="flex:2 1 42px">
-                    <span class="so-do-mui-ten-len">đọc</span>
-                    <div class="so-do-hop so-do-vung-nao"><strong>Bộ não</strong><span class="so-do-hop-nho">bot đọc khi chat riêng, cầu nối đọc khi trả lời trong nhóm, rồi gửi kèm câu hỏi cho AI</span></div>
-                  </div>
-                  <span class="so-do-mui-ten so-do-o-trong" aria-hidden="true"></span>
-                  <div class="so-do-hop so-do-o-trong"></div>
-                </div>
-              </div>
-              <div class="so-do-luong">
-                <p class="so-do-tieu-de">Về <span>(AI gửi câu trả lời về cầu nối)</span></p>
-                <div class="so-do-day">
-                  <div class="so-do-hop so-do-vung-ban"><strong>Cầu nối</strong></div>
-                  <span class="so-do-mui-ten" aria-hidden="true"></span>
-                  <div class="so-do-hop so-do-vung-ban"><strong>Chương trình bot</strong></div>
-                  <span class="so-do-mui-ten" aria-hidden="true"></span>
-                  <div class="so-do-hop so-do-vung-zalo"><strong>Nick trợ lý</strong></div>
-                  <span class="so-do-mui-ten" aria-hidden="true"></span>
-                  <div class="so-do-hop so-do-vung-zalo"><strong>Khách nhận câu trả lời</strong></div>
-                </div>
-              </div>
-              <ul class="so-do-chu-giai">
-                <li><i class="so-do-vung-zalo"></i>Zalo</li>
-                <li><i class="so-do-vung-ban"></i>Chạy trên máy tính của bạn</li>
-                <li><i class="so-do-vung-nao"></i>Bộ não, nằm trên máy tính của bạn</li>
-                <li><i></i>Dịch vụ AI bạn chọn</li>
-              </ul>
-            </div>
-            <figcaption class="so-do-chu-thich">Sơ đồ cho thấy bốn điều. Chương trình bot và cầu nối chạy trên máy tính của bạn, nên máy phải bật và đã đăng nhập Windows thì trợ lý mới trả lời. AI được gọi từ máy tính đó, nên bản dòng lệnh của AI phải đăng nhập trên máy. AI không tự đọc tệp: bot hoặc cầu nối đọc bộ não rồi gửi kèm câu hỏi cho AI. Tin nhắn chỉ đi qua Zalo và dịch vụ AI bạn chọn, không qua máy chủ trung gian nào khác.</figcaption>
-          </figure>
+        <section class="lesson step lesson-section" id="buoc-nay-la-gi">
+          <h2>1. Bước này là gì</h2>
+          <p>Bước này cài trợ lý lên máy tính của bạn và nối trợ lý với Zalo Bot.</p>
+          <p>AI làm toàn bộ phần kỹ thuật. Bạn chỉ trả lời vài câu hỏi, đăng nhập và nhắn một lệnh trên Zalo.</p>
+          <p>Trước khi bắt đầu, chuẩn bị đủ những thứ ở mục <a href="../#chuan-bi">Cần chuẩn bị những gì</a> trong phần Khái niệm.</p>
+        </section>
 
-          <h3 id="chuan-bi">Chuẩn bị</h3>
-          <div class="table"><table>
-            <thead><tr><th>Cần có</th><th>Vì sao</th></tr></thead>
-            <tbody>
-              <tr><td>Máy tính Windows, có mạng</td><td>Bot chạy ngay trên máy này, và chỉ chạy được trên Windows. Máy tắt hoặc ngủ thì bot ngừng trả lời.</td></tr>
-              <tr><td>Một AI chạy được lệnh trên máy: Claude Code, Codex, Antigravity hoặc Cursor</td><td>AI này làm hộ bạn toàn bộ phần cài đặt.</td></tr>
-              <tr><td>Tài khoản của một AI (Claude, ChatGPT, Google hoặc Cursor), dùng được bản dòng lệnh</td><td>Bot gọi AI này để soạn từng câu trả lời. Bản dòng lệnh là phiên bản AI chạy bằng lệnh gõ chữ, khác với ứng dụng có cửa sổ bạn hay dùng.</td></tr>
-              <tr><td>Một nick Zalo riêng làm nick trợ lý, kèm điện thoại đang đăng nhập nick đó</td><td>Bot nói chuyện bằng nick này. Điện thoại dùng để quét mã QR ở bước 5. Không dùng nick chính của bạn, xem lý do ở <a href="#vi-sao-nick-rieng">cuối bài</a>.</td></tr>
-              <tr><td>Một nick Zalo khác, trên điện thoại hoặc máy tính</td><td>Làm nick quản lý trợ lý. Xem <a href="#nick-quan-ly">nick quản lý là gì</a>.</td></tr>
-            </tbody>
-          </table></div>
-          <p>Máy chưa có Node.js cũng không sao. Node.js là phần mềm nền để bot chạy được. AI thấy thiếu sẽ tự cài.</p>
-
-          <h3 id="nick-quan-ly">Nick quản lý là gì</h3>
-          <p>Nick quản lý là nick Zalo bạn dùng để quản lý trợ lý. Nick thường ngày của bạn dùng làm nick quản lý được. Trợ lý chỉ làm việc với những nick đã được đăng ký, nên nick quản lý phải được đăng ký đầu tiên, ngay trong lúc cài.</p>
-          <ul>
-            <li><strong>Được trợ lý trả lời.</strong> Ngay sau khi cài, nick quản lý là nick duy nhất trợ lý trả lời. Người khác chỉ được trả lời khi bạn cấp quyền cho từng người.</li>
-            <li><strong>Ra lệnh cho trợ lý.</strong> Chỉ nick quản lý tạm dừng, bật lại hay thêm trợ lý vào nhóm Zalo được.</li>
-            <li><strong>Không ai giả được.</strong> Trợ lý nhận ra nick quản lý qua mã số riêng của nick, không theo tên hiển thị. Người khác đặt tên giống bạn cũng không điều khiển được trợ lý.</li>
-          </ul>
-          <p>Bạn đăng ký nick quản lý bằng cách nhắn <code>/id</code> ở bước 6 bên dưới. Chưa đăng ký thì trợ lý không trả lời ai.</p>
-
-          <h3>Câu lệnh cài</h3>
-          <p>Mở AI của bạn trên máy tính, mở ở thư mục nào cũng được, rồi gửi câu dưới đây. Bạn không cần tự tạo thư mục, AI sẽ hỏi chỗ cài.</p>
+        <section class="lesson step lesson-section" id="cau-lenh">
+          <h2>2. Câu lệnh cài đặt</h2>
+          <p>Mở AI của bạn trên máy tính, mở ở thư mục nào cũng được, rồi gửi câu dưới đây. Bạn không cần tự tạo thư mục, vì AI sẽ hỏi chỗ cài.</p>
           <pre><code id="lenh-1">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md rồi cài bot Zalo cho tôi.</code></pre>
           <button type="button" data-copy="lenh-1">Sao chép</button>
+          <p>Gửi xong, AI tự tải và cài những phần máy còn thiếu. Bạn chờ. Tới lúc cần bạn, AI dừng lại và hỏi.</p>
+        </section>
 
-          <h3 id="dien-ra">Gửi câu lệnh xong thì diễn ra thế nào</h3>
-          <p>AI làm lần lượt 9 bước dưới đây trong cùng một cuộc trò chuyện. Bước có chữ <strong>Bạn làm</strong> là lúc AI dừng lại chờ bạn. Các bước còn lại bạn chỉ cần chờ và đọc AI báo. Việc được tách thành nhiều bước vì mỗi bước cần một thứ khác nhau: thư mục trên máy, tài khoản AI, điện thoại của nick trợ lý, rồi nick quản lý. Làm lần lượt thì bước nào hỏng, AI biết ngay hỏng ở đâu.</p>
+        <section class="lesson step lesson-section" id="tra-loi">
+          <h2>3. AI hỏi gì, bạn trả lời thế nào</h2>
+          <p>Trong lúc cài, AI hỏi bạn ba câu. Mỗi câu chỉ cần trả lời ngắn.</p>
 
-          <h3 id="buoc-1">Bước 1. AI chào và nói trước việc sẽ nhờ bạn</h3>
-          <p><strong>Để làm gì.</strong> Để bạn chuẩn bị đủ thứ trước khi AI cần tới.</p>
-          <p><strong>Bạn thấy.</strong> AI nhắn: "Mình cài bot Zalo cho bạn. Mình tự làm phần kỹ thuật, chỉ nhờ bạn vài việc..." và dặn chuẩn bị sẵn 2 nick Zalo: một nick làm bot, một nick để nhắn thử. Nick để nhắn thử chính là nick quản lý.</p>
-          <p><strong>Bạn làm.</strong> Không cần trả lời. Để điện thoại của nick trợ lý ở cạnh.</p>
-          <p>Trước khi hỏi chỗ cài, AI xem máy đã có bot nào cài dở chưa. Có thì AI hỏi bạn có làm tiếp bot đó không. Chọn có nếu đó là lần cài trước bị bỏ dở, AI làm tiếp từ bước đang dở.</p>
-
-          <h3 id="buoc-2">Bước 2. Bạn làm: chọn chỗ cài</h3>
-          <p><strong>Để làm gì.</strong> Chọn thư mục trên máy để chứa bot. Thư mục này cũng là bộ não của trợ lý, tức chỗ để các thông tin trợ lý đọc khi trả lời.</p>
-          <p><strong>Bạn thấy.</strong> AI hỏi:</p>
+          <h3>Câu 1. Cài trợ lý vào thư mục nào</h3>
+          <p><strong>AI hỏi:</strong></p>
           <pre><code>Trợ lý Zalo sẽ được cài vào thư mục nào?
 1. Chỗ mặc định: C:\Users\&lt;tên bạn&gt;\bot-zalo (đề xuất)
 2. Chọn chỗ khác</code></pre>
-          <p><strong>Bạn chọn.</strong></p>
+          <p><strong>Bạn trả lời:</strong></p>
           <ul>
-            <li><strong>Trả lời 1</strong> nếu không có lý do riêng. Đây là cách nhanh nhất.</li>
-            <li><strong>Trả lời 2</strong> nếu muốn để ở ổ khác, ví dụ ổ D. AI mở cửa sổ chọn thư mục của Windows. Bạn chọn hoặc tạo một thư mục trống, rồi bấm <strong>Cài vào đây</strong>.</li>
+            <li><strong>1</strong>, nếu không có lý do riêng. Nên chọn cách này, vì đây là cách nhanh nhất và thư mục mặc định là thư mục trống, an toàn.</li>
+            <li><strong>2</strong>, nếu muốn để ở chỗ khác, ví dụ ổ D. AI mở cửa sổ chọn thư mục của Windows. Bạn chọn hoặc tạo một thư mục trống, rồi bấm <strong>Cài vào đây</strong>.</li>
           </ul>
-          <p>AI không nhận 3 loại thư mục, và sẽ hỏi lại nếu bạn chọn phải:</p>
+          <p>Không chọn ba loại thư mục sau. Chọn phải, AI sẽ từ chối và hỏi lại.</p>
           <ul>
-            <li>Thư mục đồng bộ lên mạng như OneDrive, Google Drive, Dropbox. Lý do: tin nhắn khách và phiên đăng nhập Zalo sẽ bị đẩy lên mạng.</li>
-            <li>Thư mục đã có tệp khác. Lý do: trợ lý đọc được mọi tệp chữ trong thư mục này, có thể đọc nhầm tài liệu không dành cho khách.</li>
-            <li>Thư mục nằm trong một dự án hay bộ não khác của bạn. Lý do: AI mở ở đó sẽ đọc lẫn luật của nơi kia.</li>
+            <li><strong>Thư mục đồng bộ lên mạng</strong> như OneDrive, Google Drive, Dropbox. Lý do: tin nhắn khách và phiên đăng nhập Zalo sẽ bị đẩy lên mạng.</li>
+            <li><strong>Thư mục đã có tài liệu khác.</strong> Lý do: trợ lý đọc được mọi tệp chữ trong thư mục này, nên có thể đọc nhầm tài liệu không dành cho khách.</li>
+            <li><strong>Thư mục nằm trong một dự án hay bộ não khác của bạn.</strong> Lý do: AI mở ở đó sẽ đọc lẫn luật của nơi kia.</li>
           </ul>
-          <p><strong>Xong khi.</strong> AI báo đã chọn thư mục và tạo xong. AI cũng ghi đường dẫn thư mục vào một <strong>sổ chỗ cài</strong> trên máy, tên trợ lý tạm để "chưa có tên". Nhờ sổ này, về sau bạn mở AI ở bất kỳ đâu, AI cũng tìm được bot.</p>
+          <p><strong>Ví dụ:</strong> bạn gõ <code>1</code> rồi gửi.</p>
 
-          <h3 id="buoc-3">Bước 3. AI tự cài phần còn thiếu</h3>
-          <p><strong>Để làm gì.</strong> Cài Node.js nếu máy chưa có, tải bộ chạy bot và các thư viện đi kèm.</p>
-          <p><strong>Bạn thấy.</strong> AI chạy nhiều lệnh liên tiếp. AI tải bộ chạy từ đúng một địa chỉ và so mã kiểm trước khi mở gói. Mã kiểm là một dãy ký tự đặc trưng của tệp gốc, nhờ đó biết tệp tải về không bị sửa.</p>
-          <p><strong>Bạn làm.</strong> Thường không phải làm gì. Windows bật hộp hỏi cho phép cài đặt thì bấm <strong>Yes</strong>. AI nhờ chạy bộ cài Node.js thì bấm <strong>Next</strong> tới hết.</p>
-          <p><strong>Xong khi.</strong> AI báo đã cài xong thư viện và kiểm không có lỗi.</p>
-
-          <h3 id="buoc-4">Bước 4. Bạn làm: chọn AI soạn câu trả lời và đăng nhập</h3>
-          <p><strong>Để làm gì.</strong> Mỗi khi có tin nhắn, bot gửi câu hỏi kèm thông tin trong bộ não cho một AI, AI soạn câu trả lời, bot gửi lại qua Zalo. Bước này chọn AI đó. Khi soạn câu trả lời, AI này không đọc tệp, không chạy lệnh, không lên mạng. Bot đọc tệp hộ nó.</p>
-          <p><strong>Bạn thấy.</strong> AI hỏi:</p>
+          <h3>Câu 2. Trợ lý trả lời bằng AI nào</h3>
+          <p><strong>AI hỏi:</strong></p>
           <pre><code>Anh/chị muốn trợ lý trả lời bằng AI nào? Thường chọn chính AI anh/chị đang dùng.
 1. Claude (Claude Code)
 2. ChatGPT (Codex)
 3. Gemini (Antigravity)
 4. Cursor</code></pre>
-          <p><strong>Bạn chọn.</strong> Trả lời số của AI bạn đang có tài khoản, thường là chính AI bạn đang dùng để cài. Không rõ thì nói "tuỳ bạn", AI chọn chính nó.</p>
-          <p>Với AI nào, máy cũng được cài thêm một <strong>cầu nối</strong>. Cầu nối là chương trình nhỏ đứng giữa bot và AI bạn chọn: chuyển câu hỏi sang AI đó và trả câu trả lời về cho bot.</p>
-          <p><strong>Bạn làm.</strong> Bản dòng lệnh của AI đó chưa đăng nhập thì AI dừng lại và đưa bạn lệnh đăng nhập, ví dụ <code>claude auth login</code> với Claude, <code>codex login</code> với ChatGPT, <code>cursor-agent login</code> với Cursor, hoặc chạy <code>agy</code> một lần với Gemini. Lệnh thường mở trình duyệt để bạn đăng nhập tài khoản AI. Bạn tự đăng nhập, vì AI không được nhập mật khẩu hay mã đăng nhập của bạn. Ứng dụng có cửa sổ đã đăng nhập rồi thì bản dòng lệnh vẫn phải đăng nhập riêng.</p>
-          <p><strong>Xong khi.</strong> AI báo đã đăng nhập và đã cài cầu nối.</p>
+          <p><strong>Bạn trả lời:</strong> số của AI bạn đã có tài khoản, thường là chính AI bạn đang dùng để cài. Lý do: tài khoản đó đã sẵn trên máy, bạn không phải đăng ký thêm. Không rõ thì trả lời "tuỳ bạn", AI sẽ chọn chính nó.</p>
+          <p><strong>Ví dụ:</strong> bạn đang cài bằng Claude Code thì gõ <code>1</code>.</p>
 
-          <h3 id="buoc-5">Bước 5. Bạn làm: quét mã QR bằng điện thoại của nick trợ lý</h3>
-          <p><strong>Để làm gì.</strong> Cho bot đăng nhập nick trợ lý trên máy tính, giống như bạn đăng nhập Zalo trên máy tính bằng mã QR.</p>
-          <p><strong>Bạn thấy.</strong> AI mở một trang có mã QR trên máy tính.</p>
-          <p><strong>Bạn làm.</strong> Cầm điện thoại đang đăng nhập <strong>nick trợ lý</strong> (không phải nick quản lý). Mở Zalo, dùng chức năng quét mã QR, quét mã trên màn hình máy tính, rồi bấm xác nhận đăng nhập trên điện thoại. Mã chỉ dùng được khoảng 100 giây, nên quét ngay khi mã hiện.</p>
-          <p><strong>Xong khi.</strong> AI báo đã lưu phiên đăng nhập và đã kết nối Zalo. Phiên đăng nhập được lưu trên máy, lần sau bot mở lại không cần quét nữa.</p>
+          <h3>Câu 3. Tên hiển thị của Zalo Bot</h3>
+          <p><strong>AI hỏi:</strong> "Zalo Bot (tài khoản Zalo dùng làm trợ lý) đang để tên hiển thị là gì?" AI hỏi câu này sau khi bạn làm xong mục 5.</p>
+          <p><strong>Bạn trả lời:</strong> gõ đúng tên như trên Zalo, có dấu. Xem tên ở mục Cá nhân trong Zalo trên điện thoại của Zalo Bot. Lý do: tên này là tên của trợ lý, người nhắn tin nhìn thấy tên này trên Zalo.</p>
+          <p><strong>Ví dụ:</strong> <code>Trợ lý Minh Anh</code>.</p>
+        </section>
 
-          <h3 id="buoc-6">Bước 6. Bạn làm: đăng ký nick quản lý bằng <code>/id</code></h3>
-          <p><strong>Để làm gì.</strong> Cho trợ lý biết ai là chủ. Trợ lý ghi lại mã số riêng của nick nhắn <code>/id</code>, và từ đó chỉ nghe lệnh nick này.</p>
-          <p><strong>Bạn làm.</strong> Dùng <strong>nick quản lý</strong>, trên điện thoại hay máy tính đều được. Tìm nick trợ lý trên Zalo, mở khung chat riêng với nick đó (không nhắn trong nhóm), gõ đúng 3 ký tự <code>/id</code> rồi gửi. Không thêm dấu cách hay chữ nào khác.</p>
-          <p><strong>Bạn thấy.</strong> Trên Zalo, trợ lý không trả lời. Như vậy là bình thường: lúc chưa có chủ, bot bỏ qua mọi tin, kể cả "Chào", chỉ nhận tin <code>/id</code>. Trong cuộc trò chuyện với AI, AI hỏi:</p>
-          <pre><code>Mình vừa nhận /id từ nick [tên]. Đây là nick quản lý của bạn phải không?</code></pre>
-          <p><strong>Bạn chọn.</strong> Đúng tên nick quản lý thì trả lời "Đúng". Sai tên thì trả lời "Không phải", rồi nhắn lại <code>/id</code> từ đúng nick quản lý.</p>
-          <p><strong>Xong khi.</strong> AI xác nhận đã lưu nick quản lý.</p>
+        <section class="lesson step lesson-section" id="dang-nhap">
+          <h2>4. Đăng nhập</h2>
+          <p>Bạn đăng nhập hai lần. AI không làm thay được, vì cần tài khoản hoặc điện thoại của bạn.</p>
 
-          <h3 id="buoc-7">Bước 7. Bạn làm: cho biết tên hiển thị của nick trợ lý</h3>
-          <p><strong>Để làm gì.</strong> Tên hiển thị của nick trợ lý là tên người nhắn tin nhìn thấy trên Zalo. Tên này dùng làm tên của trợ lý, nên AI không bắt bạn đặt tên khác.</p>
-          <p><strong>Bạn thấy.</strong> AI hỏi: "Tài khoản Zalo dùng làm trợ lý đang để tên hiển thị là gì?"</p>
-          <p><strong>Bạn làm.</strong> Xem tên ở mục Cá nhân trong Zalo trên điện thoại của nick trợ lý. Gõ đúng như trên Zalo, có dấu.</p>
-          <p><strong>Xong khi.</strong> AI thay chữ "chưa có tên" trong sổ chỗ cài bằng tên này, rồi lưu mã nick quản lý vào phần cài đặt của bot.</p>
-
-          <h3 id="buoc-8">Bước 8. AI ghi tiến độ và tạo lối tắt</h3>
-          <p><strong>Để làm gì.</strong> Lưu lại kết quả cài, để lần sau AI biết bot đang ở bước nào. Tạo lối tắt để bạn tìm lại thư mục bot mà không phải nhớ đường dẫn.</p>
-          <p><strong>Bạn thấy.</strong> Trên màn hình chính có lối tắt <strong>Bot Zalo - [tên trợ lý]</strong>, bấm vào là mở thư mục bot.</p>
-          <p><strong>Bạn làm.</strong> Không cần làm gì.</p>
-
-          <h3 id="buoc-9">Bước 9. AI bật chức năng tự chạy cùng máy tính</h3>
-          <p><strong>Để làm gì.</strong> Bot là một chương trình chạy trên máy. Không có chức năng này, mỗi lần bật máy bạn phải nhờ AI mở bot. Có chức năng này, bot tự chạy mỗi khi bạn bật máy và đăng nhập Windows. Chức năng được bật sẵn, chỉ tắt khi bạn chủ động yêu cầu.</p>
-          <p><strong>AI làm.</strong> AI đăng ký bot vào danh sách chương trình Windows tự mở khi bạn đăng nhập, rồi kiểm lại bot đã có trong danh sách. Lần cài này AI vẫn tự mở bot như thường. Chức năng tự chạy có tác dụng từ lần sau bạn đăng nhập Windows.</p>
-          <p><strong>Bạn thấy.</strong> AI báo: "Đã nối Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Mình cũng đã bật chức năng tự chạy cùng máy tính..." Từ lần bật máy sau, trên thanh tác vụ (dải biểu tượng ở đáy màn hình) có một cửa sổ thu nhỏ của bot. Không đóng cửa sổ này, vì đóng là bot dừng.</p>
-          <p><strong>Bạn làm.</strong> Không cần làm gì. AI làm tiếp ngay phần cài cách nói chuyện cho trợ lý trong cùng cuộc trò chuyện, không cần bạn gửi lệnh mới.</p>
-          <p><strong>Ba điều kiện để bot tự chạy và trả lời được:</strong></p>
-          <ul>
-            <li><strong>Phải đăng nhập Windows.</strong> Windows chỉ mở các chương trình tự chạy của một tài khoản sau khi tài khoản đó đăng nhập. Máy bật mà còn dừng ở màn hình đăng nhập thì bot chưa chạy.</li>
-            <li><strong>Máy không được ngủ.</strong> Khi máy ngủ, mọi chương trình tạm dừng, bot cũng dừng và không nhận tin. Cách tắt chế độ ngủ: mở Cài đặt (Settings), vào Hệ thống (System), chọn Nguồn và chế độ ngủ (Power &amp; sleep; trên Windows 11 là Nguồn và pin, Power &amp; battery), ở mục chế độ ngủ chọn Không bao giờ (Never) cho lúc cắm sạc. Màn hình tự tắt thì không sao, bot vẫn chạy.</li>
-            <li><strong>Phiên Zalo hết hạn thì bot tự dừng.</strong> Thỉnh thoảng Zalo đòi đăng nhập lại, ví dụ khi nick trợ lý bị đăng xuất. Lúc đó bot tự chạy sẽ dừng và không hiện mã QR, vì lúc máy vừa bật thường không có ai ngồi trước máy để quét. Bạn nhờ AI mở lại bot, rồi quét mã QR bằng điện thoại của nick trợ lý như bước 5.</li>
-          </ul>
-          <p><strong>Xong khi.</strong> AI báo đã bật chức năng tự chạy cùng máy tính.</p>
-
-          <p class="callout">Xong Bài 1 khi có đủ 4 dấu hiệu: AI báo "Đã nối Zalo" kèm đường dẫn thư mục bot; AI đã xác nhận đúng tên nick quản lý của bạn; trên màn hình có lối tắt Bot Zalo mang tên trợ lý; AI báo đã bật chức năng tự chạy cùng máy tính. Lúc này trợ lý chưa trả lời tin nhắn, vì chưa được cài cách nói chuyện.</p>
-
-          <h3 id="neu-khong-duoc">Nếu không được</h3>
-          <p>Gặp lỗi thì không cài lại từ đầu. AI ghi tiến độ sau mỗi bước, nên luôn làm tiếp được từ bước đang dở.</p>
+          <h3>Đăng nhập AI soạn câu trả lời</h3>
+          <p>Sau khi bạn chọn AI ở câu 2, AI kiểm bản dòng lệnh của AI đó đã đăng nhập chưa. Chưa thì AI dừng lại và đưa bạn lệnh đăng nhập:</p>
           <div class="table"><table>
+            <thead><tr><th>AI bạn chọn</th><th>Lệnh đăng nhập</th></tr></thead>
+            <tbody>
+              <tr><td>Claude</td><td><code>claude auth login</code></td></tr>
+              <tr><td>ChatGPT (Codex)</td><td><code>codex login</code></td></tr>
+              <tr><td>Gemini (Antigravity)</td><td>Chạy <code>agy</code> một lần</td></tr>
+              <tr><td>Cursor</td><td><code>cursor-agent login</code></td></tr>
+            </tbody>
+          </table></div>
+          <p>Lệnh thường mở trình duyệt. Bạn tự đăng nhập tài khoản AI trong đó, vì AI không được nhập mật khẩu hay mã đăng nhập của bạn.</p>
+          <p>Ứng dụng có cửa sổ đã đăng nhập rồi thì bản dòng lệnh vẫn phải đăng nhập riêng. Lý do: đó là hai chương trình khác nhau, và trợ lý chỉ gọi được bản dòng lệnh.</p>
+          <p><strong>Xong khi:</strong> AI báo đã đăng nhập.</p>
+
+          <h3>Đăng nhập Zalo Bot bằng mã QR</h3>
+          <p>AI mở một trang có mã QR trên máy tính.</p>
+          <ol>
+            <li>Cầm điện thoại đang đăng nhập <strong>Zalo Bot</strong>, không phải Zalo Quản Lý.</li>
+            <li>Mở Zalo, chọn chức năng quét mã QR, quét mã trên màn hình máy tính.</li>
+            <li>Bấm xác nhận đăng nhập trên điện thoại.</li>
+          </ol>
+          <p>Mã chỉ dùng được khoảng 100 giây, nên quét ngay khi mã hiện.</p>
+          <p><strong>Xong khi:</strong> AI báo đã lưu phiên đăng nhập và đã kết nối Zalo. Phiên được lưu trên máy, lần sau không cần quét lại.</p>
+        </section>
+
+        <section class="lesson step lesson-section" id="cai-zalo-quan-ly">
+          <h2>5. Cài đặt Zalo Quản Lý</h2>
+          <p>Ngay sau khi quét mã QR, bạn cho trợ lý biết đâu là Zalo Quản Lý. Lý do: trợ lý chỉ nghe lệnh Zalo Quản Lý, và chưa có Zalo Quản Lý thì trợ lý không trả lời ai. Xem thêm ở <a href="../#zalo-quan-ly">Zalo Quản Lý là gì</a>.</p>
+          <ol>
+            <li>Mở Zalo bằng <strong>Zalo Quản Lý</strong>, trên điện thoại hay máy tính đều được.</li>
+            <li>Tìm Zalo Bot và mở khung chat riêng với Zalo Bot. Không nhắn trong nhóm.</li>
+            <li>Gõ đúng 3 ký tự <code>/id</code> rồi gửi. Không thêm dấu cách hay chữ nào khác.</li>
+            <li>Zalo Bot không trả lời. Như vậy là bình thường: lúc chưa có Zalo Quản Lý, trợ lý bỏ qua mọi tin, kể cả "Chào", chỉ nhận tin <code>/id</code>.</li>
+            <li>Trong cuộc trò chuyện với AI, AI hỏi:
+              <pre><code>Mình vừa nhận /id từ tài khoản [tên]. Đây là Zalo Quản Lý của bạn phải không?</code></pre>
+            </li>
+            <li>Đúng tên Zalo Quản Lý thì trả lời "Đúng". Sai tên thì trả lời "Không phải", rồi nhắn lại <code>/id</code> từ đúng Zalo Quản Lý.</li>
+          </ol>
+          <p>Sau đó AI hỏi tên hiển thị của Zalo Bot (câu 3 ở mục 3).</p>
+          <p><strong>Xong khi:</strong> AI báo "Đã nối Zalo".</p>
+        </section>
+
+        <section class="lesson step lesson-section" id="dieu-kien">
+          <h2>6. Điều kiện và lỗi thường gặp</h2>
+          <h3>Điều kiện để trợ lý chạy</h3>
+          <ul>
+            <li><strong>Máy bật và có mạng.</strong> Trợ lý chạy ngay trên máy tính của bạn.</li>
+            <li><strong>Đã đăng nhập Windows.</strong> Windows chỉ mở trợ lý sau khi bạn đăng nhập. Máy bật mà còn dừng ở màn hình đăng nhập thì trợ lý chưa chạy.</li>
+            <li><strong>Máy không ngủ.</strong> Khi máy ngủ, trợ lý dừng và không nhận tin. Cách tắt chế độ ngủ: mở Cài đặt (Settings), vào Hệ thống (System), chọn Nguồn và chế độ ngủ (Power &amp; sleep; trên Windows 11 là Nguồn và pin, Power &amp; battery), ở mục chế độ ngủ chọn Không bao giờ (Never) cho lúc cắm sạc. Màn hình tự tắt thì không sao.</li>
+          </ul>
+          <p>Cài xong, trợ lý tự chạy mỗi lần bạn bật máy và đăng nhập Windows, bạn không cần làm gì. Trên màn hình chính có lối tắt <strong>Bot Zalo</strong> mang tên trợ lý, bấm vào là mở thư mục trợ lý. Các bài sau dùng lối tắt này.</p>
+
+          <h3 id="neu-khong-duoc">Lỗi thường gặp</h3>
+          <p>Gặp lỗi thì không cài lại từ đầu. AI ghi tiến độ sau mỗi bước, nên luôn làm tiếp được từ bước đang dở.</p>
+          <div class="table"><table class="bang-the">
             <thead><tr><th>Bạn thấy</th><th>Cách xử lý</th></tr></thead>
             <tbody>
-              <tr><td>AI dừng giữa chừng, hoặc bạn lỡ đóng cuộc trò chuyện</td><td>Gửi lại đúng câu lệnh cài ở trên. AI tìm thấy bot đang cài dở và hỏi có làm tiếp không. Trả lời có.</td></tr>
-              <tr><td>Ứng dụng AI hỏi quyền ghi tệp ra ngoài thư mục đang mở</td><td>Bấm đồng ý. Ứng dụng hỏi vì thư mục bot khác thư mục bạn mở AI. Đây là việc AI cần làm để cài.</td></tr>
-              <tr><td>Chọn "Chọn chỗ khác" mà cửa sổ chọn thư mục không hiện</td><td>Mở thư mục muốn chọn trong File Explorer, bấm vào thanh địa chỉ ở trên cùng, sao chép đường dẫn rồi dán vào chat với AI.</td></tr>
-              <tr><td>AI từ chối thư mục bạn chọn</td><td>Đọc lý do AI đưa, rồi chọn một thư mục trống, không nằm trong OneDrive, Google Drive hay dự án khác. Cách nhanh nhất là trả lời 1 để dùng chỗ mặc định.</td></tr>
-              <tr><td>AI báo mã kiểm không khớp</td><td>Dừng lại, không tải bộ chạy ở nơi khác. Báo người hướng dẫn. Mã không khớp nghĩa là tệp tải về khác bản gốc.</td></tr>
-              <tr><td>AI báo bản dòng lệnh của AI chưa đăng nhập, dù ứng dụng đã đăng nhập</td><td>Chạy lệnh đăng nhập AI đưa và đăng nhập trong trình duyệt. Ứng dụng có cửa sổ không thay được bản dòng lệnh.</td></tr>
-              <tr><td>AI báo tài khoản AI đã hết lượt dùng</td><td>Chờ tới khi có lượt mới rồi nhắn AI làm tiếp. Không tự chuyển sang dịch vụ tính phí.</td></tr>
-              <tr><td>Mã QR hết hạn trước khi kịp quét</td><td>Nhắn AI tạo mã mới. AI chạy lại lệnh để có mã mới. Quét ngay khi mã hiện.</td></tr>
-              <tr><td>Trang mã QR không mở ra</td><td>Nhắn AI biết. AI dùng một lệnh kết nối riêng để hiện mã QR.</td></tr>
-              <tr><td>Đã nhắn <code>/id</code> hơn 1 phút mà AI chưa thấy</td><td>Kiểm 3 điều: nhắn từ nick quản lý, không phải từ nick trợ lý; nhắn trong khung chat riêng với nick trợ lý, không phải trong nhóm; tin chỉ có đúng <code>/id</code>, không dấu cách. Rồi nhắn lại.</td></tr>
-              <tr><td>AI báo chưa bật được chức năng tự chạy vì chưa có phiên đăng nhập Zalo</td><td>Phiên đăng nhập ở bước 5 chưa được lưu. Làm theo AI: quét lại mã QR bằng điện thoại của nick trợ lý, rồi AI bật lại.</td></tr>
-              <tr><td>Máy không phải Windows</td><td>AI dừng. Bộ chạy này chỉ chạy trên Windows, vì phiên Zalo được khoá bằng khoá của tài khoản Windows.</td></tr>
+              <tr><td data-nhan="Bạn thấy">AI dừng giữa chừng, hoặc bạn lỡ đóng cuộc trò chuyện</td><td data-nhan="Cách xử lý">Gửi lại đúng câu lệnh cài ở mục 2. AI tìm thấy bản cài dở và hỏi có làm tiếp không. Trả lời có.</td></tr>
+              <tr><td data-nhan="Bạn thấy">Ứng dụng AI hỏi quyền ghi tệp ra ngoài thư mục đang mở</td><td data-nhan="Cách xử lý">Bấm đồng ý. Ứng dụng hỏi vì thư mục trợ lý khác thư mục bạn mở AI. AI cần ghi vào đó để cài.</td></tr>
+              <tr><td data-nhan="Bạn thấy">Windows hiện hộp hỏi cho phép cài đặt</td><td data-nhan="Cách xử lý">Bấm <strong>Yes</strong>. AI đang cài phần mềm nền trợ lý cần. AI nhờ chạy bộ cài Node.js thì bấm <strong>Next</strong> tới hết.</td></tr>
+              <tr><td data-nhan="Bạn thấy">Chọn "Chọn chỗ khác" mà cửa sổ chọn thư mục không hiện</td><td data-nhan="Cách xử lý">Mở thư mục muốn chọn trong File Explorer, bấm vào thanh địa chỉ ở trên cùng, sao chép đường dẫn rồi dán vào chat với AI.</td></tr>
+              <tr><td data-nhan="Bạn thấy">AI báo bản dòng lệnh của AI chưa đăng nhập, dù ứng dụng đã đăng nhập</td><td data-nhan="Cách xử lý">Chạy lệnh đăng nhập AI đưa và đăng nhập trong trình duyệt. Ứng dụng có cửa sổ không thay được bản dòng lệnh.</td></tr>
+              <tr><td data-nhan="Bạn thấy">AI báo tài khoản AI đã hết lượt dùng</td><td data-nhan="Cách xử lý">Chờ tới khi có lượt mới rồi nhắn AI làm tiếp. Không tự chuyển sang dịch vụ tính phí.</td></tr>
+              <tr><td data-nhan="Bạn thấy">Mã QR hết hạn trước khi kịp quét</td><td data-nhan="Cách xử lý">Nhắn AI tạo mã mới, rồi quét ngay khi mã hiện.</td></tr>
+              <tr><td data-nhan="Bạn thấy">Đã nhắn <code>/id</code> hơn 1 phút mà AI chưa thấy</td><td data-nhan="Cách xử lý">Kiểm 3 điều: nhắn từ Zalo Quản Lý, không phải từ Zalo Bot; nhắn trong khung chat riêng với Zalo Bot, không phải trong nhóm; tin chỉ có đúng <code>/id</code>, không dấu cách. Rồi nhắn lại.</td></tr>
             </tbody>
           </table></div>
 
-          <h3 id="vi-sao-nick-rieng">Vì sao dùng nick Zalo riêng cho trợ lý</h3>
-          <p>Bot nối Zalo bằng cách không chính thức, không phải công cụ do Zalo cung cấp, nên nick chạy bot có thể bị khoá. Dùng nick riêng thì nếu có chuyện, nick chính của bạn không bị ảnh hưởng. Không chạy bot khác bằng cùng nick trong lúc cài, vì hai chương trình sẽ tranh nhau phiên đăng nhập.</p>
+          <p class="callout">Xong Bài 1 khi AI báo "Đã nối Zalo" và đã xác nhận đúng Zalo Quản Lý của bạn. AI làm tiếp Bài 2 ngay trong cùng cuộc trò chuyện, bạn không cần gửi lệnh mới.</p>
         </section>
 
         <footer>Bot, bộ não và dữ liệu chat nằm trên máy của bạn. Không có máy chủ trung gian.</footer>
