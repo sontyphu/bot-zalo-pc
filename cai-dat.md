@@ -56,7 +56,7 @@ bot-zalo/              thư mục bot: bộ não của trợ lý
 ├── .gitignore         một dòng .he-thong/
 └── .he-thong/         trợ lý không đọc được thư mục này
     ├── bot/           bộ chạy bot, tải ở Bước 3
-    ├── cau-noi/       cầu nối, chỉ có khi chọn Claude, Antigravity, Cursor
+    ├── cau-noi/       cầu nối giữa bot và AI trả lời, cài ở Bước 5
     └── tien-do.md     tiến độ cài
 ```
 
@@ -139,23 +139,22 @@ Bộ não trả lời là AI soạn câu trả lời cho từng tin nhắn Zalo.
 
 Hỏi người học: "Anh/chị muốn trợ lý trả lời bằng AI nào? Thường chọn chính AI anh/chị đang dùng. 1. Claude (Claude Code) 2. ChatGPT (Codex) 3. Gemini (Antigravity) 4. Cursor". Người học không rõ thì chọn AI bạn đang là.
 
-**Chọn Codex:**
+**Chọn AI nào cũng cài cầu nối.** Cầu nối là một chương trình nhỏ đứng ở chỗ của `codex.exe`: bot gọi nó như gọi Codex. Cầu nối làm ba việc:
 
-1. Tìm `codex.exe` theo thứ tự: `(Get-Command codex.exe -ErrorAction SilentlyContinue).Source`, rồi các tệp `codex.exe` trong `%LOCALAPPDATA%\OpenAI\Codex\bin` (nơi ứng dụng Codex cài vào). Không có thì `npm.cmd install -g @openai/codex` rồi tìm lại.
-2. Chạy `codex login status`, cần ra `Logged in using ChatGPT`. Chưa đăng nhập: **dừng chờ người học** gõ `codex login` trong PowerShell và tự đăng nhập ChatGPT.
-3. Đường dẫn dùng cho Bước 6 là đường dẫn `codex.exe`.
-
-**Chọn Claude, Antigravity hoặc Cursor:** bot chỉ biết gọi Codex, nên cần cài thêm cầu nối. Cầu nối là một chương trình nhỏ đứng ở chỗ của `codex.exe`: bot gọi nó như gọi Codex, nó chuyển câu hỏi sang AI người học chọn rồi trả kết quả về đúng khuôn bot đọc.
+- Chuyển câu hỏi sang AI người học chọn rồi trả kết quả về đúng khuôn bot đọc. Chọn Codex thì cầu nối chuyển thẳng sang `codex.exe`, giữ nguyên mọi tham số và kết quả.
+- Khi có người hỏi trợ lý trong nhóm Zalo, cầu nối kèm bộ não (`AGENTS.md`, `now.md`, `index.md`, các trang trong `thong-tin/`, `phong-cach.md`) vào câu hỏi, để trợ lý trong nhóm trả lời theo bộ não. Bản thân bot chỉ gửi tin trong nhóm, không gửi bộ não. Cầu nối không đọc gì trong thư mục hay tệp có tên bắt đầu bằng dấu chấm.
+- Bỏ các câu bot dặn AI ghi nguồn và kể đã đọc gì, để trợ lý trả lời như người thật nhắn tin.
 
 1. Tìm chương trình dòng lệnh của AI đã chọn, lấy đường dẫn tuyệt đối:
 
 | AI | Tên chương trình | Cách tìm | Chưa có thì cài | Đăng nhập (người học tự làm) |
 |---|---|---|---|---|
+| Codex | `codex.exe` | `(Get-Command codex.exe -ErrorAction SilentlyContinue).Source`, rồi các tệp `codex.exe` trong `%LOCALAPPDATA%\OpenAI\Codex\bin` (nơi ứng dụng Codex cài vào), rồi `%APPDATA%\npm\node_modules\@openai\codex\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\bin\codex.exe` | `npm.cmd install -g @openai/codex` rồi tìm lại | `codex login`, kiểm bằng `codex login status` ra `Logged in using ChatGPT` |
 | Claude | `claude.exe` | `(Get-Command claude.exe).Source`, rồi `%USERPROFILE%\.local\bin\claude.exe` | `irm https://claude.ai/install.ps1 \| iex` | `claude auth login`, kiểm bằng `claude auth status` ra `"loggedIn": true` |
 | Gemini | `agy.exe` | `(Get-Command agy.exe).Source`, rồi `%LOCALAPPDATA%\agy\bin\agy.exe` | `irm https://antigravity.google/cli/install.ps1 \| iex` | Chạy `agy` một lần, đăng nhập Google |
 | Cursor | `cursor-agent.exe` | `(Get-Command cursor-agent.exe).Source` | Theo hướng dẫn cài Cursor CLI trên cursor.com | `cursor-agent login` |
 
-   Ứng dụng máy tính (Claude Desktop, ứng dụng Antigravity, ứng dụng Cursor) không thay được chương trình dòng lệnh. Ứng dụng đã đăng nhập thì chương trình dòng lệnh vẫn phải đăng nhập riêng.
+   Lấy đúng tệp `.exe`, không lấy tệp `.cmd` hay `.ps1` cùng tên. Chưa đăng nhập thì **dừng chờ người học** tự đăng nhập theo cột cuối. Ứng dụng máy tính (ứng dụng Codex, Claude Desktop, ứng dụng Antigravity, ứng dụng Cursor) không thay được chương trình dòng lệnh. Ứng dụng đã đăng nhập thì chương trình dòng lệnh vẫn phải đăng nhập riêng.
 2. Tải 3 tệp cầu nối vào `.he-thong/cau-noi/` rồi so mã kiểm. Mã kiểm lệch thì dừng, không chạy.
 
 ```powershell
@@ -163,9 +162,9 @@ $ErrorActionPreference = 'Stop'
 $dich = Join-Path (Get-Location).Path '.he-thong\cau-noi'
 [IO.Directory]::CreateDirectory($dich) | Out-Null
 $tep = @{
-  'cau-noi.mjs'     = 'c9f19223ed71cfedae542e18e6c05c0b7d82cbd67eb807b85877bd63f7f73a31'
+  'cau-noi.mjs'     = 'c0b4aca374287aa77050f3e4f800c34fc38ee6e1af6e7de3ff77723cc567527b'
   'cau-noi.cs'      = 'b496fc4599a5feeb0793137231b3020edba3ffebf3c1ba1162c5c1658a36f9a3'
-  'cai-cau-noi.ps1' = 'd531eef47c7ce8843db6e5192e386dc26cf7f7fe75d4ba046068fcd0f141cc0b'
+  'cai-cau-noi.ps1' = 'a19f8854d4c514ce05a032f7dc14055b386c9712f5983752bf1be824f383fd96'
 }
 foreach ($ten in $tep.Keys) {
   $ra = Join-Path $dich $ten
@@ -175,14 +174,14 @@ foreach ($ten in $tep.Keys) {
 ```
 
    Chạy khối này trong PowerShell tại thư mục bot.
-3. Cài cầu nối, thay `<ai>` bằng `claude`, `agy` hoặc `cursor` và `<đường dẫn>` bằng đường dẫn tìm ở mục 1:
+3. Cài cầu nối, thay `<ai>` bằng `codex`, `claude`, `agy` hoặc `cursor`, `<đường dẫn>` bằng đường dẫn tìm ở mục 1, `<thư mục bot>` bằng đường dẫn tuyệt đối của thư mục bot:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\.he-thong\cau-noi\cai-cau-noi.ps1 -Agent <ai> -Exe "<đường dẫn>"
+powershell -NoProfile -ExecutionPolicy Bypass -File .\.he-thong\cau-noi\cai-cau-noi.ps1 -Agent <ai> -Exe "<đường dẫn>" -ThuMucBot "<thư mục bot>"
 ```
 
-   Tệp này dịch `cau-noi.exe` bằng trình dịch có sẵn trong Windows, ghi `cau-noi.json`, rồi tự kiểm. Đạt khi in ra `Da cai cau noi`.
-4. Đường dẫn dùng cho Bước 6 là đường dẫn tuyệt đối của `.he-thong\cau-noi\cau-noi.exe`.
+   Ví dụ chọn Codex: `-Agent codex -Exe "C:\Users\ten\AppData\Local\OpenAI\Codex\bin\<mã>\codex.exe"`. Tệp này dịch `cau-noi.exe` bằng trình dịch có sẵn trong Windows, ghi `cau-noi.json` (AI đã chọn, đường dẫn chương trình AI, `nhomDungBoNao` là `true`, `thuMucBoNao` là thư mục bot), rồi tự kiểm. Đạt khi in ra `Da cai cau noi`. Chọn Codex mà Codex chưa đăng nhập thì lệnh báo `Cau noi chua san sang`.
+4. Đường dẫn dùng cho Bước 6 là đường dẫn tuyệt đối của `.he-thong\cau-noi\cau-noi.exe`, với mọi AI.
 
 Ghi vào tiến độ: AI đã chọn và đường dẫn dùng cho Bước 6.
 
@@ -190,7 +189,7 @@ Ghi vào tiến độ: AI đã chọn và đường dẫn dùng cho Bước 6.
 
 Bước này nối nick trợ lý với Zalo và ghi lại ai là chủ trợ lý. Phép thử trả lời làm một lần ở cuối, sau khi cài xong bộ não.
 
-**Chuẩn bị cài đặt.** Trong `.he-thong/bot`, chép `codex-project.example.json` thành `codex-project.json`. Điền: `primary` là `true`, `enabled` là `false`, `workspace` là đường dẫn tuyệt đối của thư mục bot (không phải `.he-thong`), `executable` là đường dẫn ghi ở Bước 5 (`codex.exe` hoặc `cau-noi.exe`), giữ `backend` là `bo-doc`, `audience` là `owner`, xoá trường `model`.
+**Chuẩn bị cài đặt.** Trong `.he-thong/bot`, chép `codex-project.example.json` thành `codex-project.json`. Điền: `primary` là `true`, `enabled` là `false`, `workspace` là đường dẫn tuyệt đối của thư mục bot (không phải `.he-thong`), `executable` là đường dẫn `cau-noi.exe` ghi ở Bước 5 (kể cả khi chọn Codex), giữ `backend` là `bo-doc`, `audience` là `owner`, xoá trường `model`.
 
 1. Chạy `npm.cmd run thu-codex` trong `.he-thong/bot`, ở chế độ chạy nền, rồi đọc cửa sổ bot.
 2. Chưa có phiên Zalo thì cửa sổ in "Mở trang QR đăng nhập: http://127.0.0.1:.../". Mở địa chỉ đó cho người học. **Dừng chờ**: người học mở Zalo trên điện thoại của nick làm trợ lý, quét QR, bấm xác nhận. QR chỉ sống khoảng 100 giây; hết hạn thì cửa sổ báo "QR hết hạn", chạy lại lệnh để có QR mới. Cửa sổ không in trang QR thì dùng `npm.cmd run ket-noi` để quét, xong quay lại mục này.
@@ -240,10 +239,33 @@ Chạy `npm.cmd start`. Bot nghe chat riêng và các nhóm đã cấu hình. Mu
 
 ### C. Đưa bot vào nhóm
 
-1. Người học thêm nick bot vào nhóm Zalo trên điện thoại. Bot không tự vào nhóm.
-2. Chủ bot nhắn riêng cho bot `/themnhom Tên nhóm`. Bot xác nhận khi tìm đúng một nhóm. Hai nhóm trùng tên thì đổi tên nhóm thử.
-3. Trong nhóm, chủ bot chọn đúng nick bot trong danh sách @ rồi hỏi, hoặc bấm Trả lời dưới một tin của bot. Bot trả lời ngay dưới tin hỏi, dựa trên bộ não và tối đa 24 tin chữ gần nhất của nhóm.
-4. Lệnh chủ bot nhắn riêng cho bot:
+Bot không tự vào nhóm. Nhóm nào cũng thêm theo đúng các bước dưới đây, do bạn ghi vào tệp cấu hình nhóm.
+
+1. **Người học thêm nick bot vào nhóm** Zalo bằng điện thoại. Hỏi tên nhóm đúng như trên Zalo, có dấu. Hai nhóm bot đang ở mà trùng tên thì nhờ người học đổi tên một nhóm.
+2. **Hỏi người học hai câu** cho từng nhóm:
+   - "Trong nhóm này, ai được hỏi trợ lý? 1. Chỉ bạn 2. Một số người 3. Mọi thành viên". Chọn 1: `nguoiDuocHoi` là `["<mã chủ bot>"]` (lấy `ownerId` trong `codex-project.json`). Chọn 2: mã của từng người, lấy như mục B bước 1, thêm cả mã chủ bot. Chọn 3: `choThanhVienHoi` là `true`. Không để `nguoiDuocHoi` trống khi `choThanhVienHoi` là `false`: bot sẽ tắt hỏi đáp ở nhóm đó.
+   - "Có cho trợ lý đọc tệp và link gửi trong nhóm không?". Có: `docTaiLieu` là `true`. Bot chỉ mở tệp hoặc link khi chính chủ bot bấm Trả lời vào tệp đó rồi @ bot kèm câu hỏi.
+3. **Dừng bot.** Tệp cấu hình nhóm là `.he-thong/bot/du-lieu/tong-hop-nhom.json`. Chưa có thì chép `.he-thong/bot/tong-hop-nhom.example.json` sang đó rồi ghi đè bằng mẫu dưới đây. Nhóm đầu tiên nằm ở các trường ngoài cùng:
+
+```json
+{
+  "bat": true,
+  "tenNhom": "Tên nhóm đúng như trên Zalo",
+  "ai": "codex",
+  "baoCao": false,
+  "nguoiDuocHoi": ["1234567890123456789"],
+  "choThanhVienHoi": false,
+  "docTaiLieu": false,
+  "nhomThem": []
+}
+```
+
+   `ai` luôn là `"codex"`, kể cả khi trợ lý trả lời bằng Claude, Antigravity hay Cursor, vì bot gọi mọi AI qua cầu nối. `baoCao` là `false` thì không cần `thuMucBaoCao`. Mỗi nhóm sau thêm một mục vào `nhomThem`: `{ "tenNhom": "Nhóm 2", "nguoiDuocHoi": ["..."], "choThanhVienHoi": false, "docTaiLieu": false }`. Mã người là chuỗi chữ số trong ngoặc kép. Hai nhóm không được trùng tên.
+4. **Đọc lại tệp vừa ghi** bằng `Get-Content -LiteralPath .\du-lieu\tong-hop-nhom.json -Raw | ConvertFrom-Json` trong `.he-thong/bot`: lệnh không báo lỗi, `bat` là `true`, `ai` là `codex`, mỗi nhóm có ít nhất một mã trong `nguoiDuocHoi` hoặc `choThanhVienHoi` là `true`.
+5. **Mở lại bot** bằng `npm.cmd start` trong `.he-thong/bot`. Xem cửa sổ bot không có dòng báo lỗi bắt đầu bằng `CONFIG:`. Có thì sửa tệp theo dòng báo, dừng bot, mở lại.
+6. **Thử trong nhóm.** Nhờ chủ bot vào nhóm, chọn đúng nick bot trong danh sách @ rồi hỏi một câu có trong bộ não, hoặc bấm Trả lời dưới một tin của bot. Bot trả lời ngay dưới tin hỏi. Khi công tắc trả lời theo bộ não đang bật (mặc định), bot trả lời dựa trên bộ não và tối đa 24 tin chữ gần nhất của nhóm. Khi công tắc tắt, bot chỉ dựa trên tin trong nhóm và tệp được gửi.
+
+Lệnh chủ bot nhắn riêng cho bot:
 
 | Lệnh | Tác dụng |
 |---|---|
@@ -253,8 +275,9 @@ Chạy `npm.cmd start`. Bot nghe chat riêng và các nhóm đã cấu hình. Mu
 | `/mothanhvien Tên nhóm` | Mọi thành viên nhóm đó hỏi được bot |
 | `/dongthanhvien Tên nhóm` | Trở lại chỉ người được cấp quyền mới hỏi được |
 
-5. Muốn chỉ một số người hỏi được trong nhóm: chép `tong-hop-nhom.example.json` thành `du-lieu/tong-hop-nhom.json`, điền `tenNhom` đúng tên nhóm, `bat` là `true`, `ai` là `codex`, `baoCao` là `false`, ID người được hỏi vào `nguoiDuocHoi`. Nhóm khác thêm vào `nhomThem`. Mở lại bot.
-6. Muốn bot đọc tệp hoặc link trong nhóm: đặt `docTaiLieu` là `true` ở nhóm đó. Chủ bot gửi tệp, bấm Trả lời vào tệp rồi @ bot kèm câu hỏi.
+Đổi người được hỏi hay quyền đọc tệp của một nhóm: dừng bot, sửa nhóm đó trong `tong-hop-nhom.json`, làm lại bước 4 và 5.
+
+**Bật hoặc tắt trả lời nhóm theo bộ não.** Sửa `nhomDungBoNao` trong `.he-thong/cau-noi/cau-noi.json`: `true` là trợ lý trong nhóm trả lời theo bộ não, `false` là chỉ dựa trên tin trong nhóm. Cầu nối đọc lại tệp này mỗi lần bot gọi AI, nên không cần mở lại bot. `thuMucBoNao` trong tệp đó phải là đường dẫn tuyệt đối của thư mục bot. Chuyển thư mục bot sang chỗ khác thì chạy lại lệnh cài cầu nối ở Bước 5 mục 3 với đường dẫn mới.
 
 ### D. Tự mở bot cùng Windows
 
@@ -294,9 +317,10 @@ Không chạy cùng một nick trên hai máy một lúc, vì hai máy sẽ tran
 |---|---|
 | `node` không nhận lệnh hoặc bản dưới 22.16.0 | Làm lại Bước 2: tự cài Node.js bản LTS, nạp lại đường dẫn, kiểm lại |
 | `npm` báo lỗi quyền chạy tập lệnh | Dùng `npm.cmd` thay cho `npm` |
-| `codex` không nhận lệnh dù đã cài ứng dụng Codex | Dùng đường dẫn đầy đủ tới `codex.exe` tìm ở Bước 5 |
-| Bot báo lỗi khi gọi AI, đang dùng cầu nối | Chạy `.he-thong\cau-noi\cau-noi.exe login status`. Không ra `Logged in` thì đường dẫn AI trong `cau-noi.json` sai. Ra rồi mà vẫn lỗi thì kiểm AI đó đã đăng nhập chưa (`claude auth status`), hoặc đã hết lượt dùng |
-| Đổi AI làm bộ não trả lời | Làm lại Bước 5 với AI mới, sửa `executable` trong `codex-project.json`, mở lại bot |
+| `codex` không nhận lệnh dù đã cài ứng dụng Codex | Dùng đường dẫn đầy đủ tới `codex.exe` tìm ở Bước 5 mục 1 |
+| Bot báo lỗi khi gọi AI | Mọi AI đều qua cầu nối. Kiểm `executable` trong `codex-project.json` là đường dẫn `cau-noi.exe`. Chạy `.he-thong\cau-noi\cau-noi.exe login status`. Không ra `Logged in` thì đường dẫn AI trong `cau-noi.json` sai, hoặc (với Codex) Codex chưa đăng nhập. Ra rồi mà vẫn lỗi thì kiểm AI đó đã đăng nhập chưa (`claude auth status`, `codex login status`), hoặc đã hết lượt dùng. Lỗi và cảnh báo của cầu nối ghi ở `.he-thong\cau-noi\cau-noi.log` |
+| Trợ lý trong nhóm không trả lời theo bộ não | Kiểm trong `.he-thong\cau-noi\cau-noi.json`: `nhomDungBoNao` là `true`, `thuMucBoNao` là đường dẫn tuyệt đối của thư mục bot và thư mục đó có `AGENTS.md`. Xem `cau-noi.log` có dòng `khong doc duoc bo nao` không |
+| Đổi AI làm bộ não trả lời | Dừng bot, chạy lại lệnh cài cầu nối ở Bước 5 mục 3 với AI mới. `executable` trong `codex-project.json` giữ nguyên là `cau-noi.exe`. Mở lại bot |
 | `codex login status` báo chưa đăng nhập hoặc hết lượt | Người học tự đăng nhập lại bằng `codex login`. Hết lượt thì chờ lượt mới, không tự chuyển sang dịch vụ tính phí |
 | QR hết hạn | Chạy lại lệnh ở Bước 6 để lấy QR mới |
 | Phiên Zalo hết hạn sau một thời gian | Chạy `npm.cmd run ket-noi` và quét QR lại. Không cần cài lại |
