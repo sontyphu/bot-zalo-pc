@@ -31,26 +31,37 @@
         <section class="lesson">
           <span id="bai-6"></span>
           <h1>Bài 5 · Lưu ý khi vận hành</h1>
-          <p>Bài này giúp trợ lý chạy ổn lâu dài: tự mở bot cùng Windows, sao lưu để không mất dữ liệu, chuyển sang máy khác, xử lý khi gặp lỗi và giữ an toàn cho nick Zalo. Các phần độc lập với nhau, làm phần nào cũng được.</p>
+          <p>Bài này giúp trợ lý chạy ổn lâu dài: quản lý chức năng tự chạy cùng máy tính, sao lưu để không mất dữ liệu, chuyển sang máy khác, xử lý khi gặp lỗi và giữ an toàn cho nick Zalo. Các phần độc lập với nhau, làm phần nào cũng được.</p>
           <p>Mọi câu lệnh trong bài này gửi cho AI trên máy đang chạy bot. Nên mở AI ở thư mục bot (bấm lối tắt Bot Zalo trên màn hình để thấy thư mục). Mở AI ở chỗ khác thì AI tự tìm thư mục bot qua sổ chỗ cài, máy có nhiều trợ lý thì AI hỏi bạn làm với trợ lý nào.</p>
 
-          <h3 id="tu-mo">Tự mở bot cùng Windows</h3>
-          <p><strong>Để làm gì.</strong> Bot là một chương trình chạy trên máy. Máy khởi động lại thì bot không tự chạy, trợ lý im lặng cho tới khi có người mở lại. Phần này cài để bot tự mở mỗi khi bạn đăng nhập vào Windows.</p>
-          <p><strong>Khi nào nên bật.</strong> Chỉ bật khi bot đã chạy ổn, tức trợ lý đã trả lời đúng các câu nhắn thử. Bật lúc bot còn lỗi thì mỗi lần mở máy lại chạy một bot lỗi.</p>
-          <p><strong>Điều kiện để trợ lý trả lời được:</strong></p>
+          <h3 id="tu-mo">Quản lý chức năng tự chạy cùng máy tính</h3>
+          <p><strong>Để làm gì.</strong> Chức năng này cho bot tự chạy mỗi khi bạn bật máy và đăng nhập Windows, nên bạn không phải nhờ AI mở bot mỗi ngày. Chức năng đã được bật sẵn từ lúc cài. Phần này chỉ cách xem chức năng đang bật hay tắt, cách tắt và cách bật lại.</p>
+          <p><strong>Phân biệt với lệnh <code>/tat</code> trên Zalo.</strong></p>
+          <div class="table"><table>
+            <thead><tr><th>Việc</th><th>Kết quả</th></tr></thead>
+            <tbody>
+              <tr><td>Nhắn <code>/tat</code> cho trợ lý trên Zalo</td><td>Trợ lý tạm ngừng trả lời. Chương trình bot vẫn chạy trên máy, tin nhắn vẫn được lưu. Nhắn <code>/bat</code> là trả lời lại ngay.</td></tr>
+              <tr><td>Tắt chức năng tự chạy</td><td>Lần sau bật máy, bot không tự chạy nữa. Bot đang chạy lúc này vẫn chạy cho tới khi tắt máy hoặc đóng cửa sổ bot.</td></tr>
+            </tbody>
+          </table></div>
+          <p><strong>Khi nào nên tắt.</strong> Khi bạn chuyển trợ lý sang máy khác, hoặc không muốn máy này chạy trợ lý nữa. Lý do: máy cũ còn tự chạy thì mỗi lần bật máy, hai máy tranh nhau một nick Zalo. Chỉ muốn trợ lý tạm im vài giờ thì dùng <code>/tat</code>, không cần tắt chức năng tự chạy.</p>
+          <p><strong>Điều kiện để bot tự chạy và trả lời được:</strong></p>
           <ul>
-            <li><strong>Máy phải bật.</strong> Bot chạy ngay trên máy này, máy tắt thì không có gì trả lời tin nhắn.</li>
+            <li><strong>Đã đăng nhập Windows.</strong> Windows chỉ mở các chương trình tự chạy sau khi bạn đăng nhập. Máy bật mà còn ở màn hình đăng nhập thì bot chưa chạy.</li>
             <li><strong>Máy không được ngủ.</strong> Khi máy ngủ, mọi chương trình tạm dừng, bot cũng dừng. Vào Cài đặt Windows, mục Nguồn và chế độ ngủ (Power &amp; sleep), đặt thời gian ngủ khi cắm sạc là Không bao giờ (Never).</li>
             <li><strong>Máy phải có mạng.</strong> Bot nhận và gửi tin qua Zalo, và gọi AI qua mạng để soạn câu trả lời.</li>
+            <li><strong>Phiên Zalo còn hạn.</strong> Phiên hết hạn thì bot tự dừng và không hiện mã QR. Nhờ AI mở lại bot rồi quét mã QR bằng điện thoại của nick trợ lý.</li>
           </ul>
-          <p><strong>Bạn làm.</strong> Gửi AI câu dưới đây.</p>
-          <pre><code id="lenh-5d">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục D rồi bật tự mở bot Zalo cùng Windows cho tôi.</code></pre>
+          <p><strong>Xem chức năng đang bật hay tắt.</strong> Gửi AI câu dưới đây.</p>
+          <pre><code id="lenh-5d">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục D. Xem chức năng tự chạy cùng máy tính của bot Zalo đang bật hay tắt, và bot có đang chạy không.</code></pre>
           <button type="button" data-copy="lenh-5d">Sao chép</button>
-          <p><strong>Bạn thấy.</strong> AI bật chế độ tự mở, rồi nhờ bạn đăng nhập lại Windows để thử. Đăng xuất rồi đăng nhập lại, hoặc khởi động lại máy, đều được. Ứng dụng AI sẽ đóng theo, nên sau khi đăng nhập lại, mở AI và gửi câu kiểm dưới đây:</p>
-          <pre><code id="lenh-5e">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục D. Tôi vừa đăng nhập lại Windows. Kiểm giúp tôi bot Zalo đã tự mở và chỉ có một bot đang chạy.</code></pre>
+          <p><strong>Tắt chức năng tự chạy.</strong></p>
+          <pre><code id="lenh-5e">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục D rồi tắt chức năng tự chạy cùng máy tính của bot Zalo.</code></pre>
           <button type="button" data-copy="lenh-5e">Sao chép</button>
-          <p>AI kiểm chỉ có một bot đang chạy, vì hai bot cùng một nick sẽ tranh nhau phiên đăng nhập Zalo.</p>
-          <p><strong>Xong khi.</strong> AI báo có đúng một bot đang chạy, và bạn nhắn thử từ nick quản lý thì trợ lý trả lời mà không ai phải mở bot.</p>
+          <p><strong>Bật lại chức năng tự chạy.</strong></p>
+          <pre><code id="lenh-5i">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục D rồi bật lại chức năng tự chạy cùng máy tính của bot Zalo.</code></pre>
+          <button type="button" data-copy="lenh-5i">Sao chép</button>
+          <p><strong>Xong khi.</strong> AI báo đúng trạng thái bạn muốn: "đang bật" hoặc "đã tắt". Sau khi bật lại, lần sau bạn bật máy và đăng nhập Windows, nhắn thử từ nick quản lý thì trợ lý trả lời mà không ai phải mở bot.</p>
 
           <h3 id="sao-luu">Sao lưu bộ não lên GitHub</h3>
           <p><strong>Để làm gì.</strong> Bộ não là các trang thông tin bạn đã nạp. Máy hỏng hay mất thì bộ não mất theo. Đưa bộ não lên GitHub để luôn còn một bản ở ngoài máy, và sang máy mới lấy về được. GitHub là trang web lưu trữ tệp chữ, có lưu lại từng lần sửa.</p>
@@ -94,7 +105,7 @@
           <ol>
             <li>Sao lưu bộ não lên GitHub và sao lưu dữ liệu bot, theo hai phần trên.</li>
             <li>Chép tệp <code>.backup</code> sang máy mới, qua Google Drive hoặc USB.</li>
-            <li>Dừng bot ở máy cũ. Lý do: một nick chỉ chạy được trên một máy tại một thời điểm, hai máy cùng chạy sẽ tranh nhau phiên Zalo.</li>
+            <li>Tắt chức năng tự chạy cùng máy tính ở máy cũ (phần đầu bài), rồi dừng bot ở máy cũ. Lý do: một nick chỉ chạy được trên một máy tại một thời điểm, hai máy cùng chạy sẽ tranh nhau phiên Zalo. Không tắt thì lần sau bật máy cũ, bot lại tự chạy.</li>
           </ol>
           <p><strong>Ở máy mới.</strong> Cài một AI chạy được lệnh trên máy, rồi gửi câu dưới đây, ghi thêm chỗ để tệp <code>.backup</code>.</p>
           <pre><code id="lenh-5b">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục G. Tôi đang chuyển bot Zalo sang máy này. Cài lại bot, lấy bộ não từ GitHub và khôi phục dữ liệu từ tệp sao lưu của tôi.</code></pre>
@@ -122,7 +133,7 @@
           <div class="table"><table>
             <thead><tr><th>Bạn thấy</th><th>Nguyên nhân và cách xử lý</th></tr></thead>
             <tbody>
-              <tr><td>Trợ lý không trả lời sau khi máy khởi động lại</td><td>Bot chưa được mở lại. Gửi AI câu mở lại bot ở phần sao lưu dữ liệu, hoặc bật tự mở cùng Windows.</td></tr>
+              <tr><td>Trợ lý không trả lời sau khi máy khởi động lại</td><td>Kiểm máy đã đăng nhập Windows và không ngủ. Vẫn im lặng thì xem chức năng tự chạy còn bật không (phần đầu bài). Phiên Zalo hết hạn thì bot tự dừng: gửi AI câu mở lại bot ở phần sao lưu dữ liệu, rồi quét mã QR khi AI nhờ.</td></tr>
               <tr><td>AI nhờ quét QR lại</td><td>Phiên Zalo của nick trợ lý đã hết hạn, hoặc nick vừa đăng nhập ở máy khác. Quét QR bằng điện thoại của nick trợ lý. Không cần cài lại.</td></tr>
               <tr><td>AI báo AI soạn câu trả lời chưa đăng nhập hoặc hết lượt</td><td>Tự đăng nhập lại theo lệnh AI đưa. Hết lượt thì chờ lượt mới, không tự chuyển sang dịch vụ tính phí.</td></tr>
               <tr><td>Một người nhắn mà trợ lý im lặng</td><td>Người đó chưa được cấp quyền. Cấp quyền theo Bài 4.</td></tr>

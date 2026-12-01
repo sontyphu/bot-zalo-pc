@@ -61,7 +61,7 @@
           <button type="button" data-copy="lenh-1">Sao chép</button>
 
           <h3 id="dien-ra">Gửi câu lệnh xong thì diễn ra thế nào</h3>
-          <p>AI làm lần lượt 8 bước dưới đây trong cùng một cuộc trò chuyện. Bước có chữ <strong>Bạn làm</strong> là lúc AI dừng lại chờ bạn. Các bước còn lại bạn chỉ cần chờ và đọc AI báo. Việc được tách thành nhiều bước vì mỗi bước cần một thứ khác nhau: thư mục trên máy, tài khoản AI, điện thoại của nick trợ lý, rồi nick quản lý. Làm lần lượt thì bước nào hỏng, AI biết ngay hỏng ở đâu.</p>
+          <p>AI làm lần lượt 9 bước dưới đây trong cùng một cuộc trò chuyện. Bước có chữ <strong>Bạn làm</strong> là lúc AI dừng lại chờ bạn. Các bước còn lại bạn chỉ cần chờ và đọc AI báo. Việc được tách thành nhiều bước vì mỗi bước cần một thứ khác nhau: thư mục trên máy, tài khoản AI, điện thoại của nick trợ lý, rồi nick quản lý. Làm lần lượt thì bước nào hỏng, AI biết ngay hỏng ở đâu.</p>
 
           <h3 id="buoc-1">Bước 1. AI chào và nói trước việc sẽ nhờ bạn</h3>
           <p><strong>Để làm gì.</strong> Để bạn chuẩn bị đủ thứ trước khi AI cần tới.</p>
@@ -129,10 +129,23 @@
 
           <h3 id="buoc-8">Bước 8. AI ghi tiến độ và tạo lối tắt</h3>
           <p><strong>Để làm gì.</strong> Lưu lại kết quả cài, để lần sau AI biết bot đang ở bước nào. Tạo lối tắt để bạn tìm lại thư mục bot mà không phải nhớ đường dẫn.</p>
-          <p><strong>Bạn thấy.</strong> Trên màn hình chính có lối tắt <strong>Bot Zalo - [tên trợ lý]</strong>, bấm vào là mở thư mục bot. AI báo: "Đã nối Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo..."</p>
-          <p><strong>Bạn làm.</strong> Không cần làm gì. AI làm tiếp ngay phần cài cách nói chuyện cho trợ lý trong cùng cuộc trò chuyện, không cần bạn gửi lệnh mới.</p>
+          <p><strong>Bạn thấy.</strong> Trên màn hình chính có lối tắt <strong>Bot Zalo - [tên trợ lý]</strong>, bấm vào là mở thư mục bot.</p>
+          <p><strong>Bạn làm.</strong> Không cần làm gì.</p>
 
-          <p class="callout">Xong Bài 1 khi có đủ 3 dấu hiệu: AI báo "Đã nối Zalo" kèm đường dẫn thư mục bot; AI đã xác nhận đúng tên nick quản lý của bạn; trên màn hình có lối tắt Bot Zalo mang tên trợ lý. Lúc này trợ lý chưa trả lời tin nhắn, vì chưa được cài cách nói chuyện.</p>
+          <h3 id="buoc-9">Bước 9. AI bật chức năng tự chạy cùng máy tính</h3>
+          <p><strong>Để làm gì.</strong> Bot là một chương trình chạy trên máy. Không có chức năng này, mỗi lần bật máy bạn phải nhờ AI mở bot. Có chức năng này, bot tự chạy mỗi khi bạn bật máy và đăng nhập Windows. Chức năng được bật sẵn, chỉ tắt khi bạn chủ động yêu cầu.</p>
+          <p><strong>AI làm.</strong> AI đăng ký bot vào danh sách chương trình Windows tự mở khi bạn đăng nhập, rồi kiểm lại bot đã có trong danh sách. Lần cài này AI vẫn tự mở bot như thường. Chức năng tự chạy có tác dụng từ lần sau bạn đăng nhập Windows.</p>
+          <p><strong>Bạn thấy.</strong> AI báo: "Đã nối Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Mình cũng đã bật chức năng tự chạy cùng máy tính..." Từ lần bật máy sau, trên thanh tác vụ (dải biểu tượng ở đáy màn hình) có một cửa sổ thu nhỏ của bot. Không đóng cửa sổ này, vì đóng là bot dừng.</p>
+          <p><strong>Bạn làm.</strong> Không cần làm gì. AI làm tiếp ngay phần cài cách nói chuyện cho trợ lý trong cùng cuộc trò chuyện, không cần bạn gửi lệnh mới.</p>
+          <p><strong>Ba điều kiện để bot tự chạy và trả lời được:</strong></p>
+          <ul>
+            <li><strong>Phải đăng nhập Windows.</strong> Windows chỉ mở các chương trình tự chạy của một tài khoản sau khi tài khoản đó đăng nhập. Máy bật mà còn dừng ở màn hình đăng nhập thì bot chưa chạy.</li>
+            <li><strong>Máy không được ngủ.</strong> Khi máy ngủ, mọi chương trình tạm dừng, bot cũng dừng và không nhận tin. Cách tắt chế độ ngủ: mở Cài đặt (Settings), vào Hệ thống (System), chọn Nguồn và chế độ ngủ (Power &amp; sleep; trên Windows 11 là Nguồn và pin, Power &amp; battery), ở mục chế độ ngủ chọn Không bao giờ (Never) cho lúc cắm sạc. Màn hình tự tắt thì không sao, bot vẫn chạy.</li>
+            <li><strong>Phiên Zalo hết hạn thì bot tự dừng.</strong> Thỉnh thoảng Zalo đòi đăng nhập lại, ví dụ khi nick trợ lý bị đăng xuất. Lúc đó bot tự chạy sẽ dừng và không hiện mã QR, vì lúc máy vừa bật thường không có ai ngồi trước máy để quét. Bạn nhờ AI mở lại bot, rồi quét mã QR bằng điện thoại của nick trợ lý như bước 5.</li>
+          </ul>
+          <p><strong>Xong khi.</strong> AI báo đã bật chức năng tự chạy cùng máy tính.</p>
+
+          <p class="callout">Xong Bài 1 khi có đủ 4 dấu hiệu: AI báo "Đã nối Zalo" kèm đường dẫn thư mục bot; AI đã xác nhận đúng tên nick quản lý của bạn; trên màn hình có lối tắt Bot Zalo mang tên trợ lý; AI báo đã bật chức năng tự chạy cùng máy tính. Lúc này trợ lý chưa trả lời tin nhắn, vì chưa được cài cách nói chuyện.</p>
 
           <h3 id="neu-khong-duoc">Nếu không được</h3>
           <p>Gặp lỗi thì không cài lại từ đầu. AI ghi tiến độ sau mỗi bước, nên luôn làm tiếp được từ bước đang dở.</p>
@@ -149,6 +162,7 @@
               <tr><td>Mã QR hết hạn trước khi kịp quét</td><td>Nhắn AI tạo mã mới. AI chạy lại lệnh để có mã mới. Quét ngay khi mã hiện.</td></tr>
               <tr><td>Trang mã QR không mở ra</td><td>Nhắn AI biết. AI dùng một lệnh kết nối riêng để hiện mã QR.</td></tr>
               <tr><td>Đã nhắn <code>/id</code> hơn 1 phút mà AI chưa thấy</td><td>Kiểm 3 điều: nhắn từ nick quản lý, không phải từ nick trợ lý; nhắn trong khung chat riêng với nick trợ lý, không phải trong nhóm; tin chỉ có đúng <code>/id</code>, không dấu cách. Rồi nhắn lại.</td></tr>
+              <tr><td>AI báo chưa bật được chức năng tự chạy vì chưa có phiên đăng nhập Zalo</td><td>Phiên đăng nhập ở bước 5 chưa được lưu. Làm theo AI: quét lại mã QR bằng điện thoại của nick trợ lý, rồi AI bật lại.</td></tr>
               <tr><td>Máy không phải Windows</td><td>AI dừng. Bộ chạy này chỉ chạy trên Windows, vì phiên Zalo được khoá bằng khoá của tài khoản Windows.</td></tr>
             </tbody>
           </table></div>

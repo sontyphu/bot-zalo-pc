@@ -213,7 +213,21 @@ $lt.TargetPath = '<đường dẫn thư mục bot>'
 $lt.Save()
 ```
 
-3. Báo người học: "Đã nối Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Giờ mình cài cách nói chuyện cho trợ lý, chỉ mất 5 câu hỏi." Rồi làm ngay Bước 8, không chờ người học gửi lệnh mới.
+3. **Bật tự khởi động cùng Windows.** Làm luôn, không hỏi người học. Lúc này bot đang dừng (Bước 6 mục 6), đã có phiên Zalo lưu trên máy, `ownerId` đã điền và `enabled` là `true`. Trong `.he-thong/bot`:
+
+```powershell
+npm.cmd run tu-khoi-dong -- bat --xac-nhan
+npm.cmd run tu-khoi-dong -- xem
+```
+
+   Đạt khi lệnh `xem` in: "Đã có mục tự khởi động cho bộ này. Chỉ chạy sau khi đăng nhập Windows, không bật bot ngay. Khi phiên hết hạn sẽ dừng, không tự mở QR." Ghi kết quả vào tiến độ.
+
+   Lõi làm gì: `bat` tạo lối tắt `Winnet-Zalo-PC-<mã>.lnk` trong thư mục Startup của tài khoản Windows đang dùng (`[Environment]::GetFolderPath('Startup')`). Lối tắt chạy `node.exe "<thư mục bot>\.he-thong\bot\core\nang-cao\bot.mjs" start-tu-dong` trong cửa sổ thu nhỏ, mỗi lần người học đăng nhập Windows. Chế độ `start-tu-dong` làm đúng như `start` (nghe chat riêng và các nhóm trong `du-lieu/tong-hop-nhom.json`), chỉ khác một điểm: không bao giờ mở QR. Phiên Zalo hết hạn thì bot in "Phiên không dùng được. Tự khởi động không mở QR; chủ máy cần mở bot thủ công để kiểm đăng nhập." rồi dừng. `bat` không mở bot ngay. `bat` báo `STARTUP: Chưa có phiên đã lưu` thì Bước 6 chưa lưu được phiên: làm lại Bước 6 mục 2 và 3.
+
+   **Không thêm cờ `--nhom`**, kể cả khi đã bật trả lời nhóm. Cờ đó tạo một lối tắt khác (`...-nhom.lnk`) chạy chế độ `giam-sat-nhom`: chỉ chạy phần nhóm (`start-nhom-tu-dong`), không có chat riêng, và tranh khoá chạy với bot chính. `start-tu-dong` đã nghe cả nhóm.
+
+   **Không chạy trùng.** Lõi khoá theo thư mục cài: mở thêm một bot trên cùng `.he-thong/bot` thì bản sau báo `RUN: Bản cài đang chạy hoặc cổng khóa đang bận. Không mở thêm bản này.` rồi thoát. Lần cài này vẫn mở bot ở Bước 8 như thường. Tự khởi động chỉ có tác dụng từ lần đăng nhập Windows sau.
+4. Báo người học: "Đã nối Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Mình cũng đã bật chức năng tự chạy cùng máy tính: từ lần sau, mỗi khi bạn bật máy và đăng nhập Windows, trợ lý tự chạy, không cần nhờ AI mở. Giờ mình cài cách nói chuyện cho trợ lý, chỉ mất 5 câu hỏi." Rồi làm ngay Bước 8, không chờ người học gửi lệnh mới.
 
 ## Bước 8. Cài bộ não cho trợ lý và nhắn thử
 
@@ -227,9 +241,19 @@ Các mục dưới đây làm khi người học tới Bài 4 và Bài 5 và g�
 
 **Tìm thư mục bot trước.** Thư mục đang mở có `.he-thong/bot` thì dùng luôn. Không có thì đọc sổ chỗ cài `%USERPROFILE%\.bot-zalo-pc\noi-cai.txt`: một dòng thì dùng dòng đó, nhiều dòng thì hỏi người học làm với trợ lý nào (gọi theo tên Zalo). Không có sổ thì tìm thư mục có `.he-thong\bot\package.json` ở `%USERPROFILE%`, màn hình chính, Documents và gốc các ổ đĩa (sâu tối đa 2 cấp), tìm thấy thì ghi lại vào sổ. Không thấy thì hỏi người học đường dẫn. Mọi lệnh npm chạy trong `.he-thong/bot` của thư mục bot đó.
 
-### A. Chạy bot hằng ngày
+**Tìm và dừng tiến trình bot.** Bot có thể do Windows tự mở (mục D), không phải do bạn mở, nên mỗi khi cần "dừng bot" thì tìm tiến trình:
 
-Chạy `npm.cmd start`. Bot nghe chat riêng và các nhóm đã cấu hình. Muốn dừng thì dừng tiến trình. Đổi `config-nang-cao.json` thì mở lại bot. Đổi thông tin trong bộ não thì không cần mở lại.
+```powershell
+Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -match 'bot\.mjs' } | Select-Object ProcessId, CommandLine
+```
+
+Bot tự mở có dòng lệnh chứa đường dẫn `.he-thong\bot` của thư mục bot và chữ `start-tu-dong`. Bot mở bằng npm có dòng lệnh `node core/nang-cao/bot.mjs start`, không ghi thư mục. Dừng bằng `Stop-Process -Id <ProcessId>`. Máy có nhiều bot mà không phân biệt được tiến trình nào của bot nào thì hỏi người học.
+
+### A. Mở bot khi bot không chạy
+
+Bình thường bot đã tự chạy sau khi người học đăng nhập Windows (mục D). Dùng mục này khi bot không chạy: người học đã tắt tự khởi động, phiên Zalo hết hạn nên bot tự dừng, hoặc cửa sổ bot bị đóng.
+
+Chạy `npm.cmd start` trong `.he-thong/bot` ở chế độ chạy nền. Lệnh báo `RUN: Bản cài đang chạy hoặc cổng khóa đang bận. Không mở thêm bản này.` nghĩa là bot đang chạy sẵn: báo người học, không mở thêm. Phiên Zalo hết hạn thì `npm.cmd start` mở trang QR như Bước 6 mục 2: nhờ người học quét bằng nick trợ lý. Đạt khi cửa sổ in "Đã kết nối Zalo". Đổi `config-nang-cao.json` thì dừng rồi mở lại bot. Đổi thông tin trong bộ não thì không cần mở lại.
 
 ### B. Cho người khác hỏi trong chat riêng
 
@@ -267,7 +291,7 @@ Thêm nick bot vào nhóm chưa làm bot trả lời trong nhóm đó: bot chỉ
    `ai` luôn là `"codex"`, kể cả khi trợ lý trả lời bằng Claude, Antigravity hay Cursor, vì bot gọi mọi AI qua cầu nối. `baoCao` là `false` thì không cần `thuMucBaoCao`. Mỗi nhóm sau thêm một mục vào `nhomThem`: `{ "tenNhom": "Nhóm 2", "nguoiDuocHoi": ["..."], "choThanhVienHoi": false, "docTaiLieu": false }`. Mã người là chuỗi chữ số trong ngoặc kép. Hai nhóm không được trùng tên.
 4. **Đọc lại tệp vừa ghi** bằng `Get-Content -LiteralPath .\du-lieu\tong-hop-nhom.json -Raw | ConvertFrom-Json` trong `.he-thong/bot`: lệnh không báo lỗi, `bat` là `true`, `ai` là `codex`, mỗi nhóm có ít nhất một mã trong `nguoiDuocHoi` hoặc `choThanhVienHoi` là `true`.
 5. **Mở lại bot** bằng `npm.cmd start` trong `.he-thong/bot`. Xem cửa sổ bot không có dòng báo lỗi bắt đầu bằng `CONFIG:`. Có thì sửa tệp theo dòng báo, dừng bot, mở lại.
-6. **Thử trong nhóm.** Nhờ chủ bot vào nhóm, chọn đúng nick bot trong danh sách @ rồi hỏi một câu có trong bộ não, hoặc bấm Trả lời dưới một tin của bot. Bot trả lời ngay dưới tin hỏi. Khi công tắc trả lời theo bộ não đang bật (mặc định), bot trả lời dựa trên bộ não và tối đa 24 tin chữ gần nhất của nhóm. Khi công tắc tắt, bot chỉ dựa trên tin trong nhóm và tệp được gửi.
+6. **Thử trong nhóm.** Nhờ chủ bot vào nhóm, chọn đúng nick bot trong danh sách @ rồi hỏi một câu có trong bộ não, hoặc bấm Trả lời dưới một tin của bot. Bot trả lời ngay dưới tin hỏi. Khi chức năng trả lời nhóm theo bộ não đang bật (mặc định), bot trả lời dựa trên bộ não và tối đa 24 tin chữ gần nhất của nhóm. Khi chức năng này tắt, bot chỉ dựa trên tin trong nhóm và tệp được gửi.
 
 Lệnh chủ bot nhắn riêng cho bot:
 
@@ -282,11 +306,25 @@ Lệnh chủ bot nhắn riêng cho bot:
 
 Đổi người được hỏi hay quyền đọc tệp của một nhóm (người học gửi "Đổi cài đặt trả lời cho nhóm Zalo ..."): hỏi lại hai câu ở bước 2, dừng bot, sửa nhóm đó trong `tong-hop-nhom.json`, làm lại bước 4 và 5.
 
-**Bật hoặc tắt trả lời nhóm theo bộ não.** Sửa `nhomDungBoNao` trong `.he-thong/cau-noi/cau-noi.json`: `true` là trợ lý trong nhóm trả lời theo bộ não, `false` là chỉ dựa trên tin trong nhóm. Cầu nối đọc lại tệp này mỗi lần bot gọi AI, nên không cần mở lại bot. `thuMucBoNao` trong tệp đó phải là đường dẫn tuyệt đối của thư mục bot. Chuyển thư mục bot sang chỗ khác thì chạy lại lệnh cài cầu nối ở Bước 5 mục 3 với đường dẫn mới.
+**Bật hoặc tắt trả lời nhóm theo bộ não.** Sửa `nhomDungBoNao` trong `.he-thong/cau-noi/cau-noi.json`: `true` là trợ lý trong nhóm trả lời theo bộ não, `false` là chỉ dựa trên tin trong nhóm. Cầu nối đọc lại tệp này mỗi lần bot gọi AI, nên không cần mở lại bot. `thuMucBoNao` trong tệp đó phải là đường dẫn tuyệt đối của thư mục bot. Chuyển thư mục bot sang chỗ khác thì chạy lại lệnh cài cầu nối ở Bước 5 mục 3 với đường dẫn mới. Không có `cau-noi.json`, hoặc tệp không có trường `nhomDungBoNao` (bản cài trước 01/12/2026), thì làm mục H trước.
 
-### D. Tự mở bot cùng Windows
+### D. Tự khởi động cùng Windows
 
-Chỉ bật khi người học chọn và bot đã chạy ổn. Chạy `npm.cmd run tu-khoi-dong -- bat --xac-nhan`. Nhờ người học đăng nhập lại Windows, rồi kiểm chỉ có một bot đang nghe. Máy phải bật, không ngủ, có mạng.
+Đã bật sẵn ở Bước 7 mục 3. Mọi lệnh chạy trong `.he-thong/bot`:
+
+| Việc | Lệnh | In ra khi đúng |
+|---|---|---|
+| Xem đang bật hay tắt | `npm.cmd run tu-khoi-dong -- xem` | Bật: "Đã có mục tự khởi động cho bộ này. Chỉ chạy sau khi đăng nhập Windows, không bật bot ngay. Khi phiên hết hạn sẽ dừng, không tự mở QR." Tắt: "Bộ này không tự bật cùng Windows." |
+| Tắt | `npm.cmd run tu-khoi-dong -- tat --xac-nhan` | "Bộ này không tự bật cùng Windows." |
+| Bật lại | `npm.cmd run tu-khoi-dong -- bat --xac-nhan` | "Đã có mục tự khởi động cho bộ này. ..." |
+
+`bat` và `tat` bắt buộc có `--xac-nhan`. Không dùng cờ `--nhom` (lý do ở Bước 7 mục 3).
+
+- **Tắt** chỉ xoá lối tắt khởi động. Bot đang chạy vẫn chạy, phiên Zalo và dữ liệu giữ nguyên. Người học muốn dừng luôn thì dừng tiến trình (đầu phần này).
+- **Bật lại** không mở bot ngay. Bot chưa chạy thì làm thêm mục A. Bật cần phiên Zalo đã lưu: báo `STARTUP: Chưa có phiên đã lưu` thì làm mục A, nhờ người học quét QR, rồi bật lại.
+- **Kiểm sau khi đăng nhập lại Windows**: chạy `xem`, rồi tìm tiến trình bot. Đạt khi lối tắt đang bật và có đúng một tiến trình `bot.mjs` có chữ `start-tu-dong`.
+- Báo người học bằng lời thường. Phân biệt với lệnh `/tat` trên Zalo: `/tat` chỉ làm trợ lý ngừng trả lời, chương trình vẫn chạy; tắt tự khởi động là bỏ việc tự chạy khi bật máy.
+- Bot chỉ chạy khi người học đã đăng nhập Windows (máy bật mà còn ở màn hình đăng nhập thì bot chưa chạy), máy không ngủ và có mạng.
 
 ### E. Sao lưu bộ não lên GitHub
 
@@ -308,13 +346,25 @@ Dữ liệu bot gồm tin nhóm, lịch nhắc, sổ việc. Dữ liệu này ch
 
 ### G. Chuyển sang máy khác
 
-1. Máy cũ: sao lưu bộ não (mục E) và dữ liệu bot (mục F). Dừng bot ở máy cũ.
+1. Máy cũ: sao lưu bộ não (mục E) và dữ liệu bot (mục F). Tắt tự khởi động (mục D, `tat --xac-nhan`) rồi dừng bot ở máy cũ. Không tắt tự khởi động thì lần sau máy cũ đăng nhập Windows, bot lại chạy và tranh phiên Zalo với máy mới.
 2. Máy mới: cài lại bằng chính tệp này từ Bước 1 tới Bước 7, bỏ qua Bước 8. Phiên Zalo không chép sang được, nên phải quét QR lại.
 3. Lấy bộ não về: xoá tệp `.gitignore`. Chạy `gh repo clone bot-zalo-bo-nao .tam-bo-nao`, chuyển mọi thứ trong `.tam-bo-nao` (kể cả `.git` và `.gitignore`) ra thư mục bot, rồi xoá `.tam-bo-nao`. Không động vào `.he-thong`.
 4. Khôi phục dữ liệu: `npm.cmd run khoi-phuc -- "D:/sao-luu/bot-zalo.backup"` để xem trước, đúng rồi chạy lại kèm `--xac-nhan`. Nhóm bị tắt sau khôi phục: kiểm rồi bật lại bằng `/batnhom`. Chat riêng đang tắt thì chủ bot nhắn `/bat`.
 5. Dựng lại `codex-project.json` theo đường dẫn máy mới, giữ ID cũ.
 
 Không chạy cùng một nick trên hai máy một lúc, vì hai máy sẽ tranh nhau phiên Zalo.
+
+### H. Cài lại cầu nối
+
+Dùng khi người học cài bot trước ngày 01/12/2026 và muốn có chức năng trả lời nhóm theo bộ não (trường `nhomDungBoNao` trong `cau-noi.json`), hoặc cầu nối hỏng. Chỉ thay cầu nối, giữ nguyên phiên Zalo, `config-nang-cao.json`, `du-lieu/tong-hop-nhom.json`, bộ não và mọi cài đặt khác.
+
+1. **Ghi lại AI đang dùng.** Đọc `.he-thong/cau-noi/cau-noi.json`: lấy `agent`, `exe` và `model` nếu có. Không có tệp này thì bản cài cũ gọi thẳng Codex: `agent` là `codex`, `exe` là `executable` trong `.he-thong/bot/codex-project.json`. `exe` không còn tồn tại thì tìm lại theo Bước 5 mục 1.
+2. **Dừng bot** (tìm tiến trình như đầu phần này). Bot đang chạy thì `cau-noi.exe` có thể đang bị dùng, dịch đè sẽ lỗi.
+3. **Làm Bước 5 mục 2 và 3** với AI và đường dẫn vừa ghi, `-ThuMucBot` là đường dẫn tuyệt đối của thư mục bot, thêm `-Model <model>` nếu bước 1 có. Tệp tải về ghi đè tệp cũ. Đạt khi in `Da cai cau noi`.
+4. **Kiểm `codex-project.json`**: `executable` phải là đường dẫn tuyệt đối của `.he-thong\cau-noi\cau-noi.exe`. Khác thì sửa đúng trường đó, không sửa trường khác.
+5. **Kiểm `cau-noi.json`**: `nhomDungBoNao` là `true`, `thuMucBoNao` là thư mục bot. Mở lại bot theo mục A. Bot đã bật trả lời nhóm thì nhờ người học hỏi trong nhóm một câu chỉ bộ não mới biết.
+
+Báo người học: "Đã cài lại cầu nối. Chức năng trả lời trong nhóm theo bộ não đang bật. Các cài đặt khác giữ nguyên."
 
 ## Khi gặp lỗi
 
@@ -329,9 +379,10 @@ Không chạy cùng một nick trên hai máy một lúc, vì hai máy sẽ tran
 | Đổi AI làm bộ não trả lời | Dừng bot, chạy lại lệnh cài cầu nối ở Bước 5 mục 3 với AI mới. `executable` trong `codex-project.json` giữ nguyên là `cau-noi.exe`. Mở lại bot |
 | `codex login status` báo chưa đăng nhập hoặc hết lượt | Người học tự đăng nhập lại bằng `codex login`. Hết lượt thì chờ lượt mới, không tự chuyển sang dịch vụ tính phí |
 | QR hết hạn | Chạy lại lệnh ở Bước 6 để lấy QR mới |
-| Phiên Zalo hết hạn sau một thời gian | Chạy `npm.cmd run ket-noi` và quét QR lại. Không cần cài lại |
+| Phiên Zalo hết hạn sau một thời gian | Bot tự khởi động sẽ tự dừng, không mở QR. Làm mục A: `npm.cmd start` mở trang QR, người học quét lại bằng nick trợ lý. Không cần cài lại, không cần bật lại tự khởi động |
+| `tu-khoi-dong` báo `STARTUP: Không đọc hoặc thay được mục tự khởi động` | Thường do lối tắt cũ trỏ tới đường dẫn khác, ví dụ Node.js đã cài lại ở chỗ khác hoặc thư mục bot bị chuyển. Mở thư mục `[Environment]::GetFolderPath('Startup')`, tìm tệp `Winnet-Zalo-PC-*.lnk` có đường dẫn trỏ vào thư mục bot này (đọc bằng `WScript.Shell` `CreateShortcut(...).Arguments`), xoá tệp đó rồi chạy lại `bat --xac-nhan` |
 | Mã kiểm bộ chạy không khớp | Dừng, không giải nén, báo người hướng dẫn |
 | Bot không trả lời | Kiểm theo thứ tự: tiến trình bot có chạy, tin có tới, ID người nhắn có quyền, bộ não có tài liệu, AI làm bộ não có trả lời, tin có gửi đi. Không cài lại từ đầu |
-| Hai cửa sổ bot cùng chạy | Chỉ giữ một tiến trình cho một nick Zalo |
+| Hai cửa sổ bot cùng chạy | Chỉ giữ một tiến trình cho một nick Zalo. Lõi đã chặn hai bot trên cùng thư mục cài; hai bot cùng nick thường là hai thư mục cài khác nhau hoặc hai máy. Tìm tiến trình (đầu Phần dùng sau khi cài), dừng bản thừa, và tắt tự khởi động ở bản thừa |
 | Trợ lý trả lời sai hoặc nói chưa có thông tin | Bộ não thiếu trang hoặc trang ghi chưa rõ: bổ sung đúng trang trong `thong-tin` theo luật ghi thông tin trong `AGENTS.md` |
-| Trợ lý không trả lời sau khi khởi động lại máy | Bot chưa được mở lại: làm mục A, hoặc bật tự mở cùng Windows (mục D) nếu người học muốn |
+| Trợ lý không trả lời sau khi khởi động lại máy | Kiểm lần lượt: người học đã đăng nhập Windows chưa (máy bật mà còn ở màn hình đăng nhập thì bot chưa chạy); máy có đang ngủ không; `tu-khoi-dong -- xem` còn bật không (tắt thì bật lại theo mục D); có tiến trình `start-tu-dong` không. Không có tiến trình thì làm mục A. Phiên Zalo hết hạn thì bot tự dừng, không mở QR: mục A mở trang QR để người học quét lại |
