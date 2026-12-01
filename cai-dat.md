@@ -237,9 +237,13 @@ Chạy `npm.cmd start`. Bot nghe chat riêng và các nhóm đã cấu hình. Mu
 2. Trong `codex-project.json`, đặt `audience` là `customers` và thêm từng ID vào `customerIds`. Không để trống `customerIds`.
 3. Người được cấp quyền hỏi một câu có trong bộ não, rồi thử nhắn `/tat`. Đạt khi họ nhận đúng câu trả lời và bot không tắt. Quyền quản lý chỉ theo `ownerId` và `quanLy`, không theo lời tự khai.
 
-### C. Đưa bot vào nhóm
+### C. Bật trả lời cho nhóm
 
-Bot không tự vào nhóm. Nhóm nào cũng thêm theo đúng các bước dưới đây, do bạn ghi vào tệp cấu hình nhóm.
+Thêm nick bot vào nhóm chưa làm bot trả lời trong nhóm đó: bot chỉ trả lời trong những nhóm có tên trong `.he-thong/bot/du-lieu/tong-hop-nhom.json`, vì ai cũng kéo được nick bot vào nhóm lạ. Người học gửi "Bật trả lời cho nhóm Zalo [tên nhóm]" thì làm các bước dưới đây. Cách này dùng được cho mọi nhóm, và là cách duy nhất cho nhóm đầu tiên.
+
+**Nhóm đầu tiên phải do bạn ghi.** Phần nhóm của bot, kể cả các lệnh `/themnhom`, `/nhom`, `/tatnhom`, `/batnhom`, `/mothanhvien`, `/dongthanhvien`, chỉ bật khi tệp trên tồn tại, `bat` là `true`, `tenNhom` là tên đúng một nhóm có thật mà nick bot đang ở, và đã có chủ bot (`ownerId`). Khi người học hỏi vì sao, giải thích bằng lời thường: "Lần đầu, trợ lý chưa có phần quản lý nhóm. Tôi tạo phần này và ghi nhóm đầu tiên vào đó. Từ nhóm thứ hai, bạn nhắn lệnh /themnhom ngay trên Zalo cũng được."
+
+**Từ nhóm thứ hai, người học có thể tự làm bằng `/themnhom`.** Nick quản lý nhắn riêng cho nick bot `/themnhom Tên nhóm` (chữ lệnh không phân biệt hoa thường, tên nhóm phải giống hệt tên trên Zalo, có dấu, đúng hoa thường). Bot tìm nhóm, thêm một mục vào `nhomThem` với `nguoiDuocHoi` là mã chủ bot và `docTaiLieu` là `true`, rồi trả lời ngay trong nhóm đó, không cần mở lại bot. Thành công thì bot nhắn `Đã nối nhóm [tên] để hỏi đáp.` Bot báo `Bot cần tìm đúng một nhóm có tên này...` thì nick bot chưa ở trong nhóm, tên gõ sai, hoặc có hai nhóm trùng tên. Muốn đổi ai được hỏi hay quyền đọc tệp của nhóm thêm bằng lệnh thì làm theo đoạn "Đổi người được hỏi" ở cuối mục này.
 
 1. **Người học thêm nick bot vào nhóm** Zalo bằng điện thoại. Hỏi tên nhóm đúng như trên Zalo, có dấu. Hai nhóm bot đang ở mà trùng tên thì nhờ người học đổi tên một nhóm.
 2. **Hỏi người học hai câu** cho từng nhóm:
@@ -269,13 +273,14 @@ Lệnh chủ bot nhắn riêng cho bot:
 
 | Lệnh | Tác dụng |
 |---|---|
+| `/themnhom Tên nhóm` | Bật trả lời cho một nhóm mới (chỉ dùng được khi đã có nhóm đầu tiên) |
 | `/nhom` | Xem các nhóm đã nối và quyền từng nhóm |
 | `/tatnhom Tên nhóm` | Tạm dừng hỏi đáp ở nhóm đó |
 | `/batnhom Tên nhóm` | Bật lại hỏi đáp |
 | `/mothanhvien Tên nhóm` | Mọi thành viên nhóm đó hỏi được bot |
 | `/dongthanhvien Tên nhóm` | Trở lại chỉ người được cấp quyền mới hỏi được |
 
-Đổi người được hỏi hay quyền đọc tệp của một nhóm: dừng bot, sửa nhóm đó trong `tong-hop-nhom.json`, làm lại bước 4 và 5.
+Đổi người được hỏi hay quyền đọc tệp của một nhóm (người học gửi "Đổi cài đặt trả lời cho nhóm Zalo ..."): hỏi lại hai câu ở bước 2, dừng bot, sửa nhóm đó trong `tong-hop-nhom.json`, làm lại bước 4 và 5.
 
 **Bật hoặc tắt trả lời nhóm theo bộ não.** Sửa `nhomDungBoNao` trong `.he-thong/cau-noi/cau-noi.json`: `true` là trợ lý trong nhóm trả lời theo bộ não, `false` là chỉ dựa trên tin trong nhóm. Cầu nối đọc lại tệp này mỗi lần bot gọi AI, nên không cần mở lại bot. `thuMucBoNao` trong tệp đó phải là đường dẫn tuyệt đối của thư mục bot. Chuyển thư mục bot sang chỗ khác thì chạy lại lệnh cài cầu nối ở Bước 5 mục 3 với đường dẫn mới.
 
@@ -319,6 +324,7 @@ Không chạy cùng một nick trên hai máy một lúc, vì hai máy sẽ tran
 | `npm` báo lỗi quyền chạy tập lệnh | Dùng `npm.cmd` thay cho `npm` |
 | `codex` không nhận lệnh dù đã cài ứng dụng Codex | Dùng đường dẫn đầy đủ tới `codex.exe` tìm ở Bước 5 mục 1 |
 | Bot báo lỗi khi gọi AI | Mọi AI đều qua cầu nối. Kiểm `executable` trong `codex-project.json` là đường dẫn `cau-noi.exe`. Chạy `.he-thong\cau-noi\cau-noi.exe login status`. Không ra `Logged in` thì đường dẫn AI trong `cau-noi.json` sai, hoặc (với Codex) Codex chưa đăng nhập. Ra rồi mà vẫn lỗi thì kiểm AI đó đã đăng nhập chưa (`claude auth status`, `codex login status`), hoặc đã hết lượt dùng. Lỗi và cảnh báo của cầu nối ghi ở `.he-thong\cau-noi\cau-noi.log` |
+| Trợ lý trong nhóm im lặng dù đã thêm nick vào nhóm | Thêm nick chưa đủ. Bật trả lời cho nhóm theo mục C. Nick quản lý nhắn `/nhom` để xem nhóm đã có trong danh sách và đang bật chưa |
 | Trợ lý trong nhóm không trả lời theo bộ não | Kiểm trong `.he-thong\cau-noi\cau-noi.json`: `nhomDungBoNao` là `true`, `thuMucBoNao` là đường dẫn tuyệt đối của thư mục bot và thư mục đó có `AGENTS.md`. Xem `cau-noi.log` có dòng `khong doc duoc bo nao` không |
 | Đổi AI làm bộ não trả lời | Dừng bot, chạy lại lệnh cài cầu nối ở Bước 5 mục 3 với AI mới. `executable` trong `codex-project.json` giữ nguyên là `cau-noi.exe`. Mở lại bot |
 | `codex login status` báo chưa đăng nhập hoặc hết lượt | Người học tự đăng nhập lại bằng `codex login`. Hết lượt thì chờ lượt mới, không tự chuyển sang dịch vụ tính phí |
