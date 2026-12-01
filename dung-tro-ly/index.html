@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tự cài bot Zalo trả lời bằng AI trên máy Windows: một câu lệnh để cài, một file GỐC để dựng bộ não.">
   <title>Bài 4 · Dùng trợ lý · Bot Zalo PC</title>
-  <link rel="stylesheet" href="../assets/style.css?v=pc51-1">
+  <link rel="stylesheet" href="../assets/style.css?v=pc53-sodo">
   <script src="../assets/app.js?v=pc51-1" defer></script>
 </head>
 <body>
@@ -123,6 +123,56 @@
             <li>Không trả lời người chưa được phép hỏi. Người đó gắn tên trợ lý thì trợ lý im lặng.</li>
             <li>Không mở tệp hay link gửi trong nhóm, trừ khi nhóm cho phép đọc tệp và người hỏi là nick quản lý.</li>
           </ul>
+
+          <figure class="so-do" id="so-do-tra-loi-hay-im-lang">
+            <div class="so-do-ve" role="img" aria-label="Sơ đồ trợ lý trả lời hay im lặng. Chat riêng: nick quản lý thì trả lời; người khác đã được cấp quyền thì trả lời, chưa được cấp quyền thì im lặng. Trong nhóm: nhóm chưa bật trả lời thì im lặng; tin không gắn tên trợ lý và không trả lời vào tin của trợ lý thì im lặng; người hỏi được phép hỏi trong nhóm thì trả lời, không được phép thì im lặng.">
+              <div class="so-do-luong">
+                <p class="so-do-tieu-de">Chat riêng</p>
+                <div class="so-do-nhanh">
+                  <div class="so-do-hop so-do-hoi"><strong>Người nhắn là nick quản lý?</strong></div>
+                  <span class="so-do-re">Có</span>
+                  <span class="so-do-ket-qua so-do-tra-loi">Trả lời</span>
+                </div>
+                <p class="so-do-xuong">Không</p>
+                <div class="so-do-nhanh">
+                  <div class="so-do-hop so-do-hoi"><strong>Người nhắn đã được cấp quyền?</strong></div>
+                  <span class="so-do-re">Không</span>
+                  <span class="so-do-ket-qua so-do-im-lang">Im lặng</span>
+                </div>
+                <p class="so-do-xuong">Có</p>
+                <span class="so-do-ket-qua so-do-tra-loi">Trả lời</span>
+              </div>
+              <div class="so-do-luong">
+                <p class="so-do-tieu-de">Trong nhóm</p>
+                <div class="so-do-nhanh">
+                  <div class="so-do-hop so-do-hoi"><strong>Nhóm đã được bật trả lời?</strong></div>
+                  <span class="so-do-re">Không</span>
+                  <span class="so-do-ket-qua so-do-im-lang">Im lặng</span>
+                </div>
+                <p class="so-do-xuong">Có</p>
+                <div class="so-do-nhanh">
+                  <div class="so-do-hop so-do-hoi"><strong>Tin có gắn tên trợ lý (@) hoặc bấm Trả lời vào tin của trợ lý?</strong></div>
+                  <span class="so-do-re">Không</span>
+                  <span class="so-do-ket-qua so-do-im-lang">Im lặng</span>
+                </div>
+                <p class="so-do-xuong">Có</p>
+                <div class="so-do-nhanh">
+                  <div class="so-do-hop so-do-hoi"><strong>Người hỏi được phép hỏi trong nhóm?</strong></div>
+                  <span class="so-do-re">Không</span>
+                  <span class="so-do-ket-qua so-do-im-lang">Im lặng</span>
+                </div>
+                <p class="so-do-xuong">Có</p>
+                <span class="so-do-ket-qua so-do-tra-loi">Trả lời</span>
+              </div>
+              <p class="so-do-ghi-chu">Hai lúc trợ lý im lặng với mọi người: chưa có nick quản lý thì trợ lý chỉ nhận tin <code>/id</code>; trợ lý đang tắt bằng <code>/tat</code> thì không trả lời ai cho tới khi nick quản lý nhắn <code>/bat</code>.</p>
+              <ul class="so-do-chu-giai">
+                <li><i></i>Câu trợ lý tự kiểm</li>
+                <li><i class="so-do-tra-loi"></i>Trợ lý trả lời</li>
+                <li><i class="so-do-im-lang"></i>Trợ lý im lặng</li>
+              </ul>
+            </div>
+            <figcaption class="so-do-chu-thich">Thêm nick trợ lý vào nhóm chưa đủ: nhóm phải được bật trả lời thì trợ lý mới trả lời trong nhóm đó. Trợ lý im lặng là đúng thiết kế, để người lạ không dùng được trợ lý.</figcaption>
+          </figure>
 
           <h3>Vì sao phải làm hai bước</h3>
           <p>Đây là chỗ dễ nhầm nhất. Thêm nick trợ lý vào nhóm <strong>chưa</strong> làm trợ lý trả lời trong nhóm đó.</p>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tự cài bot Zalo trả lời bằng AI trên máy Windows: một câu lệnh để cài, một file GỐC để dựng bộ não.">
   <title>Bài 1 · Cài đặt · Bot Zalo PC</title>
-  <link rel="stylesheet" href="../assets/style.css?v=pc51-1">
+  <link rel="stylesheet" href="../assets/style.css?v=pc53-sodo">
   <script src="../assets/app.js?v=pc51-1" defer></script>
 </head>
 <body>
@@ -32,6 +32,56 @@
           <h1>Bài 1 · Cài đặt trong một câu lệnh</h1>
           <p>Bài này cài bot lên máy tính của bạn và nối bot với một nick Zalo. Bot là chương trình chạy trên máy, tự đọc tin nhắn Zalo gửi tới nick đó và gửi câu trả lời. Nick Zalo bot dùng để nói chuyện gọi là <strong>nick trợ lý</strong>.</p>
           <p>Bạn chỉ gửi một câu lệnh cho AI chạy trên máy. AI tự làm phần kỹ thuật. Có 5 việc AI không làm thay được, vì chúng cần tài khoản hoặc điện thoại của bạn: chọn chỗ cài, chọn và đăng nhập AI soạn câu trả lời, quét mã QR, nhắn <code>/id</code>, cho biết tên nick trợ lý. Tới mỗi việc, AI dừng lại, nói rõ bạn cần làm gì và thế nào là xong.</p>
+
+          <figure class="so-do" id="so-do-tin-nhan">
+            <div class="so-do-ve" role="img" aria-label="Sơ đồ tin nhắn đi qua những đâu: khách nhắn Zalo tới nick trợ lý, chương trình bot trên máy tính của bạn nhận tin, chuyển qua cầu nối tới AI bạn chọn; bot hoặc cầu nối đọc bộ não rồi gửi kèm câu hỏi cho AI; AI soạn câu trả lời, câu trả lời đi ngược lại qua cầu nối, chương trình bot, nick trợ lý tới khách.">
+              <div class="so-do-luong">
+                <p class="so-do-tieu-de">Đi <span>(tin nhắn của khách tới AI)</span></p>
+                <div class="so-do-day">
+                  <div class="so-do-hop so-do-vung-zalo"><strong>Khách nhắn tin</strong><span class="so-do-hop-nho">trên Zalo</span></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-zalo"><strong>Nick trợ lý</strong><span class="so-do-hop-nho">nhận tin trên Zalo</span></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-ban"><strong>Chương trình bot</strong><span class="so-do-hop-nho">chạy trên máy tính của bạn</span></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-ban"><strong>Cầu nối</strong><span class="so-do-hop-nho">chạy trên máy tính của bạn</span></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop"><strong>AI soạn câu trả lời</strong><span class="so-do-hop-nho">Claude, ChatGPT...</span></div>
+                </div>
+                <div class="so-do-day">
+                  <div class="so-do-hop so-do-o-trong"></div>
+                  <span class="so-do-mui-ten so-do-o-trong" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-o-trong"></div>
+                  <span class="so-do-mui-ten so-do-o-trong" aria-hidden="true"></span>
+                  <div class="so-do-cot-noi" style="flex:2 1 42px">
+                    <span class="so-do-mui-ten-len">đọc</span>
+                    <div class="so-do-hop so-do-vung-nao"><strong>Bộ não</strong><span class="so-do-hop-nho">bot đọc khi chat riêng, cầu nối đọc khi trả lời trong nhóm, rồi gửi kèm câu hỏi cho AI</span></div>
+                  </div>
+                  <span class="so-do-mui-ten so-do-o-trong" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-o-trong"></div>
+                </div>
+              </div>
+              <div class="so-do-luong">
+                <p class="so-do-tieu-de">Về <span>(AI gửi câu trả lời về cầu nối)</span></p>
+                <div class="so-do-day">
+                  <div class="so-do-hop so-do-vung-ban"><strong>Cầu nối</strong></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-ban"><strong>Chương trình bot</strong></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-zalo"><strong>Nick trợ lý</strong></div>
+                  <span class="so-do-mui-ten" aria-hidden="true"></span>
+                  <div class="so-do-hop so-do-vung-zalo"><strong>Khách nhận câu trả lời</strong></div>
+                </div>
+              </div>
+              <ul class="so-do-chu-giai">
+                <li><i class="so-do-vung-zalo"></i>Zalo</li>
+                <li><i class="so-do-vung-ban"></i>Chạy trên máy tính của bạn</li>
+                <li><i class="so-do-vung-nao"></i>Bộ não, nằm trên máy tính của bạn</li>
+                <li><i></i>Dịch vụ AI bạn chọn</li>
+              </ul>
+            </div>
+            <figcaption class="so-do-chu-thich">Sơ đồ cho thấy bốn điều. Chương trình bot và cầu nối chạy trên máy tính của bạn, nên máy phải bật và đã đăng nhập Windows thì trợ lý mới trả lời. AI được gọi từ máy tính đó, nên bản dòng lệnh của AI phải đăng nhập trên máy. AI không tự đọc tệp: bot hoặc cầu nối đọc bộ não rồi gửi kèm câu hỏi cho AI. Tin nhắn chỉ đi qua Zalo và dịch vụ AI bạn chọn, không qua máy chủ trung gian nào khác.</figcaption>
+          </figure>
 
           <h3 id="chuan-bi">Chuẩn bị</h3>
           <div class="table"><table>
