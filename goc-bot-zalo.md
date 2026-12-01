@@ -6,13 +6,13 @@
 
 File này cài những điều cơ bản cho trợ lý Chatbot trên Zalo của bạn: trợ lý là ai, đại diện cho ai, làm việc với những ai, xưng hô ra sao, và xử lý thế nào khi không trả lời được. Đây là bộ não riêng của trợ lý, chỉ chứa những gì trợ lý được phép nói ra.
 
-Thường bạn không cần gửi file này: cài bot xong, AI tự chạy tiếp file này trong cùng cuộc trò chuyện. Chỉ khi muốn cài lại cách nói chuyện, mở AI ở đâu cũng được rồi gửi:
+Thường bạn không cần gửi file này: cài bot xong, AI tự chạy tiếp file này trong cùng cuộc trò chuyện. Chỉ gửi lệnh dưới đây khi muốn xem lại, sửa một câu hoặc cài lại cách nói chuyện. Trợ lý đã cài rồi thì AI hỏi bạn trước, không tự hỏi lại 5 câu. Mở AI ở đâu cũng được rồi gửi:
 
 ```text
 Đọc https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md rồi cài bộ não cho trợ lý Zalo của tôi.
 ```
 
-AI sẽ hỏi bạn 5 câu. Giọng nói, độ dài tin nhắn, bảng giá, quy định và điều cấm cài sau, khi nạp thông tin cho trợ lý.
+Lần đầu cài, AI sẽ hỏi bạn 5 câu. Giọng nói, độ dài tin nhắn, bảng giá, quy định và điều cấm cài sau, khi nạp thông tin cho trợ lý.
 
 ---
 
@@ -31,6 +31,15 @@ Mục Danh tính bên dưới còn dấu `<??>` nghĩa là chưa cài đặt. B�
 5. Vẫn không thấy: báo "Máy này chưa cài bot Zalo. Anh/chị cài bot trước theo https://sontyphu.github.io/bot-zalo-pc/cai-dat/" rồi dừng.
 
 Thư mục bot khác thư mục đang mở thì ghi tệp vào thư mục bot; AI hỏi quyền ghi ra ngoài thì nhờ chủ trợ lý bấm đồng ý.
+
+**Đã cài rồi thì hỏi trước, không ghi đè.** Trước khi lưu file này, xem thư mục bot đã có `AGENTS.md` chưa. Có rồi và mục Danh tính trong đó không còn dấu `<??>` thì trợ lý đã được cài: không ghi đè tệp đó. Đọc mục Danh tính, tóm tắt cho chủ trợ lý các dòng đang có: trợ lý là ai, làm việc với ai, xưng hô, khi không có câu trả lời, lúc cần người thật và cách liên hệ. Rồi hỏi đúng một câu:
+
+"Trợ lý đã được cài cách nói chuyện như trên. Anh/chị muốn:
+1. Giữ nguyên, không hỏi lại (đề xuất)
+2. Cài lại cả 5 câu
+3. Chỉ sửa một câu (cho tôi biết câu nào)"
+
+Chọn 1: dừng, không ghi gì. Chọn 3: chỉ hỏi câu đó theo đúng lời hỏi bên dưới, sửa đúng dòng tương ứng trong mục Danh tính của `AGENTS.md` đang có, giữ nguyên mọi phần khác. Rồi mở lại trợ lý như bước 10 và nhắc nhắn thử như bước 11. Chọn 2: hỏi đủ 5 câu và làm theo "Sau khi đủ 5 câu", giữ thông tin đã nạp như bước 3 ở đó.
 
 Gặp bản cài cũ có thư mục `bot` và `bo-nao` ở cùng cấp thì chuyển sang cấu trúc mới trước: chuyển `bot`, `cau-noi`, `tien-do.md`, `kiem-tra.md` vào `.he-thong`, chuyển mọi thứ trong `bo-nao` ra thư mục bot rồi xoá `bo-nao` trống, sửa `workspace` và `executable` trong `.he-thong/bot/codex-project.json` theo đường dẫn mới, thêm dòng vào sổ chỗ cài. Hỏi chủ trợ lý trước khi chuyển, và dừng bot đang chạy.
 

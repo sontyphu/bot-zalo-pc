@@ -32,9 +32,7 @@
           <h1>Bài 2 · Cài trợ lý bằng file GỐC</h1>
           <p>Bài này cài những điều cơ bản cho trợ lý Chatbot: trợ lý là ai, đại diện cho ai, làm việc với những ai, xưng hô ra sao, và xử lý thế nào khi không trả lời được hoặc cần người thật.</p>
           <p>Thư mục <code>bot-zalo</code> là bộ não riêng của trợ lý, <strong>không phải bộ não thứ 2 của bạn</strong>. Bộ não thứ 2 phục vụ riêng bạn. Trợ lý Chatbot trả lời người khác thay bạn, nên chỉ được biết những gì được phép nói ra. Hai bộ não để ở hai thư mục riêng, không lồng vào nhau.</p>
-          <p>AI tự làm bài này ngay sau Bài 1, trong cùng cuộc trò chuyện: tải file GỐC, lưu thành <code>AGENTS.md</code> (tệp luật duy nhất của bộ não) trong thư mục bot, rồi hỏi bạn 5 câu. Chỉ gửi câu dưới đây khi muốn cài lại cách nói chuyện, hoặc lần trước bỏ dở. AI tự tìm thư mục bot theo sổ chỗ cài.</p>
-          <pre><code id="lenh-2">Đọc https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md rồi cài bộ não cho trợ lý Zalo của tôi.</code></pre>
-          <button type="button" data-copy="lenh-2">Sao chép</button>
+          <p>AI tự làm bài này ngay sau Bài 1, trong cùng cuộc trò chuyện: tải file GỐC, lưu thành <code>AGENTS.md</code> (tệp luật duy nhất của bộ não) trong thư mục bot, rồi hỏi bạn 5 câu. Bạn không cần gửi câu lệnh nào ở bài này.</p>
 
           <h3 id="cau-hoi">Năm câu AI sẽ hỏi</h3>
           <p>AI hỏi từng câu. Mỗi câu có sẵn lựa chọn đánh số, bạn chỉ cần chọn số hoặc trả lời theo ý mình. Câu sau dùng câu trả lời trước để đưa gợi ý sát hơn.</p>
@@ -72,6 +70,11 @@
           </ul>
           <p>Trợ lý chỉ được đọc các tệp chữ trong <code>bot-zalo</code>, không sửa được gì, không đọc thư mục nào khác trên máy. Trợ lý cũng không tự chuyển tin cho ai, không tạo đơn, không đặt lịch: những việc đó trợ lý hướng dẫn người nhắn liên hệ người phụ trách.</p>
           <p><code>AGENTS.md</code> có sẵn 12 tình huống trợ lý tự xử lý: người nhắn chào lần đầu, hỏi thông tin có sẵn, không đáp ứng được đúng điều được hỏi, hỏi thông tin chưa có, muốn mua hoặc đặt lịch, phàn nàn, nhắn ngoài giờ, chủ đề ngoài phạm vi, yêu cầu làm trái luật, gửi ảnh hoặc tệp, trả lời trong nhóm, hỏi về một người cụ thể.</p>
+          <h3 id="cai-lai">Cài lại cách nói chuyện</h3>
+          <p>Chỉ gửi câu dưới đây khi muốn xem lại, sửa một câu hoặc cài lại cách nói chuyện, hoặc lần trước bỏ dở. AI tự tìm thư mục bot, đọc phần đã cài, rồi hỏi bạn muốn giữ nguyên, sửa một câu hay cài lại cả 5 câu. Thông tin đã nạp ở Bài 3 được giữ nguyên.</p>
+          <pre><code id="lenh-2">Đọc https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md rồi cài bộ não cho trợ lý Zalo của tôi.</code></pre>
+          <button type="button" data-copy="lenh-2">Sao chép</button>
+
           <p class="callout">Xong Bài 2 khi bạn nhắn thử một câu cho trợ lý và nhận lại đúng câu chào, đúng xưng hô bạn đã chọn.</p>
         </section>
 
