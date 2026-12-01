@@ -46,10 +46,17 @@
 
           <h3 id="chat-nhom">Chat trong nhóm</h3>
           <ol>
-            <li>Thêm nick bot vào nhóm Zalo bằng điện thoại. Bot không tự vào nhóm.</li>
-            <li>Từ nick quản lý, nhắn riêng cho bot: <code>/themnhom Tên nhóm</code>. Bot báo đã nối là xong.</li>
-            <li>Trong nhóm, gõ @ rồi chọn đúng nick bot, kèm câu hỏi. Hoặc bấm Trả lời dưới một tin của bot. Bot trả lời ngay dưới tin hỏi.</li>
+            <li>Thêm nick trợ lý vào nhóm Zalo bằng điện thoại. Trợ lý không tự vào nhóm.</li>
+            <li>Mở AI ở thư mục bot (lối tắt Bot Zalo trên màn hình) và gửi câu dưới đây, thay tên nhóm đúng như trên Zalo. AI ghi nhóm vào cài đặt và mở lại trợ lý. Mỗi nhóm làm một lần.
+              <pre><code id="lenh-4c">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục C. Đưa trợ lý vào nhóm Zalo [tên nhóm đúng như trên Zalo]. Hỏi tôi ai được hỏi trợ lý trong nhóm và có cần trợ lý đọc tệp gửi trong nhóm không.</code></pre>
+              <button type="button" data-copy="lenh-4c">Sao chép</button>
+            </li>
+            <li>Trong nhóm, gõ @ rồi chọn đúng nick trợ lý, kèm câu hỏi. Hoặc bấm Trả lời dưới một tin của trợ lý. Trợ lý trả lời ngay dưới tin hỏi.</li>
           </ol>
+          <p>Trong nhóm, trợ lý trả lời dựa trên thông tin trong bộ não, giống chat riêng. Muốn trợ lý trong nhóm chỉ dựa trên tin nhắn trong nhóm và tệp được gửi vào nhóm, gửi AI:</p>
+          <pre><code id="lenh-4d">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục C. Tắt trả lời nhóm theo bộ não.</code></pre>
+          <button type="button" data-copy="lenh-4d">Sao chép</button>
+          <p>Muốn bật lại, gửi câu tương tự với chữ "Bật" thay cho chữ "Tắt".</p>
           <p>Lệnh quản lý nhóm, nhắn riêng cho bot từ nick quản lý:</p>
           <div class="table"><table>
             <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
@@ -61,9 +68,6 @@
               <tr><td><code>/dongthanhvien Tên nhóm</code></td><td>Trở lại chỉ người được cấp quyền mới hỏi được</td></tr>
             </tbody>
           </table></div>
-          <p>Muốn chỉ vài người trong nhóm hỏi được, hoặc muốn bot đọc tệp gửi trong nhóm, gửi AI:</p>
-          <pre><code id="lenh-4c">Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục C. Cài nhóm [tên nhóm] cho bot: chỉ [tên những người] được hỏi. Hỏi tôi có cần bot đọc tệp trong nhóm không.</code></pre>
-          <button type="button" data-copy="lenh-4c">Sao chép</button>
           <p class="callout">Xong Bài 4 khi trợ lý trả lời đúng trong chat riêng của một người được cấp quyền, và trả lời đúng khi được @ trong một nhóm thử.</p>
         </section>
 
