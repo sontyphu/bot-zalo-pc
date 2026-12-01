@@ -186,3 +186,38 @@ html{scroll-behavior:auto}[hidden]{display:none!important}.page{padding-bottom:3
 .so-do-chieu-ve{margin:14px 0 0;font-size:15px;color:var(--so-do-chu-phu)}
 .so-do-chieu-ve::before{content:"\2190  ";color:var(--so-do-mui-ten);font-weight:700}
 @media (max-width:700px){.so-do-chieu-ve::before{content:"\2191  "}}
+
+/* ===== So do luong tin nhan (Bai 1, id so-do-tin-nhan): SVG hai ban =====
+   so-do-luong-rong hien o man rong, so-do-luong-hep (doc) hien o man hep <=700px.
+   Chieu hoi mau xanh duong (sdl-hoi), chieu tra loi mau xanh la (sdl-tra), so buoc tron sdl-so. */
+.so-do-luong-svg{display:block;width:100%;height:auto;margin:0 auto}
+.so-do-luong-rong{max-width:760px}
+.so-do-luong-hep{display:none;max-width:340px}
+.so-do-luong-svg .sdl-hop{fill:var(--so-do-nen);stroke:var(--so-do-vien);stroke-width:2}
+.so-do-luong-svg .sdl-zalo{fill:var(--so-do-zalo-nen);stroke:var(--so-do-zalo-vien)}
+.so-do-luong-svg .sdl-nao{fill:var(--so-do-nao-nen);stroke:var(--so-do-nao-vien)}
+.so-do-luong-svg text{text-anchor:middle;font-family:system-ui,sans-serif}
+.so-do-luong-svg .sdl-ten{font-size:18px;font-weight:750;fill:var(--so-do-chu)}
+.so-do-luong-svg .sdl-phu{font-size:15px;fill:var(--so-do-chu-phu)}
+.so-do-luong-hep .sdl-ten{font-size:17px}
+.so-do-luong-svg .sdl-hoi,.so-do-luong-svg .sdl-tra{fill:none;stroke-width:3;stroke-linecap:round}
+.so-do-luong-svg .sdl-hoi{stroke:var(--so-do-zalo-vien)}
+.so-do-luong-svg .sdl-tra{stroke:var(--so-do-tra-loi-vien)}
+.so-do-luong-svg .sdl-dau-hoi{fill:var(--so-do-zalo-vien)}
+.so-do-luong-svg .sdl-dau-tra{fill:var(--so-do-tra-loi-vien)}
+.so-do-luong-svg .sdl-so text{font-size:15px;font-weight:800;fill:#fff}
+.so-do-luong-svg .sdl-so-hoi circle{fill:var(--so-do-zalo-vien)}
+.so-do-luong-svg .sdl-so-tra circle{fill:var(--so-do-tra-loi-vien)}
+.so-do-chu-giai i.sdl-chu-giai-hoi,.so-do-chu-giai i.sdl-chu-giai-tra{height:0;border:0;border-top:3px solid;border-radius:2px;background:none}
+.so-do-chu-giai i.sdl-chu-giai-hoi{border-color:var(--so-do-zalo-vien)}
+.so-do-chu-giai i.sdl-chu-giai-tra{border-color:var(--so-do-tra-loi-vien)}
+.sdl-buoc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--so-do-chu)}
+.sdl-buoc li{display:flex;align-items:flex-start;gap:10px;line-height:1.55}
+.sdl-buoc span{flex:0 0 24px;height:24px;margin-top:1px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+.sdl-buoc .sdl-so-hoi{background:var(--so-do-zalo-vien)}
+.sdl-buoc .sdl-so-tra{background:var(--so-do-tra-loi-vien)}
+@media (max-width:700px){
+  .so-do-luong-rong{display:none}
+  .so-do-luong-hep{display:block}
+  #so-do-tin-nhan .so-do-chu-giai{flex-direction:row}
+}

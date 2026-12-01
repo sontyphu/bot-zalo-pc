@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tự cài bot Zalo trả lời bằng AI trên máy Windows: một câu lệnh để cài, một file GỐC để dựng bộ não.">
   <title>Bot Zalo PC · Khái niệm</title>
-  <link rel="stylesheet" href="assets/style.css?v=pc55-khainiem">
+  <link rel="stylesheet" href="assets/style.css?v=pc56-luong">
   <script src="assets/app.js?v=pc55-khainiem" defer></script>
 </head>
 <body>
@@ -43,24 +43,69 @@
           </ul>
 
           <figure class="so-do" id="so-do-tin-nhan">
-            <div class="so-do-ve" role="img" aria-label="Sơ đồ tin nhắn đi qua những đâu: khách hàng nhắn tin tới Zalo Bot, trợ lý tìm thông tin trong bộ não, AI soạn câu trả lời, câu trả lời đi ngược lại từ AI qua Zalo Bot tới khách hàng.">
-              <div class="so-do-day">
-                <div class="so-do-hop so-do-vung-zalo"><strong>Khách hàng</strong><span class="so-do-hop-nho">nhắn tin trên Zalo</span></div>
-                <span class="so-do-mui-ten" aria-hidden="true"></span>
-                <div class="so-do-hop so-do-vung-zalo"><strong>Zalo Bot</strong><span class="so-do-hop-nho">tài khoản Zalo phụ nhận tin</span></div>
-                <span class="so-do-mui-ten" aria-hidden="true"></span>
-                <div class="so-do-hop so-do-vung-nao"><strong>Bộ não</strong><span class="so-do-hop-nho">thông tin bạn nạp: giới thiệu, giá, quy định</span></div>
-                <span class="so-do-mui-ten" aria-hidden="true"></span>
-                <div class="so-do-hop"><strong>AI</strong><span class="so-do-hop-nho">soạn câu trả lời, ví dụ Claude, ChatGPT</span></div>
-              </div>
-              <p class="so-do-chieu-ve">Câu trả lời đi ngược lại, từ AI qua Zalo Bot tới khách hàng.</p>
+            <div class="so-do-ve" role="img" aria-label="Sơ đồ luồng tin nhắn 4 bước: 1, khách hàng nhắn câu hỏi vào Zalo Bot; 2, trợ lý lấy thông tin liên quan trong bộ não; 3, câu hỏi cùng thông tin đó được gửi cho AI soạn câu trả lời; 4, câu trả lời quay về Zalo Bot rồi tới khách hàng.">
+              <svg class="so-do-luong-svg so-do-luong-rong" viewBox="0 30 760 296" aria-hidden="true" focusable="false">
+                <defs>
+                  <marker id="lr-hoi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="sdl-dau-hoi" d="M0,0 L10,5 L0,10 z"/></marker>
+                  <marker id="lr-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="sdl-dau-tra" d="M0,0 L10,5 L0,10 z"/></marker>
+                </defs>
+                <path class="sdl-tra" d="M650,110 C650,40 400,40 400,104" marker-end="url(#lr-tra)"/>
+                <path class="sdl-tra" d="M360,110 C360,40 110,40 110,104" marker-end="url(#lr-tra)"/>
+                <path class="sdl-hoi" d="M182,150 L289,150" marker-end="url(#lr-hoi)"/>
+                <path class="sdl-hoi" d="M467,150 L574,150" marker-end="url(#lr-hoi)"/>
+                <path class="sdl-hoi" d="M522,248 L522,158" marker-end="url(#lr-hoi)"/>
+                <rect class="sdl-hop sdl-zalo" x="10" y="110" width="170" height="80" rx="12"/>
+                <text class="sdl-ten" x="95" y="144">Khách hàng</text><text class="sdl-phu" x="95" y="170">nhắn tin trên Zalo</text>
+                <rect class="sdl-hop sdl-zalo" x="295" y="110" width="170" height="80" rx="12"/>
+                <text class="sdl-ten" x="380" y="144">Zalo Bot</text><text class="sdl-phu" x="380" y="170">tài khoản Zalo phụ</text>
+                <rect class="sdl-hop" x="580" y="110" width="170" height="80" rx="12"/>
+                <text class="sdl-ten" x="665" y="144">AI</text><text class="sdl-phu" x="665" y="170">soạn câu trả lời</text>
+                <rect class="sdl-hop sdl-nao" x="437" y="250" width="170" height="70" rx="12"/>
+                <text class="sdl-ten" x="522" y="280">Bộ não</text><text class="sdl-phu" x="522" y="305">thông tin bạn nạp</text>
+                <g class="sdl-so sdl-so-hoi"><circle cx="237" cy="128" r="13"/><text x="237" y="133">1</text></g>
+                <g class="sdl-so sdl-so-hoi"><circle cx="546" cy="206" r="13"/><text x="546" y="211">2</text></g>
+                <g class="sdl-so sdl-so-hoi"><circle cx="550" cy="128" r="13"/><text x="550" y="133">3</text></g>
+                <g class="sdl-so sdl-so-tra"><circle cx="525" cy="57" r="13"/><text x="525" y="62">4</text></g>
+                <g class="sdl-so sdl-so-tra"><circle cx="235" cy="57" r="13"/><text x="235" y="62">4</text></g>
+              </svg>
+              <svg class="so-do-luong-svg so-do-luong-hep" viewBox="0 0 280 430" aria-hidden="true" focusable="false">
+                <defs>
+                  <marker id="lh-hoi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="sdl-dau-hoi" d="M0,0 L10,5 L0,10 z"/></marker>
+                  <marker id="lh-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="sdl-dau-tra" d="M0,0 L10,5 L0,10 z"/></marker>
+                </defs>
+                <path class="sdl-tra" d="M198,392 C268,392 268,200 204,200" marker-end="url(#lh-tra)"/>
+                <path class="sdl-tra" d="M198,178 C268,178 268,40 204,40" marker-end="url(#lh-tra)"/>
+                <path class="sdl-hoi" d="M103,72 L103,150" marker-end="url(#lh-hoi)"/>
+                <path class="sdl-hoi" d="M160,222 L160,350" marker-end="url(#lh-hoi)"/>
+                <path class="sdl-hoi" d="M122,291 L154,291" marker-end="url(#lh-hoi)"/>
+                <rect class="sdl-hop sdl-zalo" x="8" y="6" width="190" height="66" rx="11"/>
+                <text class="sdl-ten" x="103" y="34">Khách hàng</text><text class="sdl-phu" x="103" y="58">nhắn tin trên Zalo</text>
+                <rect class="sdl-hop sdl-zalo" x="8" y="156" width="190" height="66" rx="11"/>
+                <text class="sdl-ten" x="103" y="184">Zalo Bot</text><text class="sdl-phu" x="103" y="208">tài khoản Zalo phụ</text>
+                <rect class="sdl-hop sdl-nao" x="6" y="256" width="116" height="70" rx="11"/>
+                <text class="sdl-ten" x="64" y="280">Bộ não</text><text class="sdl-phu" x="64" y="299">thông tin</text><text class="sdl-phu" x="64" y="317">bạn nạp</text>
+                <rect class="sdl-hop" x="8" y="356" width="190" height="66" rx="11"/>
+                <text class="sdl-ten" x="103" y="384">AI</text><text class="sdl-phu" x="103" y="408">soạn câu trả lời</text>
+                <g class="sdl-so sdl-so-hoi"><circle cx="80" cy="112" r="12"/><text x="80" y="117">1</text></g>
+                <g class="sdl-so sdl-so-hoi"><circle cx="139" cy="270" r="11"/><text x="139" y="275">2</text></g>
+                <g class="sdl-so sdl-so-hoi"><circle cx="184" cy="250" r="12"/><text x="184" y="255">3</text></g>
+                <g class="sdl-so sdl-so-tra"><circle cx="250" cy="296" r="12"/><text x="250" y="301">4</text></g>
+                <g class="sdl-so sdl-so-tra"><circle cx="250" cy="110" r="12"/><text x="250" y="115">4</text></g>
+              </svg>
               <ul class="so-do-chu-giai">
-                <li><i class="so-do-vung-zalo"></i>Trên Zalo</li>
-                <li><i class="so-do-vung-nao"></i>Bộ não</li>
-                <li><i></i>AI bạn chọn</li>
+                <li><i class="sdl-chu-giai-hoi"></i>Chiều hỏi</li>
+                <li><i class="sdl-chu-giai-tra"></i>Chiều trả lời</li>
+                <li><i class="so-do-vung-nao"></i>Bộ não, nằm trên máy tính của bạn</li>
               </ul>
             </div>
-            <figcaption class="so-do-chu-thich">Khách nhắn vào Zalo Bot. Trợ lý tìm thông tin liên quan trong bộ não. AI soạn câu trả lời từ thông tin đó, rồi Zalo Bot gửi lại cho khách.</figcaption>
+            <figcaption class="so-do-chu-thich">
+              <ol class="sdl-buoc">
+                <li><span class="sdl-so-hoi">1</span>Khách hàng nhắn câu hỏi vào Zalo Bot.</li>
+                <li><span class="sdl-so-hoi">2</span>Trợ lý lấy thông tin liên quan trong Bộ não.</li>
+                <li><span class="sdl-so-hoi">3</span>Câu hỏi cùng thông tin đó được gửi cho AI, AI soạn câu trả lời.</li>
+                <li><span class="sdl-so-tra">4</span>Câu trả lời quay về Zalo Bot và được gửi lại cho Khách hàng.</li>
+              </ol>
+            </figcaption>
           </figure>
         </section>
 
