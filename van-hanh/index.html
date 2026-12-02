@@ -35,7 +35,7 @@
           <p>Mọi câu lệnh trong bài này gửi cho AI trên máy đang chạy bot.</p>
 
           <h3 id="tu-mo">Quản lý chức năng tự chạy cùng máy tính</h3>
-          <p><strong>Để làm gì.</strong> Chức năng này cho bot tự chạy mỗi khi bạn bật máy và đăng nhập Windows, nên bạn không phải nhờ AI mở bot mỗi ngày. Chức năng đã được bật sẵn từ lúc cài.</p>
+          <p>Chức năng này cho bot tự chạy mỗi khi bạn bật máy và đăng nhập Windows, nên bạn không phải nhờ AI mở bot mỗi ngày. Chức năng đã được bật sẵn từ lúc cài.</p>
           <p><strong>Phân biệt với lệnh <code>/tat</code> trên Zalo.</strong></p>
           <div class="table"><table>
             <thead><tr><th>Việc</th><th>Kết quả</th></tr></thead>
@@ -44,7 +44,7 @@
               <tr><td>Tắt chức năng tự chạy</td><td>Lần sau bật máy, bot không tự chạy nữa. Bot đang chạy lúc này vẫn chạy cho tới khi tắt máy hoặc đóng cửa sổ bot.</td></tr>
             </tbody>
           </table></div>
-          <p><strong>Khi nào nên tắt.</strong> Khi bạn chuyển trợ lý sang máy khác, hoặc không muốn máy này chạy trợ lý nữa. Lý do: máy cũ còn tự chạy thì mỗi lần bật máy, hai máy tranh nhau một Zalo Bot. Chỉ muốn trợ lý tạm im vài giờ thì dùng <code>/tat</code>, không cần tắt chức năng tự chạy.</p>
+          <p>Nên tắt chức năng này khi bạn chuyển trợ lý sang máy khác, hoặc không muốn máy này chạy trợ lý nữa. Lý do: máy cũ còn tự chạy thì mỗi lần bật máy, hai máy tranh nhau một Zalo Bot. Chỉ muốn trợ lý tạm im vài giờ thì dùng <code>/tat</code>, không cần tắt chức năng tự chạy.</p>
           <p><strong>Điều kiện để bot tự chạy và trả lời được:</strong></p>
           <ul>
             <li><strong>Đã đăng nhập Windows.</strong> Windows chỉ mở các chương trình tự chạy sau khi bạn đăng nhập. Máy bật mà còn ở màn hình đăng nhập thì bot chưa chạy.</li>
@@ -67,20 +67,20 @@
             <pre><code id="lenh-5i">Bật lại chức năng tự chạy cùng máy tính của trợ lý Zalo của tôi. Trợ lý chưa chạy thì mở luôn, phiên Zalo hết hạn thì mở mã QR để tôi quét bằng Zalo Bot. Báo tôi khi đã bật. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).</code></pre>
             <button type="button" data-copy="lenh-5i">Sao chép</button>
           </div>
-          <p><strong>Xong khi.</strong> AI báo đúng trạng thái bạn muốn: "đang bật" hoặc "đã tắt". Sau khi bật lại, lần sau bạn bật máy và đăng nhập Windows, nhắn thử từ Zalo Quản Lý thì trợ lý trả lời mà không ai phải mở bot.</p>
+          <p>Việc bật hay tắt hoàn tất khi AI báo đúng trạng thái bạn muốn: "đang bật" hoặc "đã tắt". Sau khi bật lại, lần sau bạn bật máy và đăng nhập Windows, nhắn thử từ Zalo Quản Lý thì trợ lý trả lời mà không ai phải mở bot.</p>
 
           <h3 id="sao-luu">Sao lưu bộ não lên GitHub</h3>
-          <p><strong>Để làm gì.</strong> Bộ não là các trang thông tin bạn đã nạp. Máy hỏng hay mất thì bộ não mất theo. Đưa bộ não lên GitHub để luôn còn một bản ở ngoài máy, và sang máy mới lấy về được. GitHub là trang web lưu trữ tệp chữ, có lưu lại từng lần sửa.</p>
-          <p><strong>Cần có.</strong> Một tài khoản GitHub. Chưa có thì tạo miễn phí ở github.com. Kho lưu bộ não để chế độ <strong>Private</strong>, tức chỉ bạn xem được, vì bộ não có thông tin riêng của đơn vị.</p>
+          <p>Bộ não là các trang thông tin bạn đã nạp. Máy hỏng hay mất thì bộ não mất theo. Đưa bộ não lên GitHub để luôn còn một bản ở ngoài máy, và sang máy mới lấy về được. GitHub là trang web lưu trữ tệp chữ, có lưu lại từng lần sửa.</p>
+          <p>Bạn cần một tài khoản GitHub. Chưa có thì tạo miễn phí ở github.com. Kho lưu bộ não để chế độ <strong>Private</strong>, tức chỉ bạn xem được, vì bộ não có thông tin riêng của đơn vị.</p>
           <p><strong>Chỉ đưa bộ não lên.</strong> Thư mục <code>.he-thong</code> chứa tin nhắn của khách và phiên đăng nhập Zalo, không đưa lên. Tệp <code>.gitignore</code> AI tạo lúc cài đã chặn sẵn thư mục này, và AI kiểm lại trước khi đưa lên.</p>
-          <p><strong>Bạn làm.</strong> Gửi AI:</p>
+          <p>Gửi AI câu dưới đây:</p>
           <div class="khung khung-lenh" data-nhan="Gửi AI">
             <pre><code id="lenh-5">Sao lưu bộ não của trợ lý Zalo lên GitHub, vào một kho để chế độ Private. Máy chưa đăng nhập GitHub thì mở trang đăng nhập và gửi tôi mã để nhập. Chỉ đưa các trang thông tin lên, không đưa phần chương trình và tin nhắn. Xong thì báo tôi tên kho. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).</code></pre>
             <button type="button" data-copy="lenh-5">Sao chép</button>
           </div>
-          <p><strong>Bạn thấy.</strong> Máy chưa đăng nhập GitHub thì AI mở trang đăng nhập GitHub trong trình duyệt và gửi bạn một mã 8 ký tự. Bạn đăng nhập GitHub, nhập mã vào trang, bấm xác nhận, rồi quay lại chat nhắn AI "đã đăng nhập". AI không được nhập mật khẩu thay bạn.</p>
+          <p>Máy chưa đăng nhập GitHub thì AI mở trang đăng nhập GitHub trong trình duyệt và gửi bạn một mã 8 ký tự. Bạn đăng nhập GitHub, nhập mã vào trang, bấm xác nhận, rồi quay lại chat nhắn AI "đã đăng nhập". AI không được nhập mật khẩu thay bạn.</p>
           <p>Sau đó AI tự tạo kho tên <code>bot-zalo-bo-nao</code> để Private và đưa bộ não lên.</p>
-          <p><strong>Xong khi.</strong> Mở github.com, vào kho <code>bot-zalo-bo-nao</code>: trang kho hiện chữ Private, có đủ các tệp <code>.md</code> và không có thư mục <code>.he-thong</code>.</p>
+          <p>Để kiểm, mở github.com, vào kho <code>bot-zalo-bo-nao</code>. Sao lưu thành công khi trang kho hiện chữ Private, có đủ các tệp <code>.md</code> và không có thư mục <code>.he-thong</code>.</p>
           <p><strong>Mỗi lần sửa bộ não xong</strong>, gửi AI câu dưới đây để GitHub có bản mới nhất. Không đẩy lên thì bản trên GitHub vẫn là bản cũ.</p>
           <div class="khung khung-lenh" data-nhan="Gửi AI">
             <pre><code id="lenh-5f">Đẩy bản mới của bộ não trợ lý Zalo lên GitHub. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).</code></pre>
@@ -88,25 +88,25 @@
           </div>
 
           <h3 id="sao-luu-du-lieu">Sao lưu dữ liệu bot</h3>
-          <p><strong>Để làm gì.</strong> Ngoài bộ não, bot còn giữ dữ liệu riêng: tin nhắn trong nhóm, lịch nhắc, sổ việc. Dữ liệu này có tin nhắn của người khác, nên không đưa lên GitHub. Thay vào đó, AI đóng thành một tệp sao lưu có mật khẩu, bạn tự cất.</p>
-          <p><strong>Bạn làm.</strong> Gửi AI. Muốn để tệp sao lưu ở chỗ khác thì ghi thêm đường dẫn vào câu.</p>
+          <p>Ngoài bộ não, bot còn giữ dữ liệu riêng: tin nhắn trong nhóm, lịch nhắc, sổ việc. Dữ liệu này có tin nhắn của người khác, nên không đưa lên GitHub. Thay vào đó, AI đóng thành một tệp sao lưu có mật khẩu, bạn tự cất.</p>
+          <p>Gửi AI câu dưới đây. Muốn để tệp sao lưu ở chỗ khác thì ghi thêm đường dẫn vào câu.</p>
           <div class="khung khung-lenh" data-nhan="Gửi AI">
             <pre><code id="lenh-5g">Sao lưu dữ liệu của trợ lý Zalo của tôi thành một tệp có khoá mật khẩu. Tạm dừng trợ lý trong lúc sao lưu, để tôi tự gõ mật khẩu ở cửa sổ trên máy, không hỏi mật khẩu trong chat. Xong thì báo tôi tệp sao lưu nằm ở đâu. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).</code></pre>
             <button type="button" data-copy="lenh-5g">Sao chép</button>
           </div>
-          <p><strong>Bạn thấy.</strong> AI dừng bot trong lúc sao lưu, nên trợ lý tạm ngừng trả lời. Lệnh sao lưu hỏi mật khẩu trên cửa sổ của máy, không hỏi trong chat.</p>
+          <p>AI dừng bot trong lúc sao lưu, nên trợ lý tạm ngừng trả lời. Lệnh sao lưu hỏi mật khẩu trên cửa sổ của máy, không hỏi trong chat.</p>
           <ul>
             <li><strong>Tự gõ mật khẩu</strong> vào cửa sổ đó. Không gõ mật khẩu vào chat với AI, vì nội dung chat có thể được lưu lại.</li>
             <li><strong>Ghi mật khẩu ở nơi riêng</strong>, tách khỏi tệp sao lưu. Tệp sao lưu khoá bằng mật khẩu này, khôi phục cần đúng mật khẩu.</li>
           </ul>
-          <p><strong>Xong khi.</strong> Có tệp đuôi <code>.backup</code>, ví dụ <code>D:\sao-luu\bot-zalo.backup</code>. Chép tệp này lên Google Drive hoặc USB, để máy hỏng vẫn còn. Sao lưu xong, nhắc AI mở lại bot rồi nhắn thử một câu từ Zalo Quản Lý:</p>
+          <p>Sao lưu thành công khi có tệp đuôi <code>.backup</code>, ví dụ <code>D:\sao-luu\bot-zalo.backup</code>. Chép tệp này lên Google Drive hoặc USB, để máy hỏng vẫn còn. Sao lưu xong, nhắc AI mở lại bot rồi nhắn thử một câu từ Zalo Quản Lý:</p>
           <div class="khung khung-lenh" data-nhan="Gửi AI">
             <pre><code id="lenh-5h">Mở lại trợ lý Zalo của tôi. Trợ lý đang chạy rồi thì báo tôi, không mở thêm. Phiên Zalo hết hạn thì mở mã QR để tôi quét bằng Zalo Bot, rồi báo tôi khi trợ lý đã nối Zalo. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).</code></pre>
             <button type="button" data-copy="lenh-5h">Sao chép</button>
           </div>
 
           <h3 id="chuyen-may">Chuyển sang máy khác</h3>
-          <p><strong>Để làm gì.</strong> Đưa trợ lý sang máy mới mà giữ nguyên bộ não và dữ liệu. Phiên đăng nhập Zalo được khoá theo tài khoản Windows của máy cũ, không chép sang được, nên máy mới phải quét QR lại.</p>
+          <p>Phần này giúp đưa trợ lý sang máy mới mà giữ nguyên bộ não và dữ liệu. Phiên đăng nhập Zalo được khoá theo tài khoản Windows của máy cũ, không chép sang được, nên máy mới phải quét QR lại.</p>
           <p><strong>Ở máy cũ.</strong></p>
           <ol>
             <li>Sao lưu bộ não lên GitHub và sao lưu dữ liệu bot, theo hai phần trên.</li>
@@ -118,14 +118,14 @@
             <pre><code id="lenh-5b">Tôi đang chuyển trợ lý Zalo sang máy này. Hướng dẫn cài nằm ở https://sontyphu.github.io/bot-zalo-pc/cai-dat.md, tải về rồi làm theo phần chuyển sang máy khác. Cài lại trợ lý, nhờ tôi đăng nhập và quét mã QR bằng Zalo Bot, lấy bộ não từ GitHub về, rồi khôi phục dữ liệu từ tệp sao lưu ở [chỗ để tệp sao lưu]. Không hỏi lại 5 câu cài bộ não, xong thì báo tôi nhắn thử.</code></pre>
             <button type="button" data-copy="lenh-5b">Sao chép</button>
           </div>
-          <p><strong>Bạn thấy và làm.</strong></p>
+          <p>Sau đó mọi việc diễn ra như sau:</p>
           <ol>
             <li>AI cài bot như Bài 1: bạn chọn chỗ cài, chọn và đăng nhập AI soạn câu trả lời, quét QR bằng điện thoại của Zalo Bot, và làm các việc khác AI nhờ. AI không hỏi lại 5 câu cách nói chuyện, vì bộ não lấy từ GitHub về đã có.</li>
             <li>AI nhờ bạn đăng nhập GitHub trên máy mới, như phần sao lưu bộ não, rồi lấy bộ não về.</li>
             <li>AI khôi phục dữ liệu: lần đầu chỉ cho xem trước những gì sẽ khôi phục, bạn đồng ý thì AI mới khôi phục thật. Cửa sổ của máy hỏi mật khẩu tệp sao lưu, bạn tự gõ.</li>
             <li>Nhóm nào bị tắt sau khôi phục thì nhắn riêng cho trợ lý từ Zalo Quản Lý <code>/batnhom Tên nhóm</code>. Chat riêng đang tắt thì nhắn <code>/bat</code>.</li>
           </ol>
-          <p><strong>Xong khi.</strong> Nhắn thử từ Zalo Quản Lý, trợ lý trên máy mới trả lời đúng theo bộ não cũ.</p>
+          <p>Chuyển máy thành công khi bạn nhắn thử từ Zalo Quản Lý và trợ lý trên máy mới trả lời đúng theo bộ não cũ.</p>
 
           <h3 id="nhieu-may">Nhiều trợ lý, nhiều Zalo Bot</h3>
           <ul>
@@ -135,14 +135,14 @@
           </ul>
 
           <h3 id="cap-nhat-huong-dan">Cập nhật hướng dẫn trên máy</h3>
-          <p><strong>Để làm gì.</strong> Lúc cài, AI đã chép hướng dẫn chi tiết vào thư mục trợ lý trên máy, ở phần trợ lý không đọc được. Nhờ vậy, câu lệnh ở các bài chỉ cần nói việc bằng lời thường, AI tự tìm hướng dẫn trên máy để làm.</p>
-          <p><strong>Khi nào cần.</strong> Khi trang học báo có bản hướng dẫn mới, hoặc bạn cài trợ lý trước ngày 02/12/2026. Bản cài trước ngày này chưa có hướng dẫn trên máy.</p>
-          <p><strong>Bạn làm.</strong> Gửi AI:</p>
+          <p>Lúc cài, AI đã chép hướng dẫn chi tiết vào thư mục trợ lý trên máy, ở phần trợ lý không đọc được. Nhờ vậy, câu lệnh ở các bài chỉ cần nói việc bằng lời thường, AI tự tìm hướng dẫn trên máy để làm.</p>
+          <p>Cần cập nhật khi trang học báo có bản hướng dẫn mới, hoặc bạn cài trợ lý trước ngày 02/12/2026. Bản cài trước ngày này chưa có hướng dẫn trên máy.</p>
+          <p>Gửi AI câu dưới đây:</p>
           <div class="khung khung-lenh" data-nhan="Gửi AI">
             <pre><code id="lenh-5j">Cập nhật hướng dẫn trên máy cho trợ lý Zalo của tôi. Tải bản mới của hướng dẫn cài tại https://sontyphu.github.io/bot-zalo-pc/cai-dat.md và hướng dẫn nạp thông tin tại https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu.md, lưu đè vào thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình), rồi làm theo phần cập nhật hướng dẫn trong bản đã lưu. Không đổi cài đặt hay thông tin của trợ lý, xong thì báo tôi.</code></pre>
             <button type="button" data-copy="lenh-5j">Sao chép</button>
           </div>
-          <p><strong>Xong khi.</strong> AI báo đã cập nhật hướng dẫn trên máy. Cài đặt, bộ não và phiên Zalo giữ nguyên.</p>
+          <p>Việc cập nhật hoàn tất khi AI báo đã cập nhật hướng dẫn trên máy. Cài đặt, bộ não và phiên Zalo giữ nguyên.</p>
 
           <h3 id="su-co">Khi gặp lỗi</h3>
           <p>Gặp lỗi thì không cài lại từ đầu. Thay phần trong ngoặc vuông bằng điều bạn thấy rồi gửi AI.</p>
