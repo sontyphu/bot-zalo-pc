@@ -285,7 +285,7 @@ Phần này cho AI mà chủ trợ lý mở trên máy để quản trị trợ 
 
 Hướng dẫn chi tiết nằm trong thư mục `.he-thong/huong-dan/` của thư mục này. Làm theo bản trên máy, không đọc hướng dẫn trên web.
 
-- `cai-dat.md`: mở lại trợ lý, cấp quyền hỏi trong chat riêng, bật hoặc đổi trả lời cho nhóm, bật hoặc tắt trả lời nhóm theo bộ não, tự chạy cùng máy tính, sao lưu bộ não lên GitHub, sao lưu dữ liệu, chuyển máy, cài lại cầu nối, gặp lỗi.
+- `cai-dat.md`: mở lại trợ lý, cấp quyền hỏi trong chat riêng, đổi câu từ chối, bật hoặc đổi trả lời cho nhóm, bật hoặc tắt trả lời nhóm theo bộ não, tự chạy cùng máy tính, sao lưu bộ não lên GitHub, sao lưu dữ liệu, chuyển máy, cài lại cầu nối, gặp lỗi.
 - `nap-du-lieu.md`: nạp tài liệu, điều cấm riêng, phong cách trò chuyện, câu nhắn thử, cập nhật thông tin.
 
 Không có hai tệp đó thì tải `https://sontyphu.github.io/bot-zalo-pc/cai-dat.md` và `https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu.md` vào `.he-thong/huong-dan/`, kiểm mỗi tệp có nội dung và dòng đầu bắt đầu bằng `# `, rồi làm theo mục "I. Chép hướng dẫn vào máy" trong `cai-dat.md` vừa tải.

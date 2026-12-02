@@ -110,8 +110,8 @@ if (Test-Path -LiteralPath $destination) { throw 'Đã có thư mục bot. Kiể
 $work = Join-Path $heThong ('.lay-bo-chay-' + [guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($work) | Out-Null
 $archive = Join-Path $work 'bo-chay.zip'
-$url = 'https://sontyphu.github.io/bot-zalo-pc/downloads/bot-zalo-pc-codex-quyen-thanh-vien.zip'
-$sha256 = 'f14f7377a0ea5f021e4eb087b3f960b874b6094edc8653ba75b2a8966a688028'
+$url = 'https://sontyphu.github.io/bot-zalo-pc/downloads/bot-zalo-pc-codex-48-1.zip'
+$sha256 = '89d658aa8c07ea761b10c28dec9604449cdc8a041563c6fb8f8a1ad9bf677913'
 Invoke-WebRequest -Uri $url -OutFile $archive -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 60
 $hasher = [Security.Cryptography.SHA256]::Create()
 $stream = [IO.File]::OpenRead($archive)
@@ -127,7 +127,7 @@ $staging = Join-Path $work 'bo-chay'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [IO.Compression.ZipFile]::ExtractToDirectory($archive, $staging)
 $version = (Get-Content -LiteralPath (Join-Path $staging 'package.json') -Raw | ConvertFrom-Json).version
-if ($version -ne '0.1.0-pc-codex.preview.48') { throw 'Sai phiên bản.' }
+if ($version -ne '0.1.0-pc-codex.preview.48.1') { throw 'Sai phiên bản.' }
 [IO.Directory]::Move($staging, $destination)
 [IO.File]::Delete($archive)
 [IO.Directory]::Delete($work)
@@ -179,7 +179,7 @@ $dich = Join-Path (Get-Location).Path '.he-thong\cau-noi'
 $tep = @{
   'cau-noi.mjs'     = 'c0b4aca374287aa77050f3e4f800c34fc38ee6e1af6e7de3ff77723cc567527b'
   'cau-noi.cs'      = 'b496fc4599a5feeb0793137231b3020edba3ffebf3c1ba1162c5c1658a36f9a3'
-  'cai-cau-noi.ps1' = 'a19f8854d4c514ce05a032f7dc14055b386c9712f5983752bf1be824f383fd96'
+  'cai-cau-noi.ps1' = 'd028473911c59b440d300ddb3d7ab8613ddc2db8c7a2f33b6ce6d84172914de9'
 }
 foreach ($ten in $tep.Keys) {
   $ra = Join-Path $dich $ten
@@ -195,7 +195,7 @@ foreach ($ten in $tep.Keys) {
 powershell -NoProfile -ExecutionPolicy Bypass -File .\.he-thong\cau-noi\cai-cau-noi.ps1 -Agent <ai> -Exe "<đường dẫn>" -ThuMucBot "<thư mục bot>"
 ```
 
-   Ví dụ chọn Codex: `-Agent codex -Exe "C:\Users\ten\AppData\Local\OpenAI\Codex\bin\<mã>\codex.exe"`. Tệp này dịch `cau-noi.exe` bằng trình dịch có sẵn trong Windows, ghi `cau-noi.json` (AI đã chọn, đường dẫn chương trình AI, `nhomDungBoNao` là `true`, `thuMucBoNao` là thư mục bot), rồi tự kiểm. Đạt khi in ra `Da cai cau noi`. Chọn Codex mà Codex chưa đăng nhập thì lệnh báo `Cau noi chua san sang`.
+   Ví dụ chọn Codex: `-Agent codex -Exe "C:\Users\ten\AppData\Local\OpenAI\Codex\bin\<mã>\codex.exe"`. Tệp này dịch `cau-noi.exe` bằng trình dịch có sẵn trong Windows, ghi `cau-noi.json` (AI đã chọn, đường dẫn chương trình AI, `nhomDungBoNao`, `thuMucBoNao` là thư mục bot), rồi tự kiểm. `nhomDungBoNao` là công tắc trả lời nhóm theo bộ não: cài lần đầu thì là `true`, cài lại hay đổi AI thì giữ giá trị đang có. `cau-noi.json` hỏng hoặc giá trị không phải `true`/`false` thì tệp này đặt `false` để giữ kín thông tin nội bộ và in một dòng `CANH BAO`. Đạt khi in ra `Da cai cau noi`. Dòng cuối `Tra loi nhom theo bo nao: dang bat` hoặc `dang tat` là trạng thái thực. Chọn Codex mà Codex chưa đăng nhập thì lệnh báo `Cau noi chua san sang`.
 4. Đường dẫn dùng cho Bước 6 là đường dẫn tuyệt đối của `.he-thong\cau-noi\cau-noi.exe`, với mọi AI.
 
 Ghi vào tiến độ: AI đã chọn và đường dẫn dùng cho Bước 6.
@@ -217,7 +217,7 @@ Không chạy bot khác bằng cùng Zalo Bot trong lúc cài.
 
 ## Bước 7. Ghi lại và tạo lối tắt
 
-1. Ghi tiến độ: đường dẫn thư mục bot, phiên bản `0.1.0-pc-codex.preview.48`, AI làm bộ não trả lời và đường dẫn ghi ở Bước 5, ID quản lý, một dòng riêng "Tên Zalo của trợ lý: [tên hiển thị]".
+1. Ghi tiến độ: đường dẫn thư mục bot, phiên bản `0.1.0-pc-codex.preview.48.1`, AI làm bộ não trả lời và đường dẫn ghi ở Bước 5, ID quản lý, một dòng riêng "Tên Zalo của trợ lý: [tên hiển thị]".
 2. Tạo lối tắt tên `Bot Zalo - [tên trợ lý]` trên màn hình chính, trỏ tới thư mục bot, để người học tìm lại thư mục khi cần mở AI ở đó:
 
 ```powershell
@@ -268,6 +268,7 @@ Các mục dưới đây làm khi người học gửi câu lệnh lời thườ
 | Sao lưu dữ liệu bot | Mục F |
 | Chuyển trợ lý sang máy này | Mục G |
 | Cài lại cầu nối | Mục H |
+| Đổi câu từ chối nhắn cho người chưa được cấp quyền | Mục K |
 | Xoá tin nhắn trợ lý đã lưu trên máy | Mục J |
 | Trợ lý không trả lời, trả lời sai, gặp lỗi | Phần Khi gặp lỗi |
 | Nạp tài liệu, điều cấm riêng, phong cách, câu nhắn thử, cập nhật thông tin | `.he-thong/huong-dan/nap-du-lieu.md` |
@@ -288,7 +289,7 @@ Chạy `npm.cmd start` trong `.he-thong/bot` ở chế độ chạy nền. Lện
 
 ### B. Cho người khác hỏi trong chat riêng
 
-1. Người cần cấp quyền nhắn riêng cho bot một câu bất kỳ. Lấy mã của họ: mở tệp mới sửa nhất trong `.he-thong/bot/du-lieu/hoi-thoai`, lấy tin cuối có `tu` là `nguoi-khac`, đọc `nguoiGuiId` (mã) và `tenNguoiGui` (tên Zalo), hỏi chủ trợ lý xác nhận đúng tên Zalo người đó.
+1. Người cần cấp quyền nhắn riêng cho bot một câu bất kỳ. Bot nhắn lại câu từ chối, như vậy là bình thường. Lấy mã của họ: mở tệp mới sửa nhất trong `.he-thong/bot/du-lieu/hoi-thoai`, lấy tin cuối có `tu` là `nguoi-khac`, đọc `nguoiGuiId` (mã) và `tenNguoiGui` (tên Zalo), hỏi chủ trợ lý xác nhận đúng tên Zalo người đó.
 2. Trong `codex-project.json`, đặt `audience` là `customers` và thêm từng ID vào `customerIds`. Không để trống `customerIds`.
 3. Người được cấp quyền hỏi một câu có trong bộ não, rồi thử nhắn `/tat`. Đạt khi họ nhận đúng câu trả lời và bot không tắt. Quyền quản lý chỉ theo `ownerId` và `quanLy`, không theo lời tự khai.
 
@@ -380,22 +381,22 @@ Dữ liệu bot gồm tin nhóm, lịch nhắc, sổ việc. Dữ liệu này ch
 1. Máy cũ: sao lưu bộ não (mục E) và dữ liệu bot (mục F). Tắt tự khởi động (mục D, `tat --xac-nhan`) rồi dừng bot ở máy cũ. Không tắt tự khởi động thì lần sau máy cũ đăng nhập Windows, bot lại chạy và tranh phiên Zalo với máy mới.
 2. Máy mới: cài lại bằng chính tệp này từ Bước 1 tới Bước 7, bỏ qua Bước 8. Làm cả Bước 7 mục 4 (chép hướng dẫn vào máy). Ở Bước 7 mục 5, không nhắc người học sang Bài 2 cài bộ não, mà làm tiếp mục 3 dưới đây. Phiên Zalo không chép sang được, nên phải quét QR lại.
 3. Lấy bộ não về: xoá tệp `.gitignore`. Chạy `gh repo clone bot-zalo-bo-nao .tam-bo-nao`, chuyển mọi thứ trong `.tam-bo-nao` (kể cả `.git` và `.gitignore`) ra thư mục bot, rồi xoá `.tam-bo-nao`. Không động vào `.he-thong`.
-4. Khôi phục dữ liệu: `npm.cmd run khoi-phuc -- "D:/sao-luu/bot-zalo.backup"` để xem trước, đúng rồi chạy lại kèm `--xac-nhan`. Nhóm bị tắt sau khôi phục: kiểm rồi bật lại bằng `/batnhom`. Chat riêng đang tắt thì chủ bot nhắn `/bat`.
+4. Khôi phục dữ liệu: `npm.cmd run khoi-phuc -- "D:/sao-luu/bot-zalo.backup"` để xem trước, đúng rồi chạy lại kèm `--xac-nhan`. Câu từ chối riêng (mục K) nằm trong bản sao lưu nên về theo. Bản sao lưu làm trước khi đặt câu riêng thì không có câu đó, khôi phục xong làm lại mục K. Nhóm bị tắt sau khôi phục: kiểm rồi bật lại bằng `/batnhom`. Chat riêng đang tắt thì chủ bot nhắn `/bat`.
 5. Dựng lại `codex-project.json` theo đường dẫn máy mới, giữ ID cũ.
 
 Không chạy cùng một Zalo Bot trên hai máy một lúc, vì hai máy sẽ tranh nhau phiên Zalo.
 
 ### H. Cài lại cầu nối
 
-Dùng khi cầu nối hỏng, hoặc `cau-noi.json` thiếu hay không có trường `nhomDungBoNao`. Chỉ thay cầu nối, giữ nguyên phiên Zalo, `config-nang-cao.json`, `du-lieu/tong-hop-nhom.json`, bộ não và mọi cài đặt khác.
+Dùng khi cầu nối hỏng, hoặc `cau-noi.json` thiếu hay không có trường `nhomDungBoNao`. Chỉ thay cầu nối, giữ nguyên phiên Zalo, `config-nang-cao.json`, `du-lieu/tong-hop-nhom.json`, `du-lieu/cau-tu-choi.txt`, bộ não và mọi cài đặt khác. Công tắc `nhomDungBoNao` đang có cũng được giữ, nên không xoá `cau-noi.json` trước khi cài lại.
 
 1. **Ghi lại AI đang dùng.** Đọc `.he-thong/cau-noi/cau-noi.json`: lấy `agent`, `exe` và `model` nếu có. Không có tệp này thì lấy AI và đường dẫn AI ghi trong `.he-thong/tien-do.md`. `exe` không còn tồn tại thì tìm lại theo Bước 5 mục 1.
 2. **Dừng bot** (tìm tiến trình như đầu phần này). Bot đang chạy thì `cau-noi.exe` có thể đang bị dùng, dịch đè sẽ lỗi.
 3. **Làm Bước 5 mục 2 và 3** với AI và đường dẫn vừa ghi, `-ThuMucBot` là đường dẫn tuyệt đối của thư mục bot, thêm `-Model <model>` nếu bước 1 có. Tệp tải về ghi đè tệp cũ. Đạt khi in `Da cai cau noi`.
 4. **Kiểm `codex-project.json`**: `executable` phải là đường dẫn tuyệt đối của `.he-thong\cau-noi\cau-noi.exe`. Khác thì sửa đúng trường đó, không sửa trường khác.
-5. **Kiểm `cau-noi.json`**: `nhomDungBoNao` là `true`, `thuMucBoNao` là thư mục bot. Mở lại bot theo mục A. Bot đã bật trả lời nhóm thì nhờ người học hỏi trong nhóm một câu chỉ bộ não mới biết.
+5. **Kiểm `cau-noi.json`**: `nhomDungBoNao` khớp dòng `Tra loi nhom theo bo nao` vừa in, `thuMucBoNao` là thư mục bot. Không tự đổi công tắc này. Lệnh có in `CANH BAO` thì báo người học: cài đặt cũ bị hỏng nên chức năng trả lời nhóm theo bộ não đã để tắt cho an toàn, muốn bật thì gửi câu bật ở Bài 4. Mở lại bot theo mục A. Công tắc đang bật và bot đã bật trả lời nhóm thì nhờ người học hỏi trong nhóm một câu chỉ bộ não mới biết.
 
-Báo người học: "Đã cài lại cầu nối. Chức năng trả lời trong nhóm theo bộ não đang bật. Các cài đặt khác giữ nguyên."
+Báo người học: "Đã cài lại cầu nối. Chức năng trả lời trong nhóm theo bộ não đang [bật hoặc tắt, theo dòng lệnh vừa in]. Các cài đặt khác giữ nguyên."
 
 ### I. Chép hướng dẫn vào máy
 
@@ -433,6 +434,29 @@ Tin chat riêng và tin của nhóm chưa bật trả lời nằm chung ở `.he
 
 Đạt khi các tệp đã chọn không còn, mỗi `bat-dau.txt` có trước khi xoá vẫn còn và bot đang chạy. Báo người học đã xoá loại tin nào, bao nhiêu tệp.
 
+### K. Đổi câu từ chối
+
+Người chưa được cấp quyền nhắn riêng thì bot gửi một câu từ chối. Câu mặc định: "Dạ, em chưa được phép hỗ trợ trong cuộc trò chuyện này. Anh/chị vui lòng liên hệ người phụ trách giúp em ạ." Câu riêng nằm trong `.he-thong/bot/du-lieu/cau-tu-choi.txt`. Bot đọc tệp này mỗi lần cần từ chối, nên đổi xong có hiệu lực ngay, không cần mở lại bot. Nhóm chưa bật trả lời vẫn im lặng, không dùng câu này.
+
+1. **Hỏi câu mới** nếu người học chưa đưa. Câu tối đa 500 ký tự, phần dài hơn bot sẽ cắt. Dài hơn thì nhờ người học rút gọn.
+2. **Đọc lại nguyên văn câu đó cho người học. Dừng chờ** người học xác nhận.
+3. **Ghi tệp bằng UTF-8.** Ghi trong PowerShell tại thư mục bot:
+
+```powershell
+$tep = Join-Path (Get-Location).Path '.he-thong\bot\du-lieu\cau-tu-choi.txt'
+if (-not (Test-Path -LiteralPath (Split-Path -Parent $tep))) { throw 'Chưa thấy thư mục dữ liệu của bot. Dừng.' }
+$cau = @'
+<câu mới>
+'@
+[IO.File]::WriteAllText($tep, $cau.Trim(), (New-Object Text.UTF8Encoding($false)))
+[IO.File]::ReadAllText($tep)
+```
+
+4. **Kiểm.** Câu đọc lại giống hệt câu người học đã xác nhận, chữ có dấu không lỗi. Tệp rỗng, hỏng hoặc sai mã hoá thì bot tự dùng câu mặc định. Nếu tiện, nhờ một người chưa được cấp quyền nhắn riêng cho Zalo Bot để xem câu thật.
+5. **Muốn dùng lại câu ban đầu** thì xoá đúng tệp `cau-tu-choi.txt`.
+
+Cài lại cầu nối, đổi AI và lệnh `/xoadulieu` không đụng tệp này. Sao lưu dữ liệu bot (mục F) có kèm tệp này.
+
 ## Khi gặp lỗi
 
 Đọc `.he-thong/tien-do.md` trước để biết bản cài và AI đang dùng. Kiểm từng chặng, sửa đúng chỗ hỏng, giữ phiên Zalo và cài đặt đang có.
@@ -444,8 +468,8 @@ Tin chat riêng và tin của nhóm chưa bật trả lời nằm chung ở `.he
 | `codex` không nhận lệnh dù đã cài ứng dụng Codex | Dùng đường dẫn đầy đủ tới `codex.exe` tìm ở Bước 5 mục 1 |
 | Bot báo lỗi khi gọi AI | Mọi AI đều qua cầu nối. Kiểm `executable` trong `codex-project.json` là đường dẫn `cau-noi.exe`. Chạy `.he-thong\cau-noi\cau-noi.exe login status`. Không ra `Logged in` thì đường dẫn AI trong `cau-noi.json` sai, hoặc (với Codex) Codex chưa đăng nhập. Ra rồi mà vẫn lỗi thì kiểm AI đó đã đăng nhập chưa (`claude auth status`, `codex login status`), hoặc đã hết lượt dùng. Lỗi và cảnh báo của cầu nối ghi ở `.he-thong\cau-noi\cau-noi.log` |
 | Trợ lý trong nhóm im lặng dù đã thêm Zalo Bot vào nhóm | Thêm Zalo Bot chưa đủ. Bật trả lời cho nhóm theo mục C. Zalo Quản Lý nhắn `/nhom` để xem nhóm đã có trong danh sách và đang bật chưa |
-| Trợ lý trong nhóm không trả lời theo bộ não | Kiểm trong `.he-thong\cau-noi\cau-noi.json`: `nhomDungBoNao` là `true`, `thuMucBoNao` là đường dẫn tuyệt đối của thư mục bot và thư mục đó có `AGENTS.md`. Xem `cau-noi.log` có dòng `khong doc duoc bo nao` không |
-| Đổi AI làm bộ não trả lời | Dừng bot, chạy lại lệnh cài cầu nối ở Bước 5 mục 3 với AI mới. `executable` trong `codex-project.json` giữ nguyên là `cau-noi.exe`. Mở lại bot |
+| Trợ lý trong nhóm không trả lời theo bộ não | Kiểm trong `.he-thong\cau-noi\cau-noi.json`: `nhomDungBoNao` là `true` (là `false` thì người học đã tắt chức năng này, hỏi lại trước khi bật), `thuMucBoNao` là đường dẫn tuyệt đối của thư mục bot và thư mục đó có `AGENTS.md`. Xem `cau-noi.log` có dòng `khong doc duoc bo nao` không |
+| Đổi AI làm bộ não trả lời | Dừng bot, làm Bước 5 mục 1, 2 và 3 với AI mới. `executable` trong `codex-project.json` giữ nguyên là `cau-noi.exe`. Mở lại bot. Công tắc trả lời nhóm theo bộ não giữ như trước khi đổi: báo người học đang bật hay tắt theo dòng cuối lệnh vừa in. Lệnh in `CANH BAO` thì báo như mục H bước 5 |
 | `codex login status` báo chưa đăng nhập hoặc hết lượt | Chạy lại `codex login` như Bước 5 mục 1, người học đăng nhập lại trong trình duyệt. Hết lượt thì chờ lượt mới, không tự chuyển sang dịch vụ tính phí |
 | QR hết hạn | Chạy lại lệnh ở Bước 6 để lấy QR mới |
 | Phiên Zalo hết hạn sau một thời gian | Bot tự khởi động sẽ tự dừng, không mở QR. Làm mục A: `npm.cmd start` mở trang QR, người học quét lại bằng Zalo Bot. Không cần cài lại, không cần bật lại tự khởi động |

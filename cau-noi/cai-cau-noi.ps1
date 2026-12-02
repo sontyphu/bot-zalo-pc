@@ -31,10 +31,30 @@ if ($LASTEXITCODE -ne 0) { throw 'Dich cau-noi.exe loi.' }
 $node = (Get-Command node.exe -ErrorAction Stop).Source
 [IO.File]::WriteAllText("$here\node-path.txt", $node)
 
-$cfg = [ordered]@{ agent = $Agent; exe = $Exe; timeoutSeconds = 110; nhomDungBoNao = $true; thuMucBoNao = $ThuMucBot }
+# Giu lua chon tra loi nhom theo bo nao cua lan cai truoc. Chua co tep hoac chua co truong thi bat.
+# Tep hong hoac gia tri khong phai true/false thi tat, de khong lo thong tin noi bo.
+$nhomDungBoNao = $true
+$tepCfg = "$here\cau-noi.json"
+if (Test-Path -LiteralPath $tepCfg) {
+  try {
+    $cu = ConvertFrom-Json ([IO.File]::ReadAllText($tepCfg))
+    if ($cu -isnot [System.Management.Automation.PSCustomObject]) { throw 'khong phai doi tuong JSON' }
+    $truong = $cu.PSObject.Properties['nhomDungBoNao']
+    if ($truong) {
+      if ($truong.Value -is [bool]) { $nhomDungBoNao = $truong.Value }
+      else { $nhomDungBoNao = $false; 'CANH BAO: nhomDungBoNao trong cau-noi.json khong phai true hoac false. Da de tat cho an toan.' }
+    }
+  } catch {
+    $nhomDungBoNao = $false
+    'CANH BAO: cau-noi.json cu bi hong. Da de tat tra loi nhom theo bo nao cho an toan.'
+  }
+}
+
+$cfg = [ordered]@{ agent = $Agent; exe = $Exe; timeoutSeconds = 110; nhomDungBoNao = $nhomDungBoNao; thuMucBoNao = $ThuMucBot }
 if ($Model) { $cfg.model = $Model }
 [IO.File]::WriteAllText("$here\cau-noi.json", ($cfg | ConvertTo-Json))
 
 & "$here\cau-noi.exe" login status
 if ($LASTEXITCODE -ne 0) { throw 'Cau noi chua san sang.' }
 "Da cai cau noi: $here\cau-noi.exe"
+if ($nhomDungBoNao) { 'Tra loi nhom theo bo nao: dang bat' } else { 'Tra loi nhom theo bo nao: dang tat' }
