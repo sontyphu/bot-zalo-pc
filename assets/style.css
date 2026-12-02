@@ -118,16 +118,17 @@ html{scroll-behavior:auto}[hidden]{display:none!important}.page{padding-bottom:3
                       man hep thi an. Mui ten trong o trong cung ghi them so-do-o-trong.
      so-do-cot-noi    bo mot hop kem mui ten len (so-do-mui-ten-len) o tren hop;
                       dat style="flex:2 1 42px" de hop rong bang hai hop cong mot mui ten.
-   So do re nhanh (Bai 4): moi cau hoi mot hang so-do-nhanh.
-     <div class="so-do-nhanh">
-       <div class="so-do-hop so-do-hoi"><strong>Cau hoi?</strong></div>
-       <span class="so-do-re">Khong</span>               nhan nhanh di ngang, tu co mui ten
-       <span class="so-do-ket-qua so-do-im-lang">Im lang</span>
-     </div>
-     <p class="so-do-xuong">Co</p>                        nhanh di tiep xuong cau hoi sau
-     <span class="so-do-ket-qua so-do-tra-loi">Tra loi</span>   ket qua cuoi (dat trong so-do-nhanh hoac rieng)
-   so-do-tra-loi mau xanh la, so-do-im-lang mau xam. Man hep: nhanh ngang xuong dong duoi hop cau hoi.
-   so-do-ghi-chu: dong chu nho trong khung so do, cho truong hop dac biet khong ve thanh nhanh. */
+   So do the dieu kien (Bai 4): hai the canh nhau trong so-do-the-hang, man hep duoi 640px xep chong.
+     <section class="so-do-the">
+       <p class="so-do-the-ten">Ten the</p>
+       <div class="so-do-khi so-do-khi-tra-loi">            xanh la, moi dong co dau tich
+         <p class="so-do-khi-nhan">Tro ly tra loi khi</p>
+         <p class="so-do-khi-phu">Can du ca ba dieu:</p>     dong phu, tuy chon
+         <ul class="so-do-dieu-kien"><li>Dieu kien</li></ul>
+       </div>
+       <div class="so-do-khi so-do-khi-im-lang">...</div>   xam, moi dong co cham
+     </section>
+   so-do-ghi-chu: dong chu nho trong khung so do, cho truong hop dac biet. */
 .so-do{
   --so-do-zalo-nen:#e6f0fd;--so-do-zalo-vien:#4a86d8;
   --so-do-tra-loi-nen:#dcf3e2;--so-do-tra-loi-vien:#2f9a55;--so-do-tra-loi-chu:#17633a;
@@ -147,23 +148,26 @@ html{scroll-behavior:auto}[hidden]{display:none!important}.page{padding-bottom:3
 .so-do-cot-noi>.so-do-hop{flex:1 1 auto}
 .so-do-mui-ten-len{display:flex;align-items:center;justify-content:center;gap:6px;height:30px;color:var(--so-do-mui-ten);font-size:15px;font-weight:700}
 .so-do-mui-ten-len::before{content:"\2191";font-size:24px;line-height:1}
-.so-do-nhanh{display:flex;align-items:center;gap:10px}
-.so-do-nhanh>.so-do-hoi{flex:0 1 400px}
-.so-do-re{flex:none;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:var(--so-do-chu-phu)}
-.so-do-re::after{content:"\2192";color:var(--so-do-mui-ten);font-size:22px;line-height:1}
-.so-do-ket-qua{flex:none;display:inline-block;padding:5px 14px;border:2px solid;border-radius:999px;font-size:15px;font-weight:700;line-height:1.4}
-.so-do-tra-loi{background:var(--so-do-tra-loi-nen);border-color:var(--so-do-tra-loi-vien);color:var(--so-do-tra-loi-chu)}
-.so-do-im-lang{background:var(--so-do-im-lang-nen);border-color:var(--so-do-im-lang-vien);color:var(--so-do-im-lang-chu)}
-.so-do-xuong{display:flex;align-items:center;gap:6px;margin:0;padding:2px 0 2px 22px;font-size:15px;font-weight:700;color:var(--so-do-chu-phu);line-height:1.3}
-.so-do-xuong::before{content:"\2193";color:var(--so-do-mui-ten);font-size:24px;line-height:1}
+.so-do-the-hang{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.so-do-the{display:flex;flex-direction:column;gap:10px;min-width:0;padding:16px;border:2px solid var(--so-do-vien);border-radius:13px;background:var(--so-do-nen)}
+.so-do-the-ten{margin:0 0 2px;font-size:18px;font-weight:750;color:var(--so-do-chu)}
+.so-do-khi{padding:12px 14px;border:2px solid;border-radius:10px}
+.so-do-khi-tra-loi{flex:1 1 auto;background:var(--so-do-tra-loi-nen);border-color:var(--so-do-tra-loi-vien)}
+.so-do-khi-im-lang{background:var(--so-do-im-lang-nen);border-color:var(--so-do-im-lang-vien)}
+.so-do-khi-nhan{margin:0;font-size:16px;font-weight:750;line-height:1.4}
+.so-do-khi-tra-loi .so-do-khi-nhan{color:var(--so-do-tra-loi-chu)}
+.so-do-khi-im-lang .so-do-khi-nhan{color:var(--so-do-im-lang-chu)}
+.so-do-khi-phu{margin:2px 0 0;font-size:15px;color:var(--so-do-chu-phu)}
+.so-do-dieu-kien{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:16px;line-height:1.5;color:var(--so-do-chu)}
+.so-do-dieu-kien li{position:relative;padding-left:26px;overflow-wrap:anywhere}
+.so-do-dieu-kien li::before{position:absolute;left:0;top:0;width:20px;text-align:center;font-weight:800}
+.so-do-khi-tra-loi li::before{content:"\2713";color:var(--so-do-tra-loi-vien)}
+.so-do-khi-im-lang li::before{content:"\2022";color:var(--so-do-im-lang-vien);font-size:20px;line-height:1.2}
 .so-do-ghi-chu{margin:18px 0 0;font-size:15px;line-height:1.6;color:var(--so-do-chu-phu)}
-.so-do-chu-giai i.so-do-tra-loi,.so-do-chu-giai i.so-do-im-lang{border-radius:999px}
+@media (max-width:640px){.so-do-the-hang{grid-template-columns:1fr}}
 @media (max-width:700px){
   .so-do-o-trong{display:none}
   .so-do-cot-noi{flex:none!important}
-  .so-do-nhanh{flex-wrap:wrap;gap:6px 8px}
-  .so-do-nhanh>.so-do-hoi{flex:1 1 100%}
-  .so-do-nhanh>.so-do-re{margin-left:22px}
 }
 
 /* BANG THE - bang tu 3 cot tro len, man hep thanh the xep doc

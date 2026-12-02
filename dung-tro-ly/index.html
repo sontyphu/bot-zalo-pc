@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tự cài bot Zalo trả lời bằng AI trên máy Windows: một câu lệnh để cài, một file GỐC để dựng bộ não.">
   <title>Bài 4 · Dùng trợ lý · Bot Zalo PC</title>
-  <link rel="stylesheet" href="../assets/style.css?v=pc57-khung">
+  <link rel="stylesheet" href="../assets/style.css?v=pc58-the">
   <script src="../assets/app.js?v=pc57-khung" defer></script>
 </head>
 <body>
@@ -126,51 +126,45 @@
           </ul>
 
           <figure class="so-do" id="so-do-tra-loi-hay-im-lang">
-            <div class="so-do-ve" role="img" aria-label="Sơ đồ trợ lý trả lời hay im lặng. Chat riêng: Zalo Quản Lý thì trả lời; người khác đã được cấp quyền thì trả lời, chưa được cấp quyền thì im lặng. Trong nhóm: nhóm chưa bật trả lời thì im lặng; tin không gắn tên trợ lý và không trả lời vào tin của trợ lý thì im lặng; người hỏi được phép hỏi trong nhóm thì trả lời, không được phép thì im lặng.">
-              <div class="so-do-luong">
-                <p class="so-do-tieu-de">Chat riêng</p>
-                <div class="so-do-nhanh">
-                  <div class="so-do-hop so-do-hoi"><strong>Người nhắn là Zalo Quản Lý?</strong></div>
-                  <span class="so-do-re">Có</span>
-                  <span class="so-do-ket-qua so-do-tra-loi">Trả lời</span>
-                </div>
-                <p class="so-do-xuong">Không</p>
-                <div class="so-do-nhanh">
-                  <div class="so-do-hop so-do-hoi"><strong>Người nhắn đã được cấp quyền?</strong></div>
-                  <span class="so-do-re">Không</span>
-                  <span class="so-do-ket-qua so-do-im-lang">Im lặng</span>
-                </div>
-                <p class="so-do-xuong">Có</p>
-                <span class="so-do-ket-qua so-do-tra-loi">Trả lời</span>
+            <div class="so-do-ve">
+              <div class="so-do-the-hang">
+                <section class="so-do-the" aria-label="Chat riêng">
+                  <p class="so-do-the-ten">Chat riêng</p>
+                  <div class="so-do-khi so-do-khi-tra-loi">
+                    <p class="so-do-khi-nhan">Trợ lý trả lời khi</p>
+                    <p class="so-do-khi-phu">Chỉ cần một trong hai điều:</p>
+                    <ul class="so-do-dieu-kien">
+                      <li>Người nhắn là Zalo Quản Lý.</li>
+                      <li>Người nhắn đã được cấp quyền.</li>
+                    </ul>
+                  </div>
+                  <div class="so-do-khi so-do-khi-im-lang">
+                    <p class="so-do-khi-nhan">Trợ lý im lặng khi</p>
+                    <ul class="so-do-dieu-kien">
+                      <li>Người nhắn là bất kỳ ai khác.</li>
+                    </ul>
+                  </div>
+                </section>
+                <section class="so-do-the" aria-label="Trong nhóm">
+                  <p class="so-do-the-ten">Trong nhóm</p>
+                  <div class="so-do-khi so-do-khi-tra-loi">
+                    <p class="so-do-khi-nhan">Trợ lý trả lời khi</p>
+                    <p class="so-do-khi-phu">Phải đủ cả ba điều:</p>
+                    <ul class="so-do-dieu-kien">
+                      <li>Nhóm đã được bật trả lời.</li>
+                      <li>Tin có gắn tên trợ lý (gõ @ rồi chọn), hoặc là tin bấm Trả lời vào tin của trợ lý.</li>
+                      <li>Người hỏi được phép hỏi trong nhóm.</li>
+                    </ul>
+                  </div>
+                  <div class="so-do-khi so-do-khi-im-lang">
+                    <p class="so-do-khi-nhan">Trợ lý im lặng khi</p>
+                    <ul class="so-do-dieu-kien">
+                      <li>Thiếu dù chỉ một trong ba điều trên.</li>
+                    </ul>
+                  </div>
+                </section>
               </div>
-              <div class="so-do-luong">
-                <p class="so-do-tieu-de">Trong nhóm</p>
-                <div class="so-do-nhanh">
-                  <div class="so-do-hop so-do-hoi"><strong>Nhóm đã được bật trả lời?</strong></div>
-                  <span class="so-do-re">Không</span>
-                  <span class="so-do-ket-qua so-do-im-lang">Im lặng</span>
-                </div>
-                <p class="so-do-xuong">Có</p>
-                <div class="so-do-nhanh">
-                  <div class="so-do-hop so-do-hoi"><strong>Tin có gắn tên trợ lý (@) hoặc bấm Trả lời vào tin của trợ lý?</strong></div>
-                  <span class="so-do-re">Không</span>
-                  <span class="so-do-ket-qua so-do-im-lang">Im lặng</span>
-                </div>
-                <p class="so-do-xuong">Có</p>
-                <div class="so-do-nhanh">
-                  <div class="so-do-hop so-do-hoi"><strong>Người hỏi được phép hỏi trong nhóm?</strong></div>
-                  <span class="so-do-re">Không</span>
-                  <span class="so-do-ket-qua so-do-im-lang">Im lặng</span>
-                </div>
-                <p class="so-do-xuong">Có</p>
-                <span class="so-do-ket-qua so-do-tra-loi">Trả lời</span>
-              </div>
-              <p class="so-do-ghi-chu">Hai lúc trợ lý im lặng với mọi người: chưa có Zalo Quản Lý thì trợ lý chỉ nhận tin <code>/id</code>; trợ lý đang tắt bằng <code>/tat</code> thì không trả lời ai cho tới khi Zalo Quản Lý nhắn <code>/bat</code>.</p>
-              <ul class="so-do-chu-giai">
-                <li><i></i>Câu trợ lý tự kiểm</li>
-                <li><i class="so-do-tra-loi"></i>Trợ lý trả lời</li>
-                <li><i class="so-do-im-lang"></i>Trợ lý im lặng</li>
-              </ul>
+              <p class="so-do-ghi-chu">Có hai lúc trợ lý im lặng với tất cả mọi người, kể cả trong chat riêng. Lúc thứ nhất là khi trợ lý chưa có Zalo Quản Lý: khi đó trợ lý chỉ nhận tin <code>/id</code>. Lúc thứ hai là khi trợ lý đang bị tắt bằng lệnh <code>/tat</code>: trợ lý không trả lời ai cho tới khi Zalo Quản Lý nhắn <code>/bat</code>.</p>
             </div>
             <figcaption class="so-do-chu-thich">Thêm Zalo Bot vào nhóm chưa đủ: nhóm phải được bật trả lời thì trợ lý mới trả lời trong nhóm đó. Trợ lý im lặng là đúng thiết kế, để người lạ không dùng được trợ lý.</figcaption>
           </figure>
