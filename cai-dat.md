@@ -268,6 +268,7 @@ Các mục dưới đây làm khi người học gửi câu lệnh lời thườ
 | Sao lưu dữ liệu bot | Mục F |
 | Chuyển trợ lý sang máy này | Mục G |
 | Cài lại cầu nối | Mục H |
+| Xoá tin nhắn trợ lý đã lưu trên máy | Mục J |
 | Trợ lý không trả lời, trả lời sai, gặp lỗi | Phần Khi gặp lỗi |
 | Nạp tài liệu, điều cấm riêng, phong cách, câu nhắn thử, cập nhật thông tin | `.he-thong/huong-dan/nap-du-lieu.md` |
 
@@ -418,6 +419,19 @@ Get-ChildItem -LiteralPath $dich | Select-Object Name, Length
 Đạt khi lệnh không báo lỗi và in đủ hai tệp.
 
 Ghi tiến độ: đã chép hướng dẫn, ngày dd/MM/yyyy.
+
+### J. Xoá tin đã lưu
+
+Tin chat riêng và tin của nhóm chưa bật trả lời nằm chung ở `.he-thong/bot/du-lieu/hoi-thoai`. Tin của nhóm đã bật nằm ở `.he-thong/bot/du-lieu/tin-nhom`, mỗi nhóm một thư mục `<mã nhóm>`. Làm lần lượt:
+
+1. **Hỏi.** Người học muốn xoá tin chat riêng, tin trong nhóm hay cả hai. Nói rõ: xoá tin chat riêng thì tin của nhóm chưa bật lưu cùng chỗ cũng mất.
+2. **Xác nhận.** Báo sẽ xoá bao nhiêu tệp, trợ lý không còn nhớ các cuộc trò chuyện đó, tin đã xoá không lấy lại được, tin trên ứng dụng Zalo vẫn còn. **Dừng chờ** người học đồng ý.
+3. **Dừng đúng bot này** (tìm tiến trình như đầu phần này). Không phân biệt được bot nào thì hỏi, không dừng bừa. Kiểm bot đã dừng rồi mới làm tiếp.
+4. **Kiểm đường dẫn.** Lấy đường dẫn tuyệt đối của từng thư mục và tệp sắp xoá: phải nằm trong thư mục bot, không phải lối tắt hay thư mục nối sang chỗ khác. Sai thì dừng, không xoá.
+5. **Xoá nội dung đã chọn.** Tin chat riêng: chỉ xoá tệp bên trong `hoi-thoai`. Tin nhóm: trong từng `tin-nhom/<mã nhóm>` chỉ xoá tệp tên dạng `YYYY-MM-DD.json`, ví dụ `2026-01-31.json`, và **giữ** tệp `bat-dau.txt`. Giữ mọi thư mục. Không đụng tệp khác trong `du-lieu`, bộ não, phiên Zalo hay cài đặt.
+6. **Mở lại bot** theo mục A và kiểm bot chạy: cửa sổ in "Đã kết nối Zalo".
+
+Đạt khi các tệp đã chọn không còn, mỗi `bat-dau.txt` có trước khi xoá vẫn còn và bot đang chạy. Báo người học đã xoá loại tin nào, bao nhiêu tệp.
 
 ## Khi gặp lỗi
 
