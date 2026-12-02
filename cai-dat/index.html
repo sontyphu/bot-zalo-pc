@@ -33,9 +33,9 @@
         </section>
 
         <section class="lesson step lesson-section" id="buoc-nay-la-gi">
-          <h2>1. Bước này là gì</h2>
-          <p>Bước này cài trợ lý lên máy tính của bạn và nối trợ lý với Zalo Bot.</p>
-          <p>AI làm toàn bộ phần kỹ thuật. Bạn chỉ trả lời vài câu hỏi, đăng nhập và nhắn một lệnh trên Zalo.</p>
+          <h2>1. Bài này giúp bạn làm gì</h2>
+          <p>Bài này hướng dẫn cài trợ lý lên máy tính của bạn và nối trợ lý với Zalo Bot.</p>
+          <p>Toàn bộ phần kỹ thuật do AI làm. Bạn chỉ cần trả lời vài câu hỏi, đăng nhập và nhắn một lệnh trên Zalo.</p>
         </section>
 
         <section class="lesson step lesson-section" id="cau-lenh">
@@ -45,14 +45,14 @@
             <pre><code id="lenh-1">Cài trợ lý trả lời tin nhắn Zalo lên máy tính của tôi. Hướng dẫn cài nằm ở https://sontyphu.github.io/bot-zalo-pc/cai-dat.md, tải về rồi làm theo. Hỏi tôi chỗ cài và AI nào dùng để trả lời, nhờ tôi đăng nhập AI đó, quét mã QR bằng Zalo Bot và nhắn /id từ Zalo Quản Lý. Xong thì báo tôi trợ lý đã nối với Zalo.</code></pre>
             <button type="button" data-copy="lenh-1">Sao chép</button>
           </div>
-          <p>Gửi xong, AI tự tải và cài những phần máy còn thiếu. Bạn chờ. Tới lúc cần bạn, AI dừng lại và hỏi. Ứng dụng AI xin quyền mở hoặc ghi thư mục thì bấm đồng ý.</p>
+          <p>Gửi xong, AI tự tải và cài những phần máy còn thiếu, bạn chỉ cần chờ. Tới chỗ cần bạn, AI sẽ dừng lại và hỏi. Nếu ứng dụng AI xin quyền mở hoặc ghi thư mục, bạn bấm đồng ý.</p>
         </section>
 
         <section class="lesson step lesson-section" id="tra-loi">
           <h2>3. AI hỏi gì, bạn trả lời thế nào</h2>
 
           <h3>Câu 1. Cài trợ lý vào thư mục nào</h3>
-          <p>AI gửi câu hỏi:</p>
+          <p>Đầu tiên, AI hỏi bạn muốn cài trợ lý vào đâu:</p>
           <div class="khung khung-ai" data-nhan="AI hỏi">
             <pre><code>Trợ lý Zalo sẽ được cài vào thư mục nào?
 1. Chỗ mặc định: C:\Users\&lt;tên bạn&gt;\bot-zalo (đề xuất)
@@ -69,10 +69,10 @@
             <li><strong>Thư mục đã có tài liệu khác.</strong> Lý do: trợ lý đọc được mọi tệp chữ trong thư mục này, nên có thể đọc nhầm tài liệu không dành cho khách.</li>
             <li><strong>Thư mục nằm trong một dự án hay bộ não khác của bạn.</strong> Lý do: trợ lý sẽ đọc lẫn luật của nơi kia.</li>
           </ul>
-          <p>Ví dụ, bạn gõ <code>1</code> rồi gửi.</p>
+          <p>Phần lớn trường hợp, bạn chỉ cần gõ <code>1</code> rồi gửi.</p>
 
           <h3>Câu 2. Trợ lý trả lời bằng AI nào</h3>
-          <p>AI gửi câu hỏi:</p>
+          <p>Tiếp theo, AI hỏi trợ lý sẽ dùng AI nào để soạn câu trả lời:</p>
           <div class="khung khung-ai" data-nhan="AI hỏi">
             <pre><code>Anh/chị muốn trợ lý trả lời bằng AI nào? Thường chọn chính AI anh/chị đang dùng.
 1. Claude (Claude Code)
@@ -80,23 +80,20 @@
 3. Gemini (Antigravity)
 4. Cursor</code></pre>
           </div>
-          <p>Bạn trả lời bằng số của AI bạn đã có tài khoản, thường là chính AI bạn đang dùng để cài. Lý do: tài khoản đó đã sẵn trên máy, bạn không phải đăng ký thêm. Không rõ thì trả lời "tuỳ bạn", AI sẽ chọn chính nó.</p>
-          <p>Ví dụ, bạn đang cài bằng Claude thì gõ <code>1</code>.</p>
+          <p>Bạn gõ số của AI mà bạn đã có tài khoản, thường là chính AI bạn đang dùng để cài, vì tài khoản đó đã sẵn trên máy và bạn không phải đăng ký thêm. Chẳng hạn, bạn đang cài bằng Claude thì gõ <code>1</code>. Nếu chưa biết chọn gì, bạn trả lời "tuỳ bạn" và AI sẽ chọn chính nó.</p>
 
           <h3>Câu 3. Tên hiển thị của Zalo Bot</h3>
-          <p>AI hỏi: "Zalo Bot (tài khoản Zalo dùng làm trợ lý) đang để tên hiển thị là gì?" AI hỏi câu này sau khi bạn làm xong mục 5.</p>
-          <p>Bạn gõ đúng tên như trên Zalo, có dấu. Xem tên ở mục Cá nhân trong Zalo trên điện thoại của Zalo Bot. Lý do: tên này là tên của trợ lý, người nhắn tin nhìn thấy tên này trên Zalo.</p>
-          <p>Ví dụ: <code>Trợ lý Minh Anh</code>.</p>
+          <p>Câu này đến sau, khi bạn đã làm xong mục 5. AI sẽ hỏi Zalo Bot (tài khoản Zalo dùng làm trợ lý) đang để tên hiển thị là gì.</p>
+          <p>Bạn gõ đúng tên đang hiện trên Zalo, có đủ dấu, ví dụ <code>Trợ lý Minh Anh</code>. Tên này nằm ở mục Cá nhân trong Zalo trên điện thoại của Zalo Bot. Cần gõ đúng vì đây là tên của trợ lý, người nhắn tin sẽ nhìn thấy tên này trên Zalo.</p>
         </section>
 
         <section class="lesson step lesson-section" id="dang-nhap">
           <h2>4. Đăng nhập</h2>
-          <p>Bạn đăng nhập hai lần. AI không làm thay được, vì cần tài khoản hoặc điện thoại của bạn.</p>
+          <p>Ở phần này bạn cần đăng nhập hai lần. AI không làm thay được, vì việc này cần tài khoản hoặc điện thoại của bạn.</p>
 
           <h3>Đăng nhập AI soạn câu trả lời</h3>
           <p>AI mở trang đăng nhập trong trình duyệt. Bạn đăng nhập tài khoản của AI đã chọn ở câu 2 (Claude, ChatGPT, Google hoặc Cursor) rồi quay lại cuộc trò chuyện.</p>
-          <p>Ứng dụng AI đã đăng nhập rồi thì vẫn có thể phải đăng nhập lần này, vì trợ lý cần đăng nhập riêng để tự soạn câu trả lời.</p>
-          <p>Phần này hoàn tất khi AI báo đã đăng nhập.</p>
+          <p>Dù ứng dụng AI đã đăng nhập sẵn, bạn vẫn có thể phải đăng nhập thêm lần này, vì trợ lý cần đăng nhập riêng để tự soạn câu trả lời. AI báo đã đăng nhập là xong lần thứ nhất.</p>
 
           <h3>Đăng nhập Zalo Bot bằng mã QR</h3>
           <p>AI mở một trang có mã QR trên máy tính.</p>
@@ -106,7 +103,7 @@
             <li>Bấm xác nhận đăng nhập trên điện thoại.</li>
           </ol>
           <p>Mã chỉ dùng được khoảng 100 giây, nên quét ngay khi mã hiện.</p>
-          <p>Phần này hoàn tất khi AI báo đã lưu phiên đăng nhập và đã kết nối Zalo. Phiên được lưu trên máy, lần sau không cần quét lại.</p>
+          <p>AI báo đã lưu phiên đăng nhập và đã kết nối Zalo là xong lần thứ hai. Phiên được lưu trên máy nên lần sau bạn không cần quét lại.</p>
         </section>
 
         <section class="lesson step lesson-section" id="cai-zalo-quan-ly">
@@ -114,31 +111,31 @@
           <p>Ngay sau khi quét mã QR, bạn cho trợ lý biết đâu là Zalo Quản Lý. Lý do: trợ lý chỉ nghe lệnh Zalo Quản Lý, và chưa có Zalo Quản Lý thì trợ lý không trả lời ai.</p>
           <ol>
             <li>Mở Zalo bằng <strong>Zalo Quản Lý</strong>, trên điện thoại hay máy tính đều được.</li>
-            <li>Tìm Zalo Bot và mở khung chat riêng với Zalo Bot. Không nhắn trong nhóm.</li>
-            <li>Gõ đúng 3 ký tự <code>/id</code> rồi gửi. Không thêm dấu cách hay chữ nào khác.</li>
-            <li>Zalo Bot không trả lời. Như vậy là bình thường: lúc chưa có Zalo Quản Lý, trợ lý bỏ qua mọi tin, kể cả "Chào", chỉ nhận tin <code>/id</code>.</li>
-            <li>Trong cuộc trò chuyện với AI, AI hỏi:
+            <li>Tìm Zalo Bot và mở khung chat riêng với Zalo Bot, không nhắn trong nhóm.</li>
+            <li>Gõ đúng 3 ký tự <code>/id</code> rồi gửi, không thêm dấu cách hay chữ nào khác.</li>
+            <li>Zalo Bot sẽ không trả lời, và như vậy là bình thường. Khi chưa có Zalo Quản Lý, trợ lý bỏ qua mọi tin, kể cả "Chào", chỉ nhận tin <code>/id</code>.</li>
+            <li>Quay lại cuộc trò chuyện với AI, bạn sẽ thấy AI hỏi:
               <div class="khung khung-ai" data-nhan="AI hỏi">
                 <pre><code>Mình vừa nhận /id từ tài khoản [tên]. Đây là Zalo Quản Lý của bạn phải không?</code></pre>
               </div>
             </li>
-            <li>Đúng tên Zalo Quản Lý thì trả lời "Đúng". Sai tên thì trả lời "Không phải", rồi nhắn lại <code>/id</code> từ đúng Zalo Quản Lý.</li>
+            <li>Nếu đúng tên Zalo Quản Lý, bạn trả lời "Đúng". Nếu sai tên, bạn trả lời "Không phải" rồi nhắn lại <code>/id</code> từ đúng Zalo Quản Lý.</li>
           </ol>
-          <p>Phần này hoàn tất khi AI báo "Đã nối Zalo". Trên màn hình có thêm lối tắt <strong>Bot Zalo</strong>, mở tới thư mục trợ lý.</p>
+          <p>Khi AI báo "Đã nối Zalo" là phần này đã xong. Lúc đó màn hình máy tính có thêm lối tắt <strong>Bot Zalo</strong>, bấm vào sẽ mở thư mục trợ lý.</p>
         </section>
 
         <section class="lesson step lesson-section" id="dieu-kien">
           <h2>6. Lỗi thường gặp và cách khắc phục</h2>
-          <p>Gặp lỗi thì không cài lại từ đầu. AI ghi tiến độ sau mỗi bước, nên luôn làm tiếp được từ bước đang dở.</p>
+          <p>Gặp lỗi, bạn không cần cài lại từ đầu. AI ghi tiến độ sau mỗi bước, nên luôn làm tiếp được từ bước đang dở.</p>
           <div class="table"><table class="bang-the">
-            <thead><tr><th>Bạn thấy</th><th>Cách xử lý</th></tr></thead>
+            <thead><tr><th>Dấu hiệu</th><th>Cách khắc phục</th></tr></thead>
             <tbody>
-              <tr><td data-nhan="Bạn thấy">AI dừng giữa chừng, hoặc bạn lỡ đóng cuộc trò chuyện</td><td data-nhan="Cách xử lý">Gửi lại đúng câu lệnh cài ở mục 2. AI tìm thấy bản cài dở và hỏi có làm tiếp không. Trả lời có.</td></tr>
-              <tr><td data-nhan="Bạn thấy">Windows hiện hộp hỏi cho phép cài đặt</td><td data-nhan="Cách xử lý">Bấm <strong>Yes</strong>. AI đang cài phần mềm nền trợ lý cần. AI nhờ chạy bộ cài Node.js thì bấm <strong>Next</strong> tới hết.</td></tr>
-              <tr><td data-nhan="Bạn thấy">Chọn "Chọn chỗ khác" mà cửa sổ chọn thư mục không hiện</td><td data-nhan="Cách xử lý">Mở thư mục muốn chọn trong File Explorer, bấm vào thanh địa chỉ ở trên cùng, sao chép đường dẫn rồi dán vào chat với AI.</td></tr>
-              <tr><td data-nhan="Bạn thấy">AI báo tài khoản AI đã hết lượt dùng</td><td data-nhan="Cách xử lý">Chờ tới khi có lượt mới rồi nhắn AI làm tiếp. Không tự chuyển sang dịch vụ tính phí.</td></tr>
-              <tr><td data-nhan="Bạn thấy">Mã QR hết hạn trước khi kịp quét</td><td data-nhan="Cách xử lý">Nhắn AI tạo mã mới, rồi quét ngay khi mã hiện.</td></tr>
-              <tr><td data-nhan="Bạn thấy">Đã nhắn <code>/id</code> hơn 1 phút mà AI chưa thấy</td><td data-nhan="Cách xử lý">Kiểm 3 điều: nhắn từ Zalo Quản Lý, không phải từ Zalo Bot; nhắn trong khung chat riêng với Zalo Bot, không phải trong nhóm; tin chỉ có đúng <code>/id</code>, không dấu cách. Rồi nhắn lại.</td></tr>
+              <tr><td data-nhan="Dấu hiệu">AI dừng giữa chừng, hoặc bạn lỡ đóng cuộc trò chuyện</td><td data-nhan="Cách khắc phục">Gửi lại đúng câu lệnh cài ở mục 2. AI sẽ tìm thấy bản cài dở và hỏi có làm tiếp không, bạn trả lời có.</td></tr>
+              <tr><td data-nhan="Dấu hiệu">Windows hiện hộp hỏi cho phép cài đặt</td><td data-nhan="Cách khắc phục">Bấm <strong>Yes</strong>, vì AI đang cài phần mềm nền mà trợ lý cần. Nếu AI nhờ chạy bộ cài Node.js, bạn bấm <strong>Next</strong> tới hết.</td></tr>
+              <tr><td data-nhan="Dấu hiệu">Đã chọn "Chọn chỗ khác" nhưng cửa sổ chọn thư mục không hiện</td><td data-nhan="Cách khắc phục">Mở thư mục muốn chọn trong File Explorer, bấm vào thanh địa chỉ ở trên cùng, sao chép đường dẫn rồi dán vào chat với AI.</td></tr>
+              <tr><td data-nhan="Dấu hiệu">AI báo tài khoản AI đã hết lượt dùng</td><td data-nhan="Cách khắc phục">Chờ tới khi có lượt mới rồi nhắn AI làm tiếp. Không tự chuyển sang dịch vụ tính phí.</td></tr>
+              <tr><td data-nhan="Dấu hiệu">Mã QR hết hạn trước khi kịp quét</td><td data-nhan="Cách khắc phục">Nhắn AI tạo mã mới, rồi quét ngay khi mã hiện.</td></tr>
+              <tr><td data-nhan="Dấu hiệu">Đã nhắn <code>/id</code> hơn 1 phút mà AI chưa thấy</td><td data-nhan="Cách khắc phục">Bạn kiểm lại ba điều: tin được nhắn từ Zalo Quản Lý chứ không phải từ Zalo Bot, nhắn trong khung chat riêng với Zalo Bot chứ không phải trong nhóm, và tin chỉ có đúng <code>/id</code>, không có dấu cách. Sau đó nhắn lại.</td></tr>
             </tbody>
           </table></div>
 

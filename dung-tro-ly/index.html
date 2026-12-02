@@ -37,16 +37,16 @@
           <h1>Bài 4 · Dùng trợ lý trên Zalo</h1>
           <p>Bài này dùng hai tài khoản Zalo:</p>
           <ul>
-            <li><strong>Zalo Bot</strong>: tài khoản Zalo phụ bạn đã quét QR ở Bài 1. Đây là tài khoản tự trả lời tin nhắn.</li>
-            <li><strong>Zalo Quản Lý</strong>: tài khoản đã nhắn <code>/id</code> ở Bài 1. Đây là tài khoản của bạn, dùng để điều khiển trợ lý.</li>
+            <li><strong>Zalo Bot</strong> là tài khoản Zalo phụ bạn đã quét QR ở Bài 1, dùng để tự trả lời tin nhắn.</li>
+            <li><strong>Zalo Quản Lý</strong> là tài khoản đã nhắn <code>/id</code> ở Bài 1. Đây là tài khoản của bạn, dùng để điều khiển trợ lý.</li>
           </ul>
         </section>
 
         <section class="lesson step lesson-section" id="mo-tro-ly">
           <h2>1. Trợ lý chạy khi nào</h2>
           <p>Trợ lý chỉ trả lời khi chương trình trợ lý đang chạy trên máy tính của bạn.</p>
-          <p><strong>Bình thường bạn không phải làm gì.</strong> Lúc cài, AI đã bật chức năng tự chạy cùng máy tính. Mỗi khi bạn bật máy và đăng nhập Windows, trợ lý tự chạy trong một cửa sổ thu nhỏ trên thanh tác vụ (dải biểu tượng ở đáy màn hình). Từ lúc đó trợ lý nhận tin chat riêng và tin ở các nhóm đã bật trả lời.</p>
-          <p><strong>Khi nào trợ lý không chạy.</strong></p>
+          <p>Bình thường bạn không phải làm gì, vì lúc cài AI đã bật chức năng tự chạy cùng máy tính. Mỗi khi bạn bật máy và đăng nhập Windows, trợ lý tự chạy trong một cửa sổ thu nhỏ trên thanh tác vụ (dải biểu tượng ở đáy màn hình). Từ lúc đó trợ lý nhận tin chat riêng và tin ở các nhóm đã bật trả lời.</p>
+          <p>Trợ lý sẽ không chạy trong những trường hợp sau:</p>
           <ul>
             <li>Máy tắt, máy ngủ, hoặc máy bật nhưng còn dừng ở màn hình đăng nhập Windows.</li>
             <li>Cửa sổ thu nhỏ của trợ lý bị đóng.</li>
@@ -56,71 +56,69 @@
           <h3>Mở trợ lý khi nó không chạy</h3>
           <ol>
             <li>Mở ứng dụng AI trên máy tính.</li>
-            <li>Gửi AI:
+            <li>Gửi AI câu dưới đây:
               <div class="khung khung-lenh" data-nhan="Gửi AI">
                 <pre><code id="lenh-4">Mở lại trợ lý Zalo của tôi. Trợ lý đang chạy rồi thì báo tôi, không mở thêm. Phiên Zalo hết hạn thì mở mã QR để tôi quét bằng Zalo Bot, rồi báo tôi khi trợ lý đã nối Zalo. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).</code></pre>
                 <button type="button" data-copy="lenh-4">Sao chép</button>
               </div>
             </li>
             <li>AI kiểm trợ lý đã chạy chưa. Đã chạy thì AI báo đang chạy và không mở thêm, vì một Zalo Bot chỉ chạy được một trợ lý. Chưa chạy thì AI mở trợ lý. Phiên Zalo hết hạn thì AI mở mã QR, bạn quét bằng điện thoại của Zalo Bot.</li>
-            <li>Cửa sổ hiện dòng <code>Đã kết nối Zalo.</code> là trợ lý đã nối với Zalo. Để cửa sổ này mở suốt thời gian dùng.</li>
+            <li>Khi cửa sổ hiện dòng <code>Đã kết nối Zalo.</code>, trợ lý đã nối với Zalo. Bạn để cửa sổ này mở suốt thời gian dùng.</li>
           </ol>
           <div class="part-result">
-            <h3>Xong khi</h3>
-            <p>Bạn dùng Zalo Quản Lý nhắn riêng cho Zalo Bot một câu có trong bộ não, và trợ lý trả lời đúng.</p>
+            <p>Để chắc trợ lý đã chạy, bạn dùng Zalo Quản Lý nhắn riêng cho Zalo Bot một câu có trong bộ não. Trợ lý trả lời đúng là xong phần này.</p>
           </div>
           <div class="step-help">
-            <h3>Nếu không được</h3>
+            <h3>Nếu trợ lý vẫn không chạy</h3>
             <ul>
-              <li><strong>Trợ lý im lặng sau khi khởi động lại máy</strong>: kiểm máy đã đăng nhập Windows và không ngủ. Vẫn im lặng thì gửi câu lệnh ở bước 2. AI kiểm vì sao trợ lý không chạy, mở lại, và nhờ bạn quét mã QR nếu phiên Zalo đã hết hạn.</li>
-              <li><strong>Cửa sổ báo "Zalo không nhận phiên đã lưu"</strong>: phiên đăng nhập Zalo đã hết hạn. Báo AI dòng này. AI mở mã QR, bạn quét bằng điện thoại của Zalo Bot.</li>
-              <li><strong>Cửa sổ báo "Zalo báo tài khoản này vừa mở kết nối bot ở nơi khác"</strong>: có hai trợ lý cùng chạy một Zalo Bot, thường trên hai máy hoặc từ hai thư mục cài. Nhờ AI kiểm và chỉ giữ một, vì một Zalo Bot chỉ chạy được một trợ lý.</li>
+              <li>Nếu <strong>trợ lý im lặng sau khi khởi động lại máy</strong>, bạn kiểm máy đã đăng nhập Windows và không ngủ. Nếu vẫn im lặng, bạn gửi câu lệnh ở bước 2 để AI tìm xem vì sao trợ lý không chạy, mở lại, và nhờ bạn quét mã QR nếu phiên Zalo đã hết hạn.</li>
+              <li>Nếu <strong>cửa sổ báo "Zalo không nhận phiên đã lưu"</strong>, nghĩa là phiên đăng nhập Zalo đã hết hạn. Bạn báo AI dòng này, AI sẽ mở mã QR để bạn quét bằng điện thoại của Zalo Bot.</li>
+              <li>Nếu <strong>cửa sổ báo "Zalo báo tài khoản này vừa mở kết nối bot ở nơi khác"</strong>, nghĩa là có hai trợ lý cùng chạy một Zalo Bot, thường trên hai máy hoặc từ hai thư mục cài. Bạn nhờ AI kiểm và chỉ giữ một, vì một Zalo Bot chỉ chạy được một trợ lý.</li>
             </ul>
           </div>
         </section>
 
         <section class="lesson step lesson-section" id="chat-rieng">
           <h2>2. Chat riêng với trợ lý</h2>
-          <p>Nhân viên, khách nhắn riêng với Zalo Bot và nhận câu trả lời từ bộ não.</p>
-          <p><strong>Trợ lý làm gì và không làm gì.</strong> Zalo Quản Lý nhắn riêng là hỏi được ngay, không cần làm gì thêm. Với người khác, trợ lý chỉ trả lời người đã được cấp quyền. Người được cấp quyền chỉ hỏi được, không điều khiển được trợ lý: họ nhắn <code>/tat</code> thì trợ lý vẫn chạy.</p>
-          <p><strong>Vì sao phải cấp quyền.</strong> Ai biết Zalo Bot cũng nhắn được cho nó. Nếu trợ lý trả lời mọi người, người lạ sẽ đọc được thông tin trong bộ não và dùng hết lượt AI của bạn. Vì vậy mỗi người phải được cấp quyền riêng.</p>
-          <h3>Các bước</h3>
+          <p>Nhân viên hay khách có thể nhắn riêng với Zalo Bot và nhận câu trả lời từ bộ não.</p>
+          <p>Zalo Quản Lý nhắn riêng là hỏi được ngay, không cần làm gì thêm. Với người khác, trợ lý chỉ trả lời khi người đó đã được cấp quyền. Người được cấp quyền chỉ hỏi được chứ không điều khiển được trợ lý: họ nhắn <code>/tat</code> thì trợ lý vẫn chạy.</p>
+          <p>Cần cấp quyền cho từng người vì ai biết Zalo Bot cũng nhắn được cho nó. Nếu trợ lý trả lời mọi người, người lạ sẽ đọc được thông tin trong bộ não và dùng hết lượt AI của bạn.</p>
+          <h3>Cách cấp quyền cho một người</h3>
           <ol>
-            <li><strong>Người cần cấp quyền nhắn riêng cho Zalo Bot một câu bất kỳ</strong>, bằng Zalo của chính họ. Vì sao: mỗi tài khoản Zalo có một mã số riêng. Tin nhắn này giúp máy ghi lại mã số của người đó để AI lấy ra.</li>
+            <li><strong>Người cần cấp quyền nhắn riêng cho Zalo Bot một câu bất kỳ</strong>, bằng Zalo của chính họ. Mỗi tài khoản Zalo có một mã số riêng, và tin nhắn này giúp máy ghi lại mã số của người đó để AI lấy ra.</li>
             <li><strong>Bạn gửi AI câu dưới đây</strong>, trên máy chạy trợ lý.
               <div class="khung khung-lenh" data-nhan="Gửi AI">
                 <pre><code id="lenh-4b">Cấp quyền hỏi trợ lý Zalo trong chat riêng cho người vừa nhắn tin cho Zalo Bot. Đọc tên Zalo của người đó và hỏi tôi có đúng người không, đúng thì chỉ cấp cho người đó. Xong thì báo tôi. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).</code></pre>
                 <button type="button" data-copy="lenh-4b">Sao chép</button>
               </div>
-              <p>AI tìm tin vừa nhắn và đọc ra tên Zalo của người gửi. AI hỏi bạn đó có đúng người không. Bạn trả lời đúng hoặc không đúng. Đúng thì AI ghi mã số người đó vào danh sách được hỏi.</p>
+              <p>AI tìm tin vừa nhắn, đọc ra tên Zalo của người gửi và hỏi bạn đó có đúng người không. Bạn trả lời đúng hoặc không đúng. Nếu đúng, AI ghi mã số người đó vào danh sách được hỏi.</p>
             </li>
             <li><strong>Người đó hỏi thử một câu có trong bộ não.</strong></li>
           </ol>
           <div class="part-result">
-            <h3>Xong khi</h3>
-            <p>Người được cấp quyền nhận đúng câu trả lời. Họ nhắn thử <code>/tat</code> và trợ lý vẫn chạy.</p>
+            <p>Phần này xong khi người được cấp quyền nhận đúng câu trả lời, và khi họ nhắn thử <code>/tat</code> thì trợ lý vẫn chạy.</p>
           </div>
           <div class="step-help">
-            <h3>Nếu không được</h3>
+            <h3>Nếu cấp quyền chưa được</h3>
             <ul>
-              <li><strong>AI không tìm thấy tin của người đó</strong>: trợ lý chưa chạy lúc họ nhắn. Mở trợ lý (phần 1), nhờ họ nhắn lại, rồi gửi lại câu lệnh.</li>
-              <li><strong>Tên AI đọc ra không phải người bạn muốn</strong>: trả lời không đúng. Nhờ đúng người đó nhắn lại, rồi gửi lại câu lệnh ngay sau tin của họ.</li>
-              <li><strong>Người đó hỏi mà trợ lý không trả lời</strong>: kiểm cửa sổ trợ lý còn mở. Nhờ AI kiểm mã số của người đó đã có trong danh sách chưa.</li>
+              <li>Nếu <strong>AI không tìm thấy tin của người đó</strong>, nghĩa là trợ lý chưa chạy lúc họ nhắn. Bạn mở trợ lý (phần 1), nhờ họ nhắn lại, rồi gửi lại câu lệnh.</li>
+              <li>Nếu <strong>tên AI đọc ra không phải người bạn muốn</strong>, bạn trả lời không đúng, nhờ đúng người đó nhắn lại, rồi gửi lại câu lệnh ngay sau tin của họ.</li>
+              <li>Nếu <strong>người đó hỏi mà trợ lý không trả lời</strong>, bạn kiểm cửa sổ trợ lý còn mở không, rồi nhờ AI kiểm mã số của người đó đã có trong danh sách chưa.</li>
             </ul>
           </div>
         </section>
 
         <section class="lesson step lesson-section" id="chat-nhom">
           <h2>3. Trợ lý trong nhóm Zalo</h2>
-          <p>Thành viên nhóm hỏi trợ lý ngay trong nhóm, cả nhóm cùng thấy câu trả lời.</p>
-          <p><strong>Trợ lý làm gì trong nhóm.</strong></p>
+          <p>Thành viên nhóm có thể hỏi trợ lý ngay trong nhóm, và cả nhóm cùng thấy câu trả lời.</p>
+          <p>Trong nhóm, trợ lý làm việc theo cách sau:</p>
           <ul>
             <li>Chỉ trả lời khi có người gắn tên Zalo Bot (gõ @ rồi chọn Zalo Bot), hoặc khi có người bấm Trả lời vào một tin của trợ lý.</li>
             <li>Trả lời ngay dưới tin hỏi, để mọi người biết câu trả lời dành cho câu nào.</li>
             <li>Trả lời dựa trên bộ não và tối đa 24 tin chữ gần nhất của nhóm. Muốn trợ lý trong nhóm không dùng bộ não thì tắt chức năng ở phần 4.</li>
             <li>Mỗi lúc trả lời một câu. Đang trả lời mà có người hỏi tiếp, trợ lý nhắn: <code>Bot đang trả lời câu trước. Anh/chị có thể @ bot lại sau.</code></li>
           </ul>
-          <p><strong>Trợ lý không làm gì trong nhóm.</strong></p>
+          <p>Trợ lý cũng có những việc không làm trong nhóm:</p>
           <ul>
             <li>Không tự chen vào cuộc trò chuyện. Tin không gắn tên trợ lý thì trợ lý không trả lời.</li>
             <li>Không trả lời người chưa được phép hỏi. Người đó gắn tên trợ lý thì trợ lý im lặng.</li>
@@ -177,25 +175,25 @@
             <figcaption class="so-do-chu-thich">Thêm Zalo Bot vào nhóm chưa đủ: nhóm phải được bật trả lời thì trợ lý mới trả lời trong nhóm đó. Trợ lý im lặng là đúng thiết kế, để người lạ không dùng được trợ lý.</figcaption>
           </figure>
 
-          <h3>Vì sao phải làm hai bước</h3>
+          <h3>Vì sao bật trả lời trong nhóm cần hai bước</h3>
           <p>Đây là chỗ dễ nhầm nhất. Thêm Zalo Bot vào nhóm <strong>chưa</strong> làm trợ lý trả lời trong nhóm đó.</p>
           <div class="table"><table class="bang-the">
-            <thead><tr><th>Bước</th><th>Làm ở đâu</th><th>Để làm gì</th><th>Thiếu bước này thì</th></tr></thead>
+            <thead><tr><th>Bước</th><th>Làm ở đâu</th><th>Bước này giúp gì</th><th>Nếu bỏ qua bước này</th></tr></thead>
             <tbody>
-              <tr><td data-nhan="Bước">Bước 1. Thêm Zalo Bot vào nhóm</td><td data-nhan="Làm ở đâu">Zalo trên điện thoại, bằng tài khoản nào trong nhóm cũng được</td><td data-nhan="Để làm gì">Trợ lý nhìn thấy tin nhắn trong nhóm</td><td data-nhan="Thiếu bước này thì">Trợ lý không thấy câu hỏi nên không trả lời được</td></tr>
-              <tr><td data-nhan="Bước">Bước 2. Bật trả lời cho nhóm</td><td data-nhan="Làm ở đâu">AI trên máy, hoặc Zalo Quản Lý nhắn lệnh cho Zalo Bot</td><td data-nhan="Để làm gì">Đưa nhóm vào danh sách nhóm được trả lời, lưu trên máy của bạn</td><td data-nhan="Thiếu bước này thì">Trợ lý thấy câu hỏi nhưng vẫn im lặng</td></tr>
+              <tr><td data-nhan="Bước">Bước 1. Thêm Zalo Bot vào nhóm</td><td data-nhan="Làm ở đâu">Zalo trên điện thoại, bằng tài khoản nào trong nhóm cũng được</td><td data-nhan="Bước này giúp gì">Trợ lý nhìn thấy tin nhắn trong nhóm</td><td data-nhan="Nếu bỏ qua bước này">Trợ lý không thấy câu hỏi nên không trả lời được</td></tr>
+              <tr><td data-nhan="Bước">Bước 2. Bật trả lời cho nhóm</td><td data-nhan="Làm ở đâu">AI trên máy, hoặc Zalo Quản Lý nhắn lệnh cho Zalo Bot</td><td data-nhan="Bước này giúp gì">Đưa nhóm vào danh sách nhóm được trả lời, lưu trên máy của bạn</td><td data-nhan="Nếu bỏ qua bước này">Trợ lý thấy câu hỏi nhưng vẫn im lặng</td></tr>
             </tbody>
           </table></div>
-          <p>Vì sao trợ lý không tự trả lời ngay khi được thêm vào nhóm: ai dùng Zalo cũng kéo được Zalo Bot vào một nhóm lạ. Nếu cứ vào nhóm là trả lời, người lạ sẽ đọc được bộ não và dùng lượt AI của bạn. Bước 2 chỉ bạn làm được, nên chỉ những nhóm bạn chọn mới được trợ lý trả lời.</p>
+          <p>Trợ lý không tự trả lời ngay khi được thêm vào nhóm vì ai dùng Zalo cũng kéo được Zalo Bot vào một nhóm lạ. Nếu cứ vào nhóm là trả lời, người lạ sẽ đọc được bộ não và dùng lượt AI của bạn. Bước 2 chỉ bạn làm được, nên chỉ những nhóm bạn chọn mới được trợ lý trả lời.</p>
 
           <h3>Bước 1. Thêm Zalo Bot vào nhóm</h3>
           <ul>
             <li>Dùng Zalo trên điện thoại. Thành viên nào trong nhóm có quyền thêm người cũng làm được, không bắt buộc là Zalo Quản Lý.</li>
             <li>Mở nhóm, chọn thêm thành viên, tìm Zalo Bot, thêm vào. Nhóm bật chế độ duyệt thành viên thì trưởng nhóm hoặc phó nhóm phải duyệt.</li>
-            <li>Cần thêm vì trợ lý chỉ thấy tin của nhóm mà nó là thành viên.</li>
+            <li>Phải thêm Zalo Bot vào nhóm vì trợ lý chỉ thấy tin của nhóm mà nó là thành viên.</li>
             <li><strong>Ghi lại tên nhóm</strong> đúng từng chữ như trên Zalo: đủ dấu, đúng chữ hoa chữ thường, đúng dấu cách. Bước 2 cần tên này. Trợ lý đang ở hai nhóm cùng tên thì đổi tên một nhóm, vì trợ lý không phân biệt được hai nhóm trùng tên.</li>
           </ul>
-          <p>Bước này hoàn tất khi Zalo Bot có trong danh sách thành viên nhóm. Lúc này trợ lý chưa trả lời trong nhóm. Đó là đúng, vì còn Bước 2.</p>
+          <p>Bước này xong khi Zalo Bot có trong danh sách thành viên nhóm. Lúc này trợ lý chưa trả lời trong nhóm, và như vậy là đúng vì còn Bước 2.</p>
 
           <h3>Bước 2. Bật trả lời cho nhóm</h3>
           <p>Có hai cách: cách A nhờ AI trên máy, cách B nhắn lệnh <code>/themnhom</code> trên Zalo.</p>
@@ -206,7 +204,7 @@
               <tr><td>Từ nhóm thứ hai</td><td>Cách A hoặc cách B (lệnh <code>/themnhom</code>)</td></tr>
             </tbody>
           </table></div>
-          <p class="step-note"><strong>Vì sao nhóm đầu tiên phải nhờ AI trên máy.</strong> Lúc mới cài, trợ lý chưa có phần quản lý nhóm, nên chưa hiểu lệnh <code>/themnhom</code>. Lần đầu, AI trên máy tạo phần này và ghi nhóm đầu tiên vào đó. Từ đó trở đi trợ lý hiểu lệnh, nên từ nhóm thứ hai bạn nhắn <code>/themnhom</code> ngay trên Zalo được, không cần mở máy tính.</p>
+          <p class="step-note"><strong>Nhóm đầu tiên phải nhờ AI trên máy</strong> vì lúc mới cài, trợ lý chưa có phần quản lý nhóm, nên chưa hiểu lệnh <code>/themnhom</code>. Lần đầu, AI trên máy tạo phần này và ghi nhóm đầu tiên vào đó. Từ đó trở đi trợ lý hiểu lệnh, nên từ nhóm thứ hai bạn nhắn <code>/themnhom</code> ngay trên Zalo được, không cần mở máy tính.</p>
 
           <h4>Cách A. Nhờ AI trên máy</h4>
           <ol>
@@ -217,27 +215,27 @@
                 <button type="button" data-copy="lenh-4c">Sao chép</button>
               </div>
             </li>
-            <li>AI hỏi: <strong>"Trong nhóm này, ai được hỏi trợ lý? 1. Chỉ bạn 2. Một số người 3. Mọi thành viên"</strong>. Bạn chọn một số:
+            <li>AI sẽ hỏi <strong>"Trong nhóm này, ai được hỏi trợ lý? 1. Chỉ bạn 2. Một số người 3. Mọi thành viên"</strong>. Bạn chọn một số:
               <ul>
-                <li><strong>1. Chỉ bạn</strong>: chỉ Zalo Quản Lý hỏi được. Hợp với nhóm có khách hoặc người ngoài, vì người khác không dùng được lượt AI của bạn.</li>
-                <li><strong>2. Một số người</strong>: chỉ những người bạn chọn hỏi được. AI cần mã số của từng người, nên mỗi người phải nhắn riêng cho Zalo Bot một câu trước, giống phần 2. AI sẽ đọc tên từng người cho bạn xác nhận.</li>
-                <li><strong>3. Mọi thành viên</strong>: ai trong nhóm cũng hỏi được, kể cả người mới vào nhóm sau này. Hợp với nhóm nội bộ tin cậy.</li>
+                <li><strong>1. Chỉ bạn</strong> nghĩa là chỉ Zalo Quản Lý hỏi được. Cách này hợp với nhóm có khách hoặc người ngoài, vì người khác không dùng được lượt AI của bạn.</li>
+                <li><strong>2. Một số người</strong> nghĩa là chỉ những người bạn chọn hỏi được. AI cần mã số của từng người, nên mỗi người phải nhắn riêng cho Zalo Bot một câu trước, giống phần 2. AI sẽ đọc tên từng người cho bạn xác nhận.</li>
+                <li><strong>3. Mọi thành viên</strong> nghĩa là ai trong nhóm cũng hỏi được, kể cả người mới vào nhóm sau này. Cách này hợp với nhóm nội bộ tin cậy.</li>
               </ul>
             </li>
-            <li>AI hỏi: <strong>"Có cho trợ lý đọc tệp và link gửi trong nhóm không?"</strong>
+            <li>Tiếp theo, AI hỏi <strong>"Có cho trợ lý đọc tệp và link gửi trong nhóm không?"</strong>
               <ul>
-                <li><strong>Có</strong>: trợ lý mở tệp hoặc link chỉ khi chính Zalo Quản Lý bấm Trả lời vào tệp đó rồi gắn tên trợ lý kèm câu hỏi. Người khác gửi tệp thì trợ lý không mở.</li>
-                <li><strong>Không</strong>: trợ lý bỏ qua mọi tệp và link trong nhóm.</li>
+                <li>Trả lời <strong>Có</strong> thì trợ lý mở tệp hoặc link, nhưng chỉ khi chính Zalo Quản Lý bấm Trả lời vào tệp đó rồi gắn tên trợ lý kèm câu hỏi. Người khác gửi tệp thì trợ lý không mở.</li>
+                <li>Trả lời <strong>Không</strong> thì trợ lý bỏ qua mọi tệp và link trong nhóm.</li>
               </ul>
             </li>
             <li>AI tạm dừng trợ lý, ghi nhóm vào danh sách, kiểm lại, rồi mở lại trợ lý. Trong lúc này trợ lý tạm không trả lời.</li>
           </ol>
-          <p>Bước này hoàn tất khi AI báo đã mở lại trợ lý. Zalo Quản Lý nhắn riêng <code>/nhom</code> cho Zalo Bot và thấy một dòng có tên nhóm, ví dụ <code>Nhóm Kinh doanh: đang bật (người được cấp quyền)</code>.</p>
+          <p>Cách A xong khi AI báo đã mở lại trợ lý. Để kiểm, Zalo Quản Lý nhắn riêng <code>/nhom</code> cho Zalo Bot sẽ thấy một dòng có tên nhóm, ví dụ <code>Nhóm Kinh doanh: đang bật (người được cấp quyền)</code>.</p>
 
           <h4>Cách B. Nhắn lệnh /themnhom (từ nhóm thứ hai)</h4>
           <ol>
-            <li>Mở Zalo bằng <strong>Zalo Quản Lý</strong>. Vào <strong>chat riêng với Zalo Bot</strong>. Không gõ lệnh trong nhóm, vì trợ lý chỉ nhận lệnh trong chat riêng với Zalo Quản Lý.</li>
-            <li>Gõ <code>/themnhom</code>, một dấu cách, rồi tên nhóm. Ví dụ: <code>/themnhom Nhóm Kinh doanh</code>. Gửi đi.
+            <li>Mở Zalo bằng <strong>Zalo Quản Lý</strong> và vào <strong>chat riêng với Zalo Bot</strong>. Không gõ lệnh trong nhóm, vì trợ lý chỉ nhận lệnh trong chat riêng với Zalo Quản Lý.</li>
+            <li>Gõ <code>/themnhom</code>, thêm một dấu cách và tên nhóm, ví dụ <code>/themnhom Nhóm Kinh doanh</code>, rồi gửi đi.
               <ul>
                 <li>Chữ lệnh viết hoa hay viết thường đều được.</li>
                 <li>Tên nhóm phải giống hệt tên trên Zalo: đủ dấu, đúng chữ hoa chữ thường, đúng dấu cách giữa các chữ. Cách chắc nhất là sao chép tên từ trang thông tin nhóm rồi dán vào.</li>
@@ -247,22 +245,22 @@
             <li>Đọc câu trợ lý trả lời và đối chiếu với bảng dưới.</li>
           </ol>
           <div class="table"><table class="bang-the">
-            <thead><tr><th>Trợ lý trả lời</th><th>Nghĩa là</th><th>Bạn làm gì</th></tr></thead>
+            <thead><tr><th>Trợ lý trả lời</th><th>Nghĩa là</th><th>Cách xử lý</th></tr></thead>
             <tbody>
-              <tr><td data-nhan="Trợ lý trả lời"><code>Đã nối nhóm [tên nhóm] để hỏi đáp.</code></td><td data-nhan="Nghĩa là">Thành công. Trợ lý trả lời trong nhóm đó ngay, không cần mở lại trợ lý.</td><td data-nhan="Bạn làm gì">Làm Bước 3.</td></tr>
-              <tr><td data-nhan="Trợ lý trả lời"><code>Bot cần tìm đúng một nhóm có tên này. Kiểm tra tên nhóm và An Winnet đã tham gia, rồi gửi lại.</code></td><td data-nhan="Nghĩa là">Trợ lý không tìm thấy nhóm có đúng tên này, hoặc thấy hai nhóm trùng tên. "An Winnet" là tên có sẵn trong câu báo của chương trình. Bạn hiểu đó là Zalo Bot của bạn.</td><td data-nhan="Bạn làm gì">Kiểm Zalo Bot đã ở trong nhóm (Bước 1). Sao chép lại tên nhóm và gửi lại. Có hai nhóm trùng tên thì đổi tên một nhóm.</td></tr>
-              <tr><td data-nhan="Trợ lý trả lời"><code>Nhóm [tên nhóm] đã nối. Gõ /nhom để xem trạng thái hỏi đáp.</code> hoặc <code>Nhóm này đã nối. Gõ /nhom để xem tên và trạng thái hỏi đáp.</code></td><td data-nhan="Nghĩa là">Nhóm này đã được bật từ trước.</td><td data-nhan="Bạn làm gì">Nhắn <code>/nhom</code> để xem. Nhóm đang tạm dừng thì nhắn <code>/batnhom</code> kèm tên nhóm.</td></tr>
-              <tr><td data-nhan="Trợ lý trả lời"><code>Bot chưa kiểm được danh sách nhóm Zalo. Anh/chị thử lại sau.</code></td><td data-nhan="Nghĩa là">Trợ lý chưa lấy được danh sách nhóm từ Zalo, thường do mạng hoặc kết nối Zalo lúc đó.</td><td data-nhan="Bạn làm gì">Đợi vài phút rồi gửi lại.</td></tr>
-              <tr><td data-nhan="Trợ lý trả lời"><code>Chưa lưu được nhóm mới. Bot giữ nguyên các nhóm đang nối.</code></td><td data-nhan="Nghĩa là">Máy chưa lưu được nhóm mới. Các nhóm cũ vẫn chạy bình thường.</td><td data-nhan="Bạn làm gì">Dùng cách A.</td></tr>
-              <tr><td data-nhan="Trợ lý trả lời"><code>Gõ /themnhom theo sau là tên nhóm.</code></td><td data-nhan="Nghĩa là">Tin thiếu tên nhóm.</td><td data-nhan="Bạn làm gì">Gửi lại kèm tên nhóm.</td></tr>
-              <tr><td data-nhan="Trợ lý trả lời"><code>Bot chưa thể thêm nhóm với tên này.</code></td><td data-nhan="Nghĩa là">Tên gửi đi dài hơn 200 ký tự.</td><td data-nhan="Bạn làm gì">Kiểm lại, chỉ dán đúng tên nhóm.</td></tr>
-              <tr><td data-nhan="Trợ lý trả lời">Không có câu nào ở trên. Trợ lý trả lời như một câu hỏi thường, hoặc im lặng.</td><td data-nhan="Nghĩa là">Trợ lý chưa hiểu lệnh. Thường do chưa bật nhóm đầu tiên, do tin gửi từ tài khoản không phải Zalo Quản Lý, hoặc do gõ lệnh trong nhóm.</td><td data-nhan="Bạn làm gì">Kiểm đang nhắn từ Zalo Quản Lý, trong chat riêng. Chưa bật nhóm đầu tiên thì dùng cách A.</td></tr>
+              <tr><td data-nhan="Trợ lý trả lời"><code>Đã nối nhóm [tên nhóm] để hỏi đáp.</code></td><td data-nhan="Nghĩa là">Đã bật thành công. Trợ lý trả lời trong nhóm đó ngay, không cần mở lại trợ lý.</td><td data-nhan="Cách xử lý">Làm Bước 3.</td></tr>
+              <tr><td data-nhan="Trợ lý trả lời"><code>Bot cần tìm đúng một nhóm có tên này. Kiểm tra tên nhóm và An Winnet đã tham gia, rồi gửi lại.</code></td><td data-nhan="Nghĩa là">Trợ lý không tìm thấy nhóm có đúng tên này, hoặc thấy hai nhóm trùng tên. "An Winnet" là tên có sẵn trong câu báo của chương trình, bạn hiểu đó là Zalo Bot của bạn.</td><td data-nhan="Cách xử lý">Kiểm Zalo Bot đã ở trong nhóm (Bước 1), sao chép lại tên nhóm rồi gửi lại. Nếu có hai nhóm trùng tên, bạn đổi tên một nhóm.</td></tr>
+              <tr><td data-nhan="Trợ lý trả lời"><code>Nhóm [tên nhóm] đã nối. Gõ /nhom để xem trạng thái hỏi đáp.</code> hoặc <code>Nhóm này đã nối. Gõ /nhom để xem tên và trạng thái hỏi đáp.</code></td><td data-nhan="Nghĩa là">Nhóm này đã được bật từ trước.</td><td data-nhan="Cách xử lý">Nhắn <code>/nhom</code> để xem. Nếu nhóm đang tạm dừng, bạn nhắn <code>/batnhom</code> kèm tên nhóm.</td></tr>
+              <tr><td data-nhan="Trợ lý trả lời"><code>Bot chưa kiểm được danh sách nhóm Zalo. Anh/chị thử lại sau.</code></td><td data-nhan="Nghĩa là">Trợ lý chưa lấy được danh sách nhóm từ Zalo, thường do mạng hoặc kết nối Zalo lúc đó.</td><td data-nhan="Cách xử lý">Đợi vài phút rồi gửi lại.</td></tr>
+              <tr><td data-nhan="Trợ lý trả lời"><code>Chưa lưu được nhóm mới. Bot giữ nguyên các nhóm đang nối.</code></td><td data-nhan="Nghĩa là">Máy chưa lưu được nhóm mới. Các nhóm cũ vẫn chạy bình thường.</td><td data-nhan="Cách xử lý">Dùng cách A.</td></tr>
+              <tr><td data-nhan="Trợ lý trả lời"><code>Gõ /themnhom theo sau là tên nhóm.</code></td><td data-nhan="Nghĩa là">Tin thiếu tên nhóm.</td><td data-nhan="Cách xử lý">Gửi lại kèm tên nhóm.</td></tr>
+              <tr><td data-nhan="Trợ lý trả lời"><code>Bot chưa thể thêm nhóm với tên này.</code></td><td data-nhan="Nghĩa là">Tên gửi đi dài hơn 200 ký tự.</td><td data-nhan="Cách xử lý">Kiểm lại, chỉ dán đúng tên nhóm.</td></tr>
+              <tr><td data-nhan="Trợ lý trả lời">Không có câu nào ở trên. Trợ lý trả lời như một câu hỏi thường, hoặc im lặng.</td><td data-nhan="Nghĩa là">Trợ lý chưa hiểu lệnh. Thường do chưa bật nhóm đầu tiên, do tin gửi từ tài khoản không phải Zalo Quản Lý, hoặc do gõ lệnh trong nhóm.</td><td data-nhan="Cách xử lý">Kiểm lại bạn đang nhắn từ Zalo Quản Lý, trong chat riêng. Nếu chưa bật nhóm đầu tiên, bạn dùng cách A.</td></tr>
             </tbody>
           </table></div>
-          <p><strong>Nhóm bật bằng lệnh có sẵn hai cài đặt.</strong> Chỉ Zalo Quản Lý được hỏi. Trợ lý được đọc tệp và link, nhưng chỉ khi Zalo Quản Lý hỏi. Muốn đổi:</p>
+          <p>Nhóm bật bằng lệnh sẽ có sẵn hai cài đặt: chỉ Zalo Quản Lý được hỏi, và trợ lý được đọc tệp và link nhưng chỉ khi Zalo Quản Lý hỏi. Muốn đổi, bạn làm như sau:</p>
           <ul>
-            <li>Cho mọi thành viên hỏi: nhắn <code>/mothanhvien</code> kèm tên nhóm (xem phần 5).</li>
-            <li>Chỉ cho một số người hỏi, hoặc tắt đọc tệp: gửi AI câu dưới đây.
+            <li>Để cho mọi thành viên hỏi, bạn nhắn <code>/mothanhvien</code> kèm tên nhóm (xem phần 5).</li>
+            <li>Để chỉ cho một số người hỏi, hoặc tắt đọc tệp, bạn gửi AI câu dưới đây.
               <div class="khung khung-lenh" data-nhan="Gửi AI">
                 <pre><code id="lenh-4e">Đổi cài đặt trả lời cho nhóm Zalo [tên nhóm đúng như trên Zalo] trên trợ lý Zalo của tôi. Hỏi lại tôi ai được hỏi trợ lý trong nhóm (chỉ tôi, một vài người hay cả nhóm) và có cho trợ lý đọc tệp gửi trong nhóm không. Chỉ sửa nhóm đó, giữ nguyên các nhóm khác, mở lại trợ lý rồi báo tôi khi xong. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).</code></pre>
                 <button type="button" data-copy="lenh-4e">Sao chép</button>
@@ -275,27 +273,26 @@
           <ol>
             <li>Dùng một tài khoản được phép hỏi. Zalo Quản Lý luôn được phép.</li>
             <li>Trong nhóm, gõ <code>@</code>. Zalo hiện danh sách thành viên. <strong>Bấm chọn đúng Zalo Bot</strong> trong danh sách đó. Gõ tay tên trợ lý mà không bấm chọn thì không tính là gắn tên, và trợ lý không trả lời.</li>
-            <li>Gõ tiếp câu hỏi rồi gửi. Cách khác: bấm giữ một tin của trợ lý, chọn Trả lời, gõ câu hỏi rồi gửi.</li>
+            <li>Gõ tiếp câu hỏi rồi gửi. Bạn cũng có thể bấm giữ một tin của trợ lý, chọn Trả lời, gõ câu hỏi rồi gửi.</li>
             <li>Chờ trợ lý trả lời. Trợ lý phải hỏi AI trên máy nên cần một lúc, không có thời gian cố định. Đừng gửi lại liên tục, vì trợ lý chỉ trả lời từng câu một.</li>
           </ol>
           <div class="part-result">
-            <h3>Xong khi</h3>
-            <p>Trợ lý trả lời đúng một câu có trong bộ não, ngay dưới tin hỏi trong nhóm.</p>
+            <p>Phần này xong khi trợ lý trả lời đúng một câu có trong bộ não, ngay dưới tin hỏi trong nhóm.</p>
           </div>
           <div class="step-help">
-            <h3>Nếu không được</h3>
+            <h3>Nếu trợ lý chưa trả lời trong nhóm</h3>
             <ul>
-              <li><strong>Trợ lý im lặng</strong>: kiểm đã bấm chọn Zalo Bot trong danh sách @. Kiểm người hỏi được phép hỏi: Zalo Quản Lý nhắn <code>/nhom</code> để xem nhóm cho "mọi thành viên" hay "người được cấp quyền".</li>
-              <li><strong><code>/nhom</code> báo nhóm "tạm dừng"</strong>: nhắn <code>/batnhom</code> kèm tên nhóm.</li>
-              <li><strong><code>/nhom</code> không có tên nhóm này</strong>: Bước 2 chưa xong. Làm lại Bước 2.</li>
-              <li><strong>Cả chat riêng cũng im lặng</strong>: kiểm cửa sổ trợ lý còn mở (phần 1). Trợ lý từng bị tắt bằng <code>/tat</code> thì Zalo Quản Lý nhắn <code>/bat</code>.</li>
+              <li>Nếu <strong>trợ lý im lặng</strong>, bạn kiểm đã bấm chọn Zalo Bot trong danh sách @ chưa, và người hỏi có được phép hỏi không. Để biết, Zalo Quản Lý nhắn <code>/nhom</code> xem nhóm đang cho "mọi thành viên" hay "người được cấp quyền".</li>
+              <li>Nếu <strong><code>/nhom</code> báo nhóm "tạm dừng"</strong>, bạn nhắn <code>/batnhom</code> kèm tên nhóm.</li>
+              <li>Nếu <strong><code>/nhom</code> không có tên nhóm này</strong>, nghĩa là Bước 2 chưa xong, bạn làm lại Bước 2.</li>
+              <li>Nếu <strong>cả chat riêng cũng im lặng</strong>, bạn kiểm cửa sổ trợ lý còn mở không (phần 1). Nếu trợ lý từng bị tắt bằng <code>/tat</code>, Zalo Quản Lý nhắn <code>/bat</code>.</li>
             </ul>
           </div>
         </section>
 
         <section class="lesson step lesson-section" id="bo-nao-nhom">
           <h2>4. Chức năng trả lời trong nhóm theo bộ não</h2>
-          <p><strong>Chức năng này là gì.</strong> Chức năng này quyết định trợ lý trong nhóm Zalo có được dùng thông tin trong bộ não để trả lời hay không. Bộ não là các trang thông tin bạn đã nạp cho trợ lý: sản phẩm, giá, quy trình. Chức năng đã được bật sẵn khi cài.</p>
+          <p>Chức năng này quyết định trợ lý trong nhóm Zalo có được dùng thông tin trong bộ não để trả lời hay không. Bộ não là các trang thông tin bạn đã nạp cho trợ lý: sản phẩm, giá, quy trình. Chức năng đã được bật sẵn khi cài.</p>
           <div class="table"><table class="bang-the">
             <thead><tr><th>Trạng thái</th><th>Trợ lý trả lời dựa vào</th><th>Nên dùng khi</th></tr></thead>
             <tbody>
@@ -303,57 +300,56 @@
               <tr><td data-nhan="Trạng thái">Tắt</td><td data-nhan="Trợ lý trả lời dựa vào">Chỉ tin nhắn trong nhóm và tệp gửi vào nhóm</td><td data-nhan="Nên dùng khi">Nhóm có người không nên thấy thông tin trong bộ não, ví dụ nhóm với đối tác hay khách bên ngoài, và bạn chỉ cần trợ lý tóm tắt, trả lời về chuyện đang bàn trong nhóm</td></tr>
             </tbody>
           </table></div>
-          <p><strong>Nên tắt khi nào.</strong> Tắt khi bộ não có thông tin nội bộ mà người trong nhóm không được biết, như giá vốn, quy trình riêng của đơn vị. Lý do: khi chức năng bật, ai được hỏi trong nhóm cũng nhận được câu trả lời lấy từ bộ não. Nếu mọi nhóm của bạn đều là nhóm nội bộ hoặc nhóm cần hỏi đáp sản phẩm, cứ để bật.</p>
-          <p><strong>Áp cho mọi nhóm cùng lúc.</strong> Chức năng không chỉnh riêng được cho từng nhóm. Chat riêng không bị ảnh hưởng: trong chat riêng, trợ lý luôn trả lời theo bộ não.</p>
+          <p>Bạn nên tắt chức năng này khi bộ não có thông tin nội bộ mà người trong nhóm không được biết, như giá vốn, quy trình riêng của đơn vị, vì khi chức năng bật, ai được hỏi trong nhóm cũng nhận được câu trả lời lấy từ bộ não. Nếu mọi nhóm của bạn đều là nhóm nội bộ hoặc nhóm cần hỏi đáp sản phẩm, cứ để bật.</p>
+          <p>Chức năng này áp cho mọi nhóm cùng lúc, không chỉnh riêng được cho từng nhóm. Chat riêng không bị ảnh hưởng, vì trong chat riêng trợ lý luôn trả lời theo bộ não.</p>
           <h3>Cách tắt và bật lại</h3>
           <p>Gửi AI trên máy chạy trợ lý một trong hai câu. Đổi xong có tác dụng từ câu hỏi kế tiếp, không cần mở lại trợ lý.</p>
-          <p>Tắt chức năng:</p>
+          <p>Để tắt chức năng, bạn gửi:</p>
           <div class="khung khung-lenh" data-nhan="Gửi AI">
             <pre><code id="lenh-4d">Tắt chức năng trả lời nhóm theo bộ não trên trợ lý Zalo của tôi, để trong nhóm trợ lý chỉ dựa vào tin nhắn của nhóm. Chat riêng giữ nguyên. Báo tôi khi đã tắt. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).</code></pre>
             <button type="button" data-copy="lenh-4d">Sao chép</button>
           </div>
-          <p>Bật lại chức năng:</p>
+          <p>Để bật lại, bạn gửi:</p>
           <div class="khung khung-lenh" data-nhan="Gửi AI">
             <pre><code id="lenh-4f">Bật lại chức năng trả lời nhóm theo bộ não trên trợ lý Zalo của tôi, để trong nhóm trợ lý trả lời dựa trên thông tin trong bộ não. Báo tôi khi đã bật. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).</code></pre>
             <button type="button" data-copy="lenh-4f">Sao chép</button>
           </div>
           <div class="part-result">
-            <h3>Xong khi</h3>
-            <p>AI báo đã đổi. Trong nhóm, hỏi trợ lý một câu chỉ bộ não mới biết. Chức năng bật thì trợ lý trả lời được câu đó. Chức năng tắt thì trợ lý không dùng thông tin đó để trả lời.</p>
+            <p>Khi AI báo đã đổi, bạn vào nhóm hỏi trợ lý một câu mà chỉ bộ não mới biết để kiểm. Nếu chức năng đang bật, trợ lý trả lời được câu đó. Nếu chức năng đã tắt, trợ lý không dùng thông tin đó để trả lời.</p>
           </div>
           <div class="step-help">
-            <h3>Bạn cài trợ lý trước ngày 01/12/2026</h3>
+            <h3>Nếu bạn cài trợ lý trước ngày 01/12/2026</h3>
             <p>Bản cài trước ngày này chưa có chức năng trả lời trong nhóm theo bộ não. Chức năng nằm trong cầu nối, tức chương trình nhỏ đứng giữa trợ lý và AI soạn câu trả lời. Bạn cần cài lại cầu nối một lần bằng cách gửi AI:</p>
             <div class="khung khung-lenh" data-nhan="Gửi AI">
               <pre><code id="lenh-4g">Cài lại cầu nối cho trợ lý Zalo của tôi để có chức năng trả lời nhóm theo bộ não. Trước tiên tải bản mới của hướng dẫn cài tại https://sontyphu.github.io/bot-zalo-pc/cai-dat.md và hướng dẫn nạp thông tin tại https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu.md, lưu vào thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình), rồi làm theo bản đã lưu. Giữ nguyên AI đang dùng, phiên Zalo, các nhóm và bộ não, mở lại trợ lý rồi báo tôi khi xong.</code></pre>
               <button type="button" data-copy="lenh-4g">Sao chép</button>
             </div>
-            <p>AI tạm dừng trợ lý, cài lại cầu nối với đúng AI bạn đang dùng, rồi mở lại trợ lý. Phiên Zalo, các nhóm đã bật và bộ não giữ nguyên, bạn không phải quét QR. Xong khi AI báo đã cài lại cầu nối và chức năng trả lời trong nhóm theo bộ não đang bật.</p>
+            <p>AI tạm dừng trợ lý, cài lại cầu nối với đúng AI bạn đang dùng, rồi mở lại trợ lý. Phiên Zalo, các nhóm đã bật và bộ não giữ nguyên, bạn không phải quét QR. Việc cài lại xong khi AI báo đã cài lại cầu nối và chức năng trả lời trong nhóm theo bộ não đang bật.</p>
           </div>
         </section>
 
         <section class="lesson step lesson-section" id="lenh-quan-ly">
           <h2>5. Lệnh quản lý</h2>
-          <p>Điều khiển trợ lý ngay trên điện thoại, không cần mở máy tính.</p>
-          <p><strong>Cách gửi lệnh.</strong> Dùng Zalo Quản Lý, nhắn trong chat riêng với Zalo Bot. Lệnh gửi từ tài khoản khác, hoặc gõ trong nhóm, thì trợ lý không làm theo. Chữ lệnh viết hoa hay viết thường đều được. Giữa lệnh và tên nhóm có một dấu cách. Với <code>/themnhom</code>, tên nhóm phải giống hệt trên Zalo. Với các lệnh nhóm còn lại, tên nhóm phải đủ dấu, còn chữ hoa chữ thường không cần khớp.</p>
+          <p>Phần này giúp bạn điều khiển trợ lý ngay trên điện thoại, không cần mở máy tính.</p>
+          <p>Mọi lệnh đều gửi từ Zalo Quản Lý, trong chat riêng với Zalo Bot. Lệnh gửi từ tài khoản khác, hoặc gõ trong nhóm, thì trợ lý không làm theo. Chữ lệnh viết hoa hay viết thường đều được. Giữa lệnh và tên nhóm có một dấu cách. Với <code>/themnhom</code>, tên nhóm phải giống hệt trên Zalo. Với các lệnh nhóm còn lại, tên nhóm phải đủ dấu, còn chữ hoa chữ thường không cần khớp.</p>
           <div class="table"><table class="bang-the">
-            <thead><tr><th>Lệnh</th><th>Để làm gì</th><th>Trợ lý trả lời</th></tr></thead>
+            <thead><tr><th>Lệnh</th><th>Tác dụng</th><th>Trợ lý trả lời</th></tr></thead>
             <tbody>
-              <tr><td data-nhan="Lệnh"><code>/themnhom Tên nhóm</code></td><td data-nhan="Để làm gì">Bật trả lời cho một nhóm mới, từ nhóm thứ hai trở đi (phần 3, cách B)</td><td data-nhan="Trợ lý trả lời"><code>Đã nối nhóm Tên nhóm để hỏi đáp.</code> Các câu báo lỗi xem bảng ở phần 3.</td></tr>
-              <tr><td data-nhan="Lệnh"><code>/nhom</code></td><td data-nhan="Để làm gì">Xem các nhóm đã bật, nhóm nào đang chạy, ai được hỏi</td><td data-nhan="Trợ lý trả lời">Mỗi nhóm một dòng, ví dụ <code>Nhóm Kinh doanh: đang bật (mọi thành viên)</code>. Chưa có nhóm nào: <code>Chưa có nhóm bật hỏi đáp.</code></td></tr>
-              <tr><td data-nhan="Lệnh"><code>/tatnhom Tên nhóm</code></td><td data-nhan="Để làm gì">Tạm dừng trả lời ở một nhóm. Trợ lý vẫn ở trong nhóm và vẫn trả lời ở chat riêng và nhóm khác. Tạm dừng vẫn giữ sau khi mở lại trợ lý.</td><td data-nhan="Trợ lý trả lời"><code>Đã tạm dừng hỏi đáp nhóm Tên nhóm.</code></td></tr>
-              <tr><td data-nhan="Lệnh"><code>/batnhom Tên nhóm</code></td><td data-nhan="Để làm gì">Cho nhóm đang tạm dừng trả lời lại</td><td data-nhan="Trợ lý trả lời"><code>Đã bật hỏi đáp nhóm Tên nhóm.</code></td></tr>
-              <tr><td data-nhan="Lệnh"><code>/mothanhvien Tên nhóm</code></td><td data-nhan="Để làm gì">Cho mọi thành viên nhóm hỏi được trợ lý</td><td data-nhan="Trợ lý trả lời"><code>Mọi thành viên nhóm Tên nhóm đã có quyền hỏi bot.</code></td></tr>
-              <tr><td data-nhan="Lệnh"><code>/dongthanhvien Tên nhóm</code></td><td data-nhan="Để làm gì">Trở lại chỉ người được cấp quyền mới hỏi được. Nhóm chưa có ai được cấp quyền thì chỉ Zalo Quản Lý hỏi được.</td><td data-nhan="Trợ lý trả lời"><code>Nhóm Tên nhóm đã quay về danh sách người được cấp quyền hỏi.</code></td></tr>
-              <tr><td data-nhan="Lệnh"><code>/tat</code></td><td data-nhan="Để làm gì">Tắt toàn bộ trợ lý: chat riêng và mọi nhóm. Tin nhắn vẫn được lưu trên máy.</td><td data-nhan="Trợ lý trả lời"><code>Đã tắt trợ lý. Tin nhắn vẫn được lưu. Nhắn /bat để bật lại.</code></td></tr>
-              <tr><td data-nhan="Lệnh"><code>/bat</code></td><td data-nhan="Để làm gì">Bật lại trợ lý sau khi tắt</td><td data-nhan="Trợ lý trả lời"><code>Đã bật trợ lý.</code></td></tr>
+              <tr><td data-nhan="Lệnh"><code>/themnhom Tên nhóm</code></td><td data-nhan="Tác dụng">Bật trả lời cho một nhóm mới, từ nhóm thứ hai trở đi (phần 3, cách B)</td><td data-nhan="Trợ lý trả lời"><code>Đã nối nhóm Tên nhóm để hỏi đáp.</code> Các câu báo lỗi xem bảng ở phần 3.</td></tr>
+              <tr><td data-nhan="Lệnh"><code>/nhom</code></td><td data-nhan="Tác dụng">Xem các nhóm đã bật, nhóm nào đang chạy, ai được hỏi</td><td data-nhan="Trợ lý trả lời">Mỗi nhóm một dòng, ví dụ <code>Nhóm Kinh doanh: đang bật (mọi thành viên)</code>. Chưa có nhóm nào: <code>Chưa có nhóm bật hỏi đáp.</code></td></tr>
+              <tr><td data-nhan="Lệnh"><code>/tatnhom Tên nhóm</code></td><td data-nhan="Tác dụng">Tạm dừng trả lời ở một nhóm. Trợ lý vẫn ở trong nhóm và vẫn trả lời ở chat riêng và nhóm khác. Tạm dừng vẫn giữ sau khi mở lại trợ lý.</td><td data-nhan="Trợ lý trả lời"><code>Đã tạm dừng hỏi đáp nhóm Tên nhóm.</code></td></tr>
+              <tr><td data-nhan="Lệnh"><code>/batnhom Tên nhóm</code></td><td data-nhan="Tác dụng">Cho nhóm đang tạm dừng trả lời lại</td><td data-nhan="Trợ lý trả lời"><code>Đã bật hỏi đáp nhóm Tên nhóm.</code></td></tr>
+              <tr><td data-nhan="Lệnh"><code>/mothanhvien Tên nhóm</code></td><td data-nhan="Tác dụng">Cho mọi thành viên nhóm hỏi được trợ lý</td><td data-nhan="Trợ lý trả lời"><code>Mọi thành viên nhóm Tên nhóm đã có quyền hỏi bot.</code></td></tr>
+              <tr><td data-nhan="Lệnh"><code>/dongthanhvien Tên nhóm</code></td><td data-nhan="Tác dụng">Trở lại chỉ người được cấp quyền mới hỏi được. Nhóm chưa có ai được cấp quyền thì chỉ Zalo Quản Lý hỏi được.</td><td data-nhan="Trợ lý trả lời"><code>Nhóm Tên nhóm đã quay về danh sách người được cấp quyền hỏi.</code></td></tr>
+              <tr><td data-nhan="Lệnh"><code>/tat</code></td><td data-nhan="Tác dụng">Tắt toàn bộ trợ lý: chat riêng và mọi nhóm. Tin nhắn vẫn được lưu trên máy.</td><td data-nhan="Trợ lý trả lời"><code>Đã tắt trợ lý. Tin nhắn vẫn được lưu. Nhắn /bat để bật lại.</code></td></tr>
+              <tr><td data-nhan="Lệnh"><code>/bat</code></td><td data-nhan="Tác dụng">Bật lại trợ lý sau khi tắt</td><td data-nhan="Trợ lý trả lời"><code>Đã bật trợ lý.</code></td></tr>
             </tbody>
           </table></div>
-          <p>Các câu báo lỗi của lệnh nhóm:</p>
+          <p>Khi lệnh nhóm gặp lỗi, trợ lý có thể báo một trong các câu sau:</p>
           <ul>
-            <li><code>Không thấy nhóm hỏi đáp trùng tên. Gõ /nhom để xem tên nhóm.</code> Tên gõ sai, hoặc nhóm chưa được bật trả lời. Nhắn <code>/nhom</code>, chép đúng tên ở đó rồi gửi lại.</li>
-            <li><code>Gõ /tatnhom theo sau là tên nhóm.</code> (tương tự với các lệnh khác) Tin thiếu tên nhóm. Gửi lại kèm tên nhóm.</li>
-            <li><code>Bot chưa lưu được quyền hỏi đáp. Quyền hiện tại vẫn được giữ.</code> Lệnh <code>/mothanhvien</code> hoặc <code>/dongthanhvien</code> chưa lưu được. Gửi AI câu lệnh đổi cài đặt ở phần 3.</li>
+            <li><code>Không thấy nhóm hỏi đáp trùng tên. Gõ /nhom để xem tên nhóm.</code> nghĩa là tên gõ sai, hoặc nhóm chưa được bật trả lời. Bạn nhắn <code>/nhom</code>, chép đúng tên ở đó rồi gửi lại.</li>
+            <li><code>Gõ /tatnhom theo sau là tên nhóm.</code> (các lệnh khác cũng có câu tương tự) nghĩa là tin thiếu tên nhóm. Bạn gửi lại kèm tên nhóm.</li>
+            <li><code>Bot chưa lưu được quyền hỏi đáp. Quyền hiện tại vẫn được giữ.</code> nghĩa là lệnh <code>/mothanhvien</code> hoặc <code>/dongthanhvien</code> chưa lưu được. Bạn gửi AI câu lệnh đổi cài đặt ở phần 3.</li>
           </ul>
           <p class="callout">Xong Bài 4 khi trợ lý trả lời đúng trong chat riêng của một người được cấp quyền, và trả lời đúng khi được gắn tên trong một nhóm thử đã bật trả lời.</p>
         </section>

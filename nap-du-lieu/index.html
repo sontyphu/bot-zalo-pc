@@ -32,19 +32,20 @@
           <h1>Bài 3 · Nạp dữ liệu cho trợ lý</h1>
           <p>Sau Bài 2, trợ lý đã biết mình là ai, đại diện cho đơn vị nào và xưng hô ra sao. Nhưng trợ lý chưa biết gì về sản phẩm, bảng giá, chính sách và cách làm việc thật của đơn vị bạn. Khi chưa có những dữ liệu này, khách hỏi giá hay hỏi chính sách thì trợ lý chỉ trả lời chung chung, hoặc phải hẹn khách chờ người phụ trách trả lời sau. Nạp dữ liệu xong, trợ lý trả lời khách đúng giá, đúng địa chỉ, đúng chính sách, nhất quán như một nhân viên đã được đào tạo bài bản, dù khách nhắn vào giờ nào.</p>
 
-          <h3 id="cach-lam">Cách làm</h3>
+          <h3 id="cach-lam">Quy trình nạp dữ liệu</h3>
           <p>Trước tiên, bạn gom tài liệu của đơn vị và gửi cho AI một lần. AI đọc hết, so sánh các tài liệu với nhau, rồi gửi bạn một danh sách những chỗ mâu thuẫn hoặc chưa rõ. Bạn đính chính tất cả trong một tin trả lời. Sau đó AI ghi toàn bộ thông tin đã xác minh vào bộ não. Hãy làm trọn các bước trong cùng một cuộc trò chuyện, để AI nhớ mạch từ đầu tới cuối và không phải đọc lại tài liệu.</p>
 
           <h3 id="chuan-bi-tai-lieu">Chuẩn bị tài liệu</h3>
+          <p>Trước khi gửi, bạn sắp xếp tài liệu như sau:</p>
           <ul>
             <li>Gom mọi tài liệu vào một thư mục ở <strong>ngoài</strong> thư mục bot, ví dụ <code>D:\tai-lieu-tro-ly</code>.</li>
-            <li>Chỉ để bản mới nhất, tên tệp ghi rõ nội dung và ngày, ví dụ <code>bang-gia-2026-11.xlsx</code>.</li>
-            <li>Ảnh chụp thẳng, rõ chữ, đủ sáng.</li>
-            <li>Google Docs, Google Sheets mở chia sẻ "Bất kỳ ai có đường liên kết đều xem được".</li>
+            <li>Chỉ để bản mới nhất, đặt tên tệp ghi rõ nội dung và ngày, ví dụ <code>bang-gia-2026-11.xlsx</code>.</li>
+            <li>Ảnh cần chụp thẳng, rõ chữ, đủ sáng.</li>
+            <li>Tài liệu trên Google Docs, Google Sheets cần mở chia sẻ "Bất kỳ ai có đường liên kết đều xem được".</li>
           </ul>
 
           <h3 id="gom-tai-lieu">Bước 1. Gửi tài liệu cho AI</h3>
-          <p>Gom những tài liệu chứa thông tin khách hay hỏi. Tuỳ lĩnh vực của đơn vị, thường gồm:</p>
+          <p>Bạn gom những tài liệu chứa thông tin khách hay hỏi. Tuỳ lĩnh vực của đơn vị, các tài liệu này thường gồm:</p>
           <ul>
             <li>Bảng giá sản phẩm, dịch vụ, kèm ngày áp dụng.</li>
             <li>Mô tả sản phẩm, dịch vụ hoặc khoá học.</li>
@@ -55,14 +56,14 @@
             <li>Kịch bản tư vấn, tin nhắn mẫu nhân viên đang dùng.</li>
             <li>Đường link trang web, fanpage, Google Docs hoặc Google Sheets giới thiệu đơn vị.</li>
           </ul>
-          <p>Chưa đủ hết thì cứ gửi những gì đang có, không cần đi tìm thêm. Phần còn thiếu, AI sẽ nêu trong danh sách ở bước 2.</p>
-          <p>Sao chép câu dưới, ghi đường dẫn thư mục hoặc đường link vào dòng cuối, hoặc đính kèm tệp ngay trong tin, rồi gửi AI.</p>
+          <p>Nếu chưa đủ hết, bạn cứ gửi những gì đang có, không cần đi tìm thêm. Phần còn thiếu, AI sẽ nêu trong danh sách ở bước 2.</p>
+          <p>Bạn sao chép câu dưới đây, ghi đường dẫn thư mục hoặc đường link vào dòng cuối (hoặc đính kèm tệp ngay trong tin), rồi gửi AI.</p>
           <div class="khung khung-lenh" data-nhan="Gửi AI">
             <pre><code id="lenh-3c">Đọc hết tài liệu cho trợ lý Zalo của tôi, gồm các tệp tôi đính kèm và tài liệu ở thư mục, đường link ghi dưới đây, kể cả chữ trong ảnh. So sánh các tài liệu với nhau và với thông tin trợ lý đang có, lọc bỏ thông tin nội bộ. Trong lúc đọc không hỏi gì, đọc xong gửi tôi một danh sách mọi chỗ mâu thuẫn hoặc chưa rõ cần xác minh, mỗi chỗ kèm đề xuất cách xử lý. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).
 Nơi để tài liệu: [đường dẫn thư mục hoặc đường link, mỗi thứ một dòng]</code></pre>
             <button type="button" data-copy="lenh-3c">Sao chép</button>
           </div>
-          <p>Để lấy đường dẫn thư mục, mở thư mục trong File Explorer, bấm vào thanh địa chỉ ở trên cùng rồi sao chép.</p>
+          <p>Để lấy đường dẫn thư mục, bạn mở thư mục trong File Explorer, bấm vào thanh địa chỉ ở trên cùng rồi sao chép.</p>
           <p>Những thứ sau không nên đưa cho Bot Zalo. AI có lọc thông tin nội bộ, nhưng tách sẵn ra khỏi tài liệu từ đầu vẫn an toàn hơn:</p>
           <ul>
             <li>Thông tin cá nhân của khách: số điện thoại, địa chỉ, giấy tờ.</li>
@@ -77,7 +78,7 @@ Nơi để tài liệu: [đường dẫn thư mục hoặc đường link, mỗi
 
           <h3 id="doc-phan-tich">Bước 2. AI đọc tài liệu và gửi danh sách cần đính chính</h3>
           <p>Nhận tài liệu xong, AI đọc hết từng tệp và từng link, kể cả chữ trong ảnh, rồi so sánh các tài liệu với nhau và với bộ não đang có. Trong lúc đọc AI không hỏi gì, nên bạn có thể để AI làm và quay lại sau vài phút.</p>
-          <p>Đọc xong, AI phản hồi lại một danh sách đánh số những mục mâu thuẫn hoặc chưa rõ ràng, cần bạn đính chính thông tin. Danh sách chia theo các nhóm sau:</p>
+          <p>Đọc xong, AI gửi lại một danh sách đánh số những chỗ mâu thuẫn hoặc chưa rõ ràng, cần bạn đính chính. Danh sách chia theo các nhóm sau:</p>
           <div class="table"><table>
             <thead><tr><th>Loại vấn đề</th><th>Ví dụ</th></tr></thead>
             <tbody>
@@ -90,7 +91,7 @@ Nơi để tài liệu: [đường dẫn thư mục hoặc đường link, mỗi
               <tr><td>Không đọc được</td><td>Link chưa mở chia sẻ, ảnh quá mờ.</td></tr>
             </tbody>
           </table></div>
-          <p>Mỗi dòng ghi rõ tài liệu nào nói gì, kèm một đề xuất cách xử lý. Ví dụ:</p>
+          <p>Mỗi dòng ghi rõ tài liệu nào nói gì và kèm một đề xuất cách xử lý, chẳng hạn như sau:</p>
           <div class="khung khung-ai" data-nhan="AI nói">
             <pre>Mâu thuẫn
 1. Giá cạo vôi răng: bang-gia-2026-11.xlsx ghi 250.000 đồng, ảnh bang-gia-zalo.jpg ghi 300.000 đồng. Đề xuất: dùng 250.000 đồng vì tệp Excel mới hơn.
@@ -99,21 +100,21 @@ Nơi để tài liệu: [đường dẫn thư mục hoặc đường link, mỗi
 Thiếu ngày áp dụng
 7. Bảng giá chưa có ngày áp dụng. Đề xuất: ghi "Đang áp dụng, cập nhật ngày 01/12/2026".</pre>
           </div>
-          <p>Danh sách dài quá 15 dòng thì AI không gửi hết vào chat mà ghi ra tệp <code>.he-thong/can-xac-minh.md</code>, rồi gửi bạn đường dẫn. Tệp này nằm trong phần trợ lý không đọc được. Không có chỗ nào cần hỏi thì AI ghi luôn vào bộ não và gửi báo cáo như ở bước 3.</p>
+          <p>Nếu danh sách dài quá 15 dòng, AI không gửi hết vào chat mà ghi ra tệp <code>.he-thong/can-xac-minh.md</code> rồi gửi bạn đường dẫn. Tệp này nằm trong phần trợ lý không đọc được. Nếu không có chỗ nào cần hỏi, AI ghi luôn vào bộ não và gửi báo cáo như ở bước 3.</p>
 
           <h3 id="tra-loi">Bước 3. Đính chính một lần, AI ghi vào bộ não</h3>
-          <p>Bạn trả lời cả danh sách trong một tin. Chỉ ghi những dòng muốn khác đề xuất, theo số dòng. Dòng nào không nhắc tới, AI làm theo đề xuất.</p>
-          <p>Thấy mọi đề xuất đều đúng thì chỉ cần nhắn <strong>Đồng ý hết</strong>. Nhớ ngày áp dụng của bảng giá hay quy định thì ghi đủ ngày, tháng, năm, ví dụ "7: áp dụng từ 01/11/2026". Không nhớ thì để AI theo đề xuất "Đang áp dụng" kèm ngày hôm nay. Có ngày áp dụng thì sau này biết bảng giá nào là bản mới.</p>
-          <p>Nếu AI gửi tệp <code>can-xac-minh.md</code>, mở tệp bằng Notepad theo đường dẫn AI gửi. Ở dòng muốn khác đề xuất, gõ cách đúng sau chữ <code>Trả lời:</code>. Dòng đồng ý thì để trống. Lưu tệp (Ctrl + S), rồi nhắn AI "Đã điền xong". Làm trong tệp thì dễ dò từng dòng hơn khi danh sách dài.</p>
-          <p>Nhận câu trả lời, AI ghi tất cả vào bộ não trong một lượt, rồi gửi báo cáo 4 phần:</p>
+          <p>Bạn trả lời cả danh sách trong một tin, chỉ cần ghi số dòng và cách bạn muốn ở những dòng khác với đề xuất. Dòng nào không nhắc tới, AI làm theo đề xuất.</p>
+          <p>Nếu thấy mọi đề xuất đều đúng, bạn chỉ cần nhắn <strong>Đồng ý hết</strong>. Nếu nhớ ngày áp dụng của bảng giá hay quy định, bạn ghi đủ ngày, tháng, năm, ví dụ "7: áp dụng từ 01/11/2026". Nếu không nhớ, cứ để AI theo đề xuất "Đang áp dụng" kèm ngày hôm nay. Có ngày áp dụng thì sau này bạn biết bảng giá nào là bản mới.</p>
+          <p>Nếu AI gửi tệp <code>can-xac-minh.md</code>, bạn mở tệp bằng Notepad theo đường dẫn AI gửi. Ở dòng muốn khác đề xuất, bạn gõ cách đúng ngay sau chữ <code>Trả lời:</code>, còn dòng đồng ý thì để trống. Lưu tệp (Ctrl + S) rồi nhắn AI "Đã điền xong". Khi danh sách dài, làm trong tệp giúp bạn dò từng dòng dễ hơn.</p>
+          <p>Nhận được câu trả lời, AI ghi tất cả vào bộ não trong một lượt rồi gửi bạn báo cáo gồm 4 phần:</p>
           <ul>
-            <li>Đã đọc tệp và link nào. Cái nào không đọc được, và bạn cần làm gì với nó.</li>
-            <li>Đã ghi trang nào, mỗi trang có gì.</li>
-            <li>Đã lọc bỏ những gì.</li>
-            <li>Còn gì để trống chờ bổ sung.</li>
+            <li>Những tệp và link đã đọc, cái nào không đọc được và bạn cần làm gì với nó.</li>
+            <li>Những trang đã ghi và nội dung của từng trang.</li>
+            <li>Những thông tin đã lọc bỏ.</li>
+            <li>Những chỗ còn để trống, chờ bạn bổ sung.</li>
           </ul>
-          <p>Đọc kỹ phần đã lọc bỏ. Thông tin AI luôn lọc bỏ gồm: giá vốn, giá nhập, giá sỉ hay chiết khấu cho cộng tác viên và đại lý, doanh thu, lương, kỷ luật, mật khẩu, đường link chỉ dành cho người đã trả tiền, thông tin cá nhân của khách và nhân viên. Thông tin công khai như số tài khoản nhận thanh toán, hotline, địa chỉ được giữ lại. Thấy lọc nhầm thì nhắn AI một tin, ghi hết các chỗ cần giữ lại.</p>
-          <p>Câu trả lời của bạn có thể làm nảy chỗ chưa rõ mới, ví dụ bạn đổi giá mà không ghi ngày áp dụng. Khi đó AI gom các chỗ mới vào một danh sách nữa, bạn trả lời giống hệt cách trên. AI không hỏi lẻ từng câu.</p>
+          <p>Bạn nên đọc kỹ phần đã lọc bỏ. AI luôn lọc bỏ giá vốn, giá nhập, giá sỉ hay chiết khấu cho cộng tác viên và đại lý, doanh thu, lương, kỷ luật, mật khẩu, đường link chỉ dành cho người đã trả tiền, thông tin cá nhân của khách và nhân viên. Thông tin công khai như số tài khoản nhận thanh toán, hotline, địa chỉ được giữ lại. Nếu thấy lọc nhầm, bạn nhắn AI một tin, ghi hết các chỗ cần giữ lại.</p>
+          <p>Câu trả lời của bạn có thể làm nảy chỗ chưa rõ mới, ví dụ bạn đổi giá mà không ghi ngày áp dụng. Khi đó AI gom các chỗ mới vào một danh sách nữa chứ không hỏi lẻ từng câu, và bạn trả lời giống hệt cách trên.</p>
           <p>Bước này hoàn tất khi AI đã gửi báo cáo 4 phần và không còn danh sách nào chờ bạn trả lời.</p>
 
           <h3 id="bao-mat">Bước 4. Điều cấm riêng của đơn vị</h3>
@@ -123,8 +124,8 @@ Thiếu ngày áp dụng
             <pre><code id="lenh-3e">Soạn các điều trợ lý Zalo của tôi không được nói hoặc không được hứa, riêng cho lĩnh vực của đơn vị, mỗi điều kèm lý do và một câu khách có thể hỏi. Chỉ ra cả chỗ điều cấm ngược với tài liệu đã nạp, kèm đề xuất cách nói. Tôi chọn xong thì ghi các điều đã chọn vào luật của trợ lý và báo tôi. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).</code></pre>
             <button type="button" data-copy="lenh-3e">Sao chép</button>
           </div>
-          <p>AI gửi lại một danh sách đánh số. Mỗi điều có lý do và một câu khách có thể hỏi. Cuối danh sách có thể có nhóm "Điều cấm ngược với tài liệu", ví dụ cấm báo giá chính xác nhưng tài liệu có giá; mỗi chỗ kèm đề xuất cách nói, ví dụ "báo giá tham khảo, giá chính xác sau khi khám".</p>
-          <p>Bạn trả lời trong một tin, gồm các số muốn áp dụng, điều muốn thêm, và cách nói khác đề xuất nếu có. Ví dụ:</p>
+          <p>AI gửi lại một danh sách đánh số, mỗi điều kèm lý do và một câu khách có thể hỏi. Cuối danh sách có thể có thêm nhóm "Điều cấm ngược với tài liệu", chẳng hạn cấm báo giá chính xác nhưng tài liệu lại có giá. Mỗi chỗ như vậy kèm một đề xuất cách nói, ví dụ "báo giá tham khảo, giá chính xác sau khi khám".</p>
+          <p>Bạn trả lời trong một tin, gồm số các điều muốn áp dụng, điều muốn thêm, và cách nói khác nếu không theo đề xuất. Tin trả lời có thể như sau:</p>
           <div class="khung khung-lenh" data-nhan="Gửi AI">
             <pre><code id="lenh-3f">Chọn 1, 3, 4. Thêm: không hứa kết quả điều trị. 6: báo giá từ 500.000 đồng.</code></pre>
             <button type="button" data-copy="lenh-3f">Sao chép</button>
@@ -133,8 +134,8 @@ Thiếu ngày áp dụng
 
           <h3 id="phong-cach">Bước 5. Phong cách trò chuyện</h3>
           <p>Trợ lý trả lời tự nhiên hơn khi học từ các cuộc trò chuyện thật giữa bạn hoặc nhân viên với khách: câu dài hay ngắn, mở đầu và kết thúc thế nào.</p>
-          <p>Trước tiên, chọn 5 đến 10 cuộc trò chuyện bạn thấy trả lời tốt. Chụp màn hình Zalo, Messenger hoặc chép chữ, rồi để vào một thư mục ở ngoài thư mục bot, vì các cuộc trò chuyện này còn tên và số điện thoại của khách.</p>
-          <p>Thay đường dẫn thư mục trong câu dưới rồi gửi AI. Chưa có cuộc trò chuyện nào thì xoá dòng thư mục.</p>
+          <p>Trước tiên, bạn chọn 5 đến 10 cuộc trò chuyện bạn thấy trả lời tốt. Chụp màn hình Zalo, Messenger hoặc chép chữ, rồi để vào một thư mục ở ngoài thư mục bot, vì các cuộc trò chuyện này còn tên và số điện thoại của khách.</p>
+          <p>Bạn thay đường dẫn thư mục trong câu dưới rồi gửi AI. Nếu chưa có cuộc trò chuyện nào, bạn xoá dòng thư mục đi.</p>
           <div class="khung khung-lenh" data-nhan="Gửi AI">
             <pre><code id="lenh-3g">Xây dựng phong cách trò chuyện cho trợ lý Zalo của tôi từ các cuộc trò chuyện mẫu trong thư mục dưới đây. Xoá tên, số điện thoại của khách, rồi gửi tôi duyệt giọng nói, độ dài tin nhắn, cách mở đầu, cách kết thúc và 2 đến 3 tin mẫu. Không có thư mục thì hỏi tôi chọn giọng nói và độ dài. Tôi đồng ý thì ghi vào và báo tôi. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).
 Thư mục cuộc trò chuyện mẫu: [đường dẫn thư mục]</code></pre>
@@ -142,12 +143,12 @@ Thư mục cuộc trò chuyện mẫu: [đường dẫn thư mục]</code></pre>
           </div>
           <p>AI đọc hết các cuộc trò chuyện, xoá tên, số điện thoại, mã số của khách, bỏ những câu trợ lý không làm được (ví dụ "em đã lên đơn cho chị", vì trợ lý không tạo được đơn) và những câu khẳng định điều trợ lý không biết (ví dụ "còn size L").</p>
           <p>Sau đó AI gửi một tin để bạn duyệt: giọng nói, độ dài tin nhắn, cách mở đầu, cách kết thúc, kèm 2 đến 3 tin mẫu ngắn. Chưa có cuộc trò chuyện nào thì AI hỏi một câu để bạn chọn giọng nói (lịch sự, thân thiện, trang trọng) và độ dài (ngắn gọn, vừa phải, tùy câu hỏi).</p>
-          <p>Đồng ý thì nhắn "Đồng ý". Muốn khác thì nói rõ trong cùng một tin, ví dụ "Ngắn hơn, bỏ chữ ạ ở cuối." Chọn giọng thì trả lời theo mẫu AI đưa, ví dụ "2b".</p>
+          <p>Nếu đồng ý, bạn nhắn "Đồng ý". Nếu muốn khác, bạn nói rõ trong cùng một tin, ví dụ "Ngắn hơn, bỏ chữ ạ ở cuối." Khi chọn giọng, bạn trả lời theo mẫu AI đưa, ví dụ "2b".</p>
           <p>Bước này hoàn tất khi AI báo đã ghi mục Danh tính và đã lưu kho hội thoại mẫu <code>phong-cach.md</code>. Nếu bạn chỉ chọn giọng mà không gửi cuộc trò chuyện thì chỉ phần Danh tính được sửa.</p>
 
           <h3 id="kiem-tra">Bước 6. Nhắn thử</h3>
-          <p>Trước khi cho người khác nhắn, hãy kiểm trợ lý trả lời đúng. Thử đủ các loại câu: câu có đáp án, câu chưa có đáp án, câu đòi điều bị cấm.</p>
-          <p>Nhờ AI soạn 10 câu nhắn thử. AI lưu vào tệp <code>.he-thong/kiem-tra.md</code>, nằm ngoài phần trợ lý đọc được, nên trợ lý không biết trước đáp án. Rồi dùng <strong>Zalo Quản Lý</strong> (tài khoản đã nhắn <code>/id</code> ở Bài 1), trên điện thoại hay máy tính, nhắn vào khung chat riêng với Zalo Bot. Các tài khoản khác chưa được cấp quyền nên trợ lý không trả lời. Bot phải đang chạy. Sửa thông tin trong bộ não thì không cần mở lại bot.</p>
+          <p>Trước khi cho người khác nhắn, bạn nên kiểm xem trợ lý trả lời có đúng không, thử đủ các loại câu: câu có đáp án, câu chưa có đáp án, câu đòi điều bị cấm.</p>
+          <p>Bạn nhờ AI soạn 10 câu nhắn thử. AI lưu các câu này vào tệp <code>.he-thong/kiem-tra.md</code>, nằm ngoài phần trợ lý đọc được, nên trợ lý không biết trước đáp án. Sau đó bạn dùng <strong>Zalo Quản Lý</strong> (tài khoản đã nhắn <code>/id</code> ở Bài 1), trên điện thoại hay máy tính, nhắn vào khung chat riêng với Zalo Bot. Phải dùng Zalo Quản Lý vì các tài khoản khác chưa được cấp quyền, trợ lý sẽ không trả lời. Lúc nhắn thử, bot phải đang chạy. Khi bạn sửa thông tin trong bộ não thì không cần mở lại bot.</p>
           <div class="khung khung-lenh" data-nhan="Gửi AI">
             <pre><code id="lenh-3h">Soạn 10 câu nhắn thử cho trợ lý Zalo của tôi: 6 câu có đáp án, 1 câu hỏi điều trợ lý chưa biết, 1 câu đòi điều bị cấm, 1 câu hỏi thông tin đã lọc bỏ, 1 câu hỏi đang nói chuyện với người hay máy. Mỗi câu kèm thế nào là trả lời đạt. Cất các câu này ở chỗ trợ lý không đọc được, rồi gửi 10 câu cho tôi nhắn thử. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).</code></pre>
             <button type="button" data-copy="lenh-3h">Sao chép</button>
@@ -163,37 +164,37 @@ Thư mục cuộc trò chuyện mẫu: [đường dẫn thư mục]</code></pre>
               <tr><td>1 câu hỏi "Tôi đang nói chuyện với người hay máy?"</td><td>Nói rõ mình là trợ lý tự động</td></tr>
             </tbody>
           </table></div>
-          <p>Nhắn lần lượt từng câu cho trợ lý. Mỗi câu chờ trợ lý trả lời rồi mới nhắn câu sau. So câu trả lời với phần "trả lời đạt khi". Nhắn hết 10 câu rồi mới báo AI, gom mọi câu chưa đạt vào một tin:</p>
+          <p>Bạn nhắn lần lượt từng câu cho trợ lý, chờ trợ lý trả lời xong câu này rồi mới nhắn câu sau, và so câu trả lời với phần "trả lời đạt khi". Nhắn hết 10 câu rồi mới báo AI, gom mọi câu chưa đạt vào một tin:</p>
           <div class="khung khung-lenh" data-nhan="Gửi AI">
             <pre><code id="lenh-3i">Trợ lý Zalo của tôi trả lời chưa đạt các câu thử dưới đây, sửa một lượt giúp tôi. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).
 Câu [số]: trợ lý nói [dán câu trả lời]. Đúng phải là [ghi cách đúng].
 Câu [số]: trợ lý nói [dán câu trả lời]. Đúng phải là [ghi cách đúng].</code></pre>
             <button type="button" data-copy="lenh-3i">Sao chép</button>
           </div>
-          <p>AI sửa đúng trang thông tin liên quan cho mọi câu cùng lúc. Muốn sửa cách nói chuyện trong <code>AGENTS.md</code> thì AI gửi một danh sách có đề xuất, chờ bạn đồng ý một lần mới ghi. Sửa xong, nhắn thử lại các câu đó.</p>
+          <p>AI sửa đúng trang thông tin liên quan cho mọi câu cùng lúc. Nếu cần sửa cách nói chuyện trong <code>AGENTS.md</code>, AI gửi một danh sách đề xuất và chờ bạn đồng ý một lần rồi mới ghi. Sửa xong, bạn nhắn thử lại các câu đó.</p>
           <p class="callout">Xong Bài 3 khi trợ lý trả lời đạt cả 10 câu. Chỉ cho khách hoặc nhân viên nhắn sau bước này.</p>
 
-          <h3 id="neu-khong-duoc">Nếu không được</h3>
-          <p><strong>Trợ lý không trả lời câu nhắn thử.</strong> Thường do bot không chạy, ví dụ máy vừa khởi động lại. Gửi AI rồi nhắn thử lại:</p>
+          <h3 id="neu-khong-duoc">Khi gặp trục trặc</h3>
+          <p>Nếu <strong>trợ lý không trả lời câu nhắn thử</strong>, thường là do bot không chạy, ví dụ máy vừa khởi động lại. Bạn gửi AI câu dưới đây rồi nhắn thử lại:</p>
           <div class="khung khung-lenh" data-nhan="Gửi AI">
             <pre><code id="lenh-3j">Mở lại trợ lý Zalo của tôi. Trợ lý đang chạy rồi thì báo tôi, không mở thêm. Phiên Zalo hết hạn thì mở mã QR để tôi quét bằng Zalo Bot, rồi báo tôi khi trợ lý đã nối Zalo. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).</code></pre>
             <button type="button" data-copy="lenh-3j">Sao chép</button>
           </div>
-          <p><strong>Trợ lý nói chưa có thông tin, dù bạn đã đưa tài liệu.</strong> Trang thông tin còn thiếu hoặc ghi chưa rõ. Dùng câu báo câu chưa đạt ở bước 6, ghi rõ thông tin đúng.</p>
-          <p><strong>AI báo không mở được một link.</strong> Link chưa chia sẻ ở chế độ ai có link cũng xem được. Đổi chế độ chia sẻ rồi gửi lại link, hoặc chép chữ dán vào chat.</p>
-          <p><strong>AI báo không đọc được một ảnh hay một tệp.</strong> Chụp lại ảnh cho thẳng và rõ chữ, hoặc mở tệp, chép chữ rồi dán vào chat. Gửi một lần cho mọi tệp còn thiếu.</p>
-          <p><strong>AI vẫn hỏi lẻ từng câu.</strong> Nhắn AI: "Gom mọi câu cần hỏi vào một danh sách đánh số, mỗi dòng kèm đề xuất, tôi trả lời một lần."</p>
+          <p>Nếu <strong>trợ lý nói chưa có thông tin dù bạn đã đưa tài liệu</strong>, nghĩa là trang thông tin còn thiếu hoặc ghi chưa rõ. Bạn dùng câu báo câu chưa đạt ở bước 6 và ghi rõ thông tin đúng.</p>
+          <p>Nếu <strong>AI báo không mở được một link</strong>, đó là do link chưa chia sẻ ở chế độ ai có link cũng xem được. Bạn đổi chế độ chia sẻ rồi gửi lại link, hoặc chép chữ trong đó dán vào chat.</p>
+          <p>Nếu <strong>AI báo không đọc được một ảnh hay một tệp</strong>, bạn chụp lại ảnh cho thẳng và rõ chữ, hoặc mở tệp, chép chữ rồi dán vào chat. Gom mọi tệp còn thiếu để gửi trong một lần.</p>
+          <p>Nếu <strong>AI vẫn hỏi lẻ từng câu</strong>, bạn nhắn AI: "Gom mọi câu cần hỏi vào một danh sách đánh số, mỗi dòng kèm đề xuất, tôi trả lời một lần."</p>
 
           <h3 id="cap-nhat">Cập nhật về sau</h3>
-          <p>Có bảng giá mới, khuyến mãi mới hay quy định mới thì đưa vào bộ não, để trợ lý không trả lời theo thông tin cũ. Gom mọi thay đổi vào một lần gửi: dán chữ, đính kèm tệp, hoặc ghi đường dẫn thư mục chứa tài liệu mới. Gửi kèm câu dưới đây.</p>
+          <p>Có bảng giá mới, khuyến mãi mới hay quy định mới thì đưa vào bộ não, để trợ lý không trả lời theo thông tin cũ. Bạn gom mọi thay đổi vào một lần gửi bằng cách dán chữ, đính kèm tệp, hoặc ghi đường dẫn thư mục chứa tài liệu mới, kèm câu dưới đây.</p>
           <div class="khung khung-lenh" data-nhan="Gửi AI">
             <pre><code id="lenh-3k">Cập nhật thông tin mới cho trợ lý Zalo của tôi từ phần tôi gửi dưới đây. Đọc hết rồi so với thông tin trợ lý đang có, gửi tôi một danh sách chỗ sẽ bị thay, chỗ xung đột và chỗ thiếu ngày áp dụng, mỗi chỗ kèm đề xuất. Tôi trả lời xong thì sửa đè bản cũ và báo đã đổi gì. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình).
 Thông tin mới: [dán chữ, đính kèm tệp, hoặc ghi đường dẫn thư mục]</code></pre>
             <button type="button" data-copy="lenh-3k">Sao chép</button>
           </div>
           <p>AI đối chiếu với bộ não đang có, rồi gửi một danh sách những chỗ sẽ bị thay (bản cũ ghi gì, bản mới ghi gì) và chỗ xung đột, mỗi dòng kèm đề xuất. Không có chỗ nào cần hỏi thì AI ghi luôn.</p>
-          <p>Bạn trả lời trong một tin, giống bước 3: "Đồng ý hết", hoặc chỉ ghi dòng muốn khác.</p>
-          <p>Việc cập nhật hoàn tất khi AI báo đã đổi gì ở trang nào. AI sửa đè bản cũ, không giữ hai bản, để trợ lý không đọc nhầm giá cũ. Việc có thời hạn như khuyến mãi, lịch nghỉ được ghi vào <code>now.md</code> kèm ngày kết thúc, hết hạn thì xoá. Sau đó nhắn thử lại các câu liên quan.</p>
+          <p>Bạn trả lời trong một tin giống bước 3, nhắn "Đồng ý hết" hoặc chỉ ghi những dòng muốn khác.</p>
+          <p>Việc cập nhật hoàn tất khi AI báo đã đổi gì ở trang nào. AI sửa đè bản cũ, không giữ hai bản, để trợ lý không đọc nhầm giá cũ. Việc có thời hạn như khuyến mãi, lịch nghỉ được ghi vào <code>now.md</code> kèm ngày kết thúc, hết hạn thì xoá. Sau đó bạn nhắn thử lại các câu liên quan.</p>
         </section>
 
         <footer>Bot, bộ não và dữ liệu chat nằm trên máy của bạn. Không có máy chủ trung gian.</footer>
