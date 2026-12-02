@@ -122,7 +122,7 @@
             <li>Chỉ trả lời khi có người gắn tên Zalo Bot (gõ @ rồi chọn Zalo Bot), hoặc khi có người bấm Trả lời vào một tin của trợ lý.</li>
             <li>Trả lời ngay dưới tin hỏi, để mọi người biết câu trả lời dành cho câu nào.</li>
             <li>Trả lời dựa trên bộ não và tối đa 24 tin chữ gần nhất của nhóm. Muốn trợ lý trong nhóm không dùng bộ não thì tắt chức năng ở phần 4.</li>
-            <li>Mỗi lúc trả lời một câu. Đang trả lời mà có người hỏi tiếp, trợ lý nhắn: <code>Bot đang trả lời câu trước. Anh/chị có thể @ bot lại sau.</code></li>
+            <li>Mỗi lúc trả lời một câu. Đang trả lời mà có người hỏi tiếp, trợ lý nhắn: <code>Dạ, em đang trả lời một câu khác trong nhóm. Anh/chị chờ một chút rồi gọi lại em giúp em ạ.</code></li>
           </ul>
           <p>Trợ lý cũng có những việc không làm trong nhóm:</p>
           <ul>
@@ -248,7 +248,7 @@
             <thead><tr><th>Trợ lý trả lời</th><th>Nghĩa là</th><th>Cách xử lý</th></tr></thead>
             <tbody>
               <tr><td data-nhan="Trợ lý trả lời"><code>Đã nối nhóm [tên nhóm] để hỏi đáp.</code></td><td data-nhan="Nghĩa là">Đã bật thành công. Trợ lý trả lời trong nhóm đó ngay, không cần mở lại trợ lý.</td><td data-nhan="Cách xử lý">Làm Bước 3.</td></tr>
-              <tr><td data-nhan="Trợ lý trả lời"><code>Bot cần tìm đúng một nhóm có tên này. Kiểm tra tên nhóm và An Winnet đã tham gia, rồi gửi lại.</code></td><td data-nhan="Nghĩa là">Trợ lý không tìm thấy nhóm có đúng tên này, hoặc thấy hai nhóm trùng tên. "An Winnet" là tên có sẵn trong câu báo của chương trình, bạn hiểu đó là Zalo Bot của bạn.</td><td data-nhan="Cách xử lý">Kiểm Zalo Bot đã ở trong nhóm (Bước 1), sao chép lại tên nhóm rồi gửi lại. Nếu có hai nhóm trùng tên, bạn đổi tên một nhóm.</td></tr>
+              <tr><td data-nhan="Trợ lý trả lời"><code>Trợ lý cần tìm đúng một nhóm có tên này. Kiểm tra tên nhóm và trợ lý đã tham gia nhóm, rồi gửi lại.</code></td><td data-nhan="Nghĩa là">Trợ lý không tìm thấy nhóm có đúng tên này, hoặc thấy hai nhóm trùng tên.</td><td data-nhan="Cách xử lý">Kiểm Zalo Bot đã ở trong nhóm (Bước 1), sao chép lại tên nhóm rồi gửi lại. Nếu có hai nhóm trùng tên, bạn đổi tên một nhóm.</td></tr>
               <tr><td data-nhan="Trợ lý trả lời"><code>Nhóm [tên nhóm] đã nối. Gõ /nhom để xem trạng thái hỏi đáp.</code> hoặc <code>Nhóm này đã nối. Gõ /nhom để xem tên và trạng thái hỏi đáp.</code></td><td data-nhan="Nghĩa là">Nhóm này đã được bật từ trước.</td><td data-nhan="Cách xử lý">Nhắn <code>/nhom</code> để xem. Nếu nhóm đang tạm dừng, bạn nhắn <code>/batnhom</code> kèm tên nhóm.</td></tr>
               <tr><td data-nhan="Trợ lý trả lời"><code>Bot chưa kiểm được danh sách nhóm Zalo. Anh/chị thử lại sau.</code></td><td data-nhan="Nghĩa là">Trợ lý chưa lấy được danh sách nhóm từ Zalo, thường do mạng hoặc kết nối Zalo lúc đó.</td><td data-nhan="Cách xử lý">Đợi vài phút rồi gửi lại.</td></tr>
               <tr><td data-nhan="Trợ lý trả lời"><code>Chưa lưu được nhóm mới. Bot giữ nguyên các nhóm đang nối.</code></td><td data-nhan="Nghĩa là">Máy chưa lưu được nhóm mới. Các nhóm cũ vẫn chạy bình thường.</td><td data-nhan="Cách xử lý">Dùng cách A.</td></tr>
