@@ -15,7 +15,7 @@ Tìm theo thứ tự, dừng ở chỗ tìm thấy đầu tiên:
 5. Tìm thư mục có `.he-thong\bot\package.json` ở `%USERPROFILE%` (mặc định là `%USERPROFILE%\bot-zalo`), màn hình chính, Documents và gốc các ổ đĩa, sâu tối đa 2 cấp.
 6. Vẫn không thấy thì hỏi người học đường dẫn.
 
-Tìm thấy bằng cách 4, 5 hoặc 6 mà sổ chưa có dòng đó thì ghi thêm vào sổ. Mọi đường dẫn trong tệp này tính từ thư mục bot, mọi lệnh npm chạy trong `.he-thong/bot` của thư mục đó. Đọc `AGENTS.md` của thư mục bot trước khi sửa gì trong bộ não. Thư mục bot không có `.he-thong/huong-dan/` thì làm mục I (Cập nhật hướng dẫn trên máy) trước.
+Tìm thấy bằng cách 4, 5 hoặc 6 mà sổ chưa có dòng đó thì ghi thêm vào sổ. Mọi đường dẫn trong tệp này tính từ thư mục bot, mọi lệnh npm chạy trong `.he-thong/bot` của thư mục đó. Đọc `AGENTS.md` của thư mục bot trước khi sửa gì trong bộ não. Thư mục bot không có `.he-thong/huong-dan/` thì làm mục I (Chép hướng dẫn vào máy) trước.
 
 ## Bạn là AI đang cài bot
 
@@ -242,7 +242,7 @@ npm.cmd run tu-khoi-dong -- xem
    **Không thêm cờ `--nhom`**, kể cả khi đã bật trả lời nhóm. Cờ đó tạo một lối tắt khác (`...-nhom.lnk`) chạy chế độ `giam-sat-nhom`: chỉ chạy phần nhóm (`start-nhom-tu-dong`), không có chat riêng, và tranh khoá chạy với bot chính. `start-tu-dong` đã nghe cả nhóm.
 
    **Không chạy trùng.** Lõi khoá theo thư mục cài: mở thêm một bot trên cùng `.he-thong/bot` thì bản sau báo `RUN: Bản cài đang chạy hoặc cổng khóa đang bận. Không mở thêm bản này.` rồi thoát. Bot được mở lại ở bước 10 phần khởi tạo của `goc-bot-zalo.md`, khi người học cài bộ não. Tự khởi động chỉ có tác dụng từ lần đăng nhập Windows sau.
-4. **Chép hướng dẫn vào máy.** Làm luôn, không hỏi người học. Chạy khối ở mục I (Cập nhật hướng dẫn trên máy) trong PowerShell tại thư mục bot: khối tải `cai-dat.md` và `nap-du-lieu.md` vào `.he-thong/huong-dan/` rồi kiểm tệp có nội dung. Từ đây mọi việc ở Bài 3, 4, 5 làm theo hai tệp trên máy. Ghi tiến độ: đã chép hướng dẫn, ngày dd/MM/yyyy. Tải lỗi thì ghi đúng lỗi vào tiến độ, báo người học, vẫn làm tiếp mục 5.
+4. **Chép hướng dẫn vào máy.** Làm luôn, không hỏi người học. Chạy khối ở mục I (Chép hướng dẫn vào máy) trong PowerShell tại thư mục bot: khối tải `cai-dat.md` và `nap-du-lieu.md` vào `.he-thong/huong-dan/` rồi kiểm tệp có nội dung. Từ đây mọi việc ở Bài 3, 4, 5 làm theo hai tệp trên máy. Ghi tiến độ: đã chép hướng dẫn, ngày dd/MM/yyyy. Tải lỗi thì ghi đúng lỗi vào tiến độ, báo người học, vẫn làm tiếp mục 5.
 5. Báo người học: "Đã nối Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Mình cũng đã bật chức năng tự chạy cùng máy tính: từ lần sau, mỗi khi bạn bật máy và đăng nhập Windows, trợ lý tự chạy, không cần nhờ AI mở. Phần cài bot đã xong. Bước tiếp theo là cài bộ não cho trợ lý: bạn gửi mình câu lệnh ở mục Bắt đầu cài đặt của Bài 2 (https://sontyphu.github.io/bot-zalo-pc/file-goc/)." Ghi tiến độ: đã xong phần cài bot, chờ cài bộ não. Rồi dừng. Không tự làm Bước 8, không tự tải `goc-bot-zalo.md`; chờ người học gửi câu lệnh đó.
 
 ## Bước 8. Cài bộ não (người học gửi câu lệnh riêng)
@@ -268,7 +268,6 @@ Các mục dưới đây làm khi người học gửi câu lệnh lời thườ
 | Sao lưu dữ liệu bot | Mục F |
 | Chuyển trợ lý sang máy này | Mục G |
 | Cài lại cầu nối | Mục H |
-| Cập nhật hướng dẫn trên máy | Mục I |
 | Trợ lý không trả lời, trả lời sai, gặp lỗi | Phần Khi gặp lỗi |
 | Nạp tài liệu, điều cấm riêng, phong cách, câu nhắn thử, cập nhật thông tin | `.he-thong/huong-dan/nap-du-lieu.md` |
 
@@ -337,7 +336,7 @@ Lệnh chủ bot nhắn riêng cho bot:
 
 Đổi người được hỏi hay quyền đọc tệp của một nhóm (người học gửi "Đổi cài đặt trả lời cho nhóm Zalo ..."): hỏi lại hai câu ở bước 2, dừng bot, sửa nhóm đó trong `tong-hop-nhom.json`, làm lại bước 4 và 5.
 
-**Bật hoặc tắt trả lời nhóm theo bộ não.** Sửa `nhomDungBoNao` trong `.he-thong/cau-noi/cau-noi.json`: `true` là trợ lý trong nhóm trả lời theo bộ não, `false` là chỉ dựa trên tin trong nhóm. Cầu nối đọc lại tệp này mỗi lần bot gọi AI, nên không cần mở lại bot. `thuMucBoNao` trong tệp đó phải là đường dẫn tuyệt đối của thư mục bot. Chuyển thư mục bot sang chỗ khác thì chạy lại lệnh cài cầu nối ở Bước 5 mục 3 với đường dẫn mới. Không có `cau-noi.json`, hoặc tệp không có trường `nhomDungBoNao` (bản cài trước 01/12/2026), thì làm mục H trước.
+**Bật hoặc tắt trả lời nhóm theo bộ não.** Sửa `nhomDungBoNao` trong `.he-thong/cau-noi/cau-noi.json`: `true` là trợ lý trong nhóm trả lời theo bộ não, `false` là chỉ dựa trên tin trong nhóm. Cầu nối đọc lại tệp này mỗi lần bot gọi AI, nên không cần mở lại bot. `thuMucBoNao` trong tệp đó phải là đường dẫn tuyệt đối của thư mục bot. Chuyển thư mục bot sang chỗ khác thì chạy lại lệnh cài cầu nối ở Bước 5 mục 3 với đường dẫn mới. Không có `cau-noi.json`, hoặc tệp không có trường `nhomDungBoNao`, thì làm mục H trước.
 
 ### D. Tự khởi động cùng Windows
 
@@ -387,9 +386,9 @@ Không chạy cùng một Zalo Bot trên hai máy một lúc, vì hai máy sẽ 
 
 ### H. Cài lại cầu nối
 
-Dùng khi người học cài bot trước ngày 01/12/2026 và muốn có chức năng trả lời nhóm theo bộ não (trường `nhomDungBoNao` trong `cau-noi.json`), hoặc cầu nối hỏng. Chỉ thay cầu nối, giữ nguyên phiên Zalo, `config-nang-cao.json`, `du-lieu/tong-hop-nhom.json`, bộ não và mọi cài đặt khác.
+Dùng khi cầu nối hỏng, hoặc `cau-noi.json` thiếu hay không có trường `nhomDungBoNao`. Chỉ thay cầu nối, giữ nguyên phiên Zalo, `config-nang-cao.json`, `du-lieu/tong-hop-nhom.json`, bộ não và mọi cài đặt khác.
 
-1. **Ghi lại AI đang dùng.** Đọc `.he-thong/cau-noi/cau-noi.json`: lấy `agent`, `exe` và `model` nếu có. Không có tệp này thì bản cài cũ gọi thẳng Codex: `agent` là `codex`, `exe` là `executable` trong `.he-thong/bot/codex-project.json`. `exe` không còn tồn tại thì tìm lại theo Bước 5 mục 1.
+1. **Ghi lại AI đang dùng.** Đọc `.he-thong/cau-noi/cau-noi.json`: lấy `agent`, `exe` và `model` nếu có. Không có tệp này thì lấy AI và đường dẫn AI ghi trong `.he-thong/tien-do.md`. `exe` không còn tồn tại thì tìm lại theo Bước 5 mục 1.
 2. **Dừng bot** (tìm tiến trình như đầu phần này). Bot đang chạy thì `cau-noi.exe` có thể đang bị dùng, dịch đè sẽ lỗi.
 3. **Làm Bước 5 mục 2 và 3** với AI và đường dẫn vừa ghi, `-ThuMucBot` là đường dẫn tuyệt đối của thư mục bot, thêm `-Model <model>` nếu bước 1 có. Tệp tải về ghi đè tệp cũ. Đạt khi in `Da cai cau noi`.
 4. **Kiểm `codex-project.json`**: `executable` phải là đường dẫn tuyệt đối của `.he-thong\cau-noi\cau-noi.exe`. Khác thì sửa đúng trường đó, không sửa trường khác.
@@ -397,9 +396,9 @@ Dùng khi người học cài bot trước ngày 01/12/2026 và muốn có chứ
 
 Báo người học: "Đã cài lại cầu nối. Chức năng trả lời trong nhóm theo bộ não đang bật. Các cài đặt khác giữ nguyên."
 
-### I. Cập nhật hướng dẫn trên máy
+### I. Chép hướng dẫn vào máy
 
-Hai tệp hướng dẫn cho AI nằm trong `.he-thong/huong-dan/` của thư mục bot: `cai-dat.md` (tệp này) và `nap-du-lieu.md`. Trợ lý không đọc được chỗ này, người học không cần mở. Làm mục này khi cài (Bước 7 mục 4), khi người học nhờ cập nhật hướng dẫn trên máy (trang học có bản mới), và khi thư mục bot chưa có hai tệp đó (bản cài trước 02/12/2026). Tải lại thì ghi đè bản cũ, không đổi cài đặt hay bộ não.
+Hai tệp hướng dẫn cho AI nằm trong `.he-thong/huong-dan/` của thư mục bot: `cai-dat.md` (tệp này) và `nap-du-lieu.md`. Trợ lý không đọc được chỗ này, người học không cần mở. Làm mục này khi cài (Bước 7 mục 4) và khi thư mục bot chưa có hai tệp đó. Tải lại thì ghi đè, không đổi cài đặt hay bộ não.
 
 Chạy trong PowerShell tại thư mục bot:
 
@@ -418,9 +417,7 @@ Get-ChildItem -LiteralPath $dich | Select-Object Name, Length
 
 Đạt khi lệnh không báo lỗi và in đủ hai tệp.
 
-Bản cài trước 02/12/2026 thì `AGENTS.md` của thư mục bot chưa có mục "Việc vận hành trên máy". Tải `https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md` vào một tệp tạm trong `.he-thong`, chép nguyên mục đó (từ dòng tiêu đề tới trước mục kế tiếp) vào `AGENTS.md`, đặt ngay trước mục "Luật ghi thông tin vào bộ não", rồi xoá tệp tạm. Không sửa phần nào khác của `AGENTS.md`. Mục này chỉ dành cho AI quản trị, trợ lý bỏ qua khi trả lời.
-
-Ghi tiến độ: đã cập nhật hướng dẫn, ngày dd/MM/yyyy. Báo người học bằng lời thường: "Đã cập nhật hướng dẫn trên máy. Cài đặt và thông tin của trợ lý giữ nguyên."
+Ghi tiến độ: đã chép hướng dẫn, ngày dd/MM/yyyy.
 
 ## Khi gặp lỗi
 

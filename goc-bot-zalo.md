@@ -40,8 +40,6 @@ Thư mục bot khác thư mục đang mở thì ghi tệp vào thư mục bot; A
 
 Chọn 1: dừng, không ghi gì. Chọn 3: chỉ hỏi câu đó theo đúng lời hỏi bên dưới, sửa đúng dòng tương ứng trong mục Danh tính của `AGENTS.md` đang có, giữ nguyên mọi phần khác. Rồi mở lại trợ lý như bước 10 và nhắc nhắn thử như bước 11. Chọn 2: hỏi đủ 5 câu và làm theo "Sau khi đủ 5 câu", giữ thông tin đã nạp như bước 3 ở đó.
 
-Gặp bản cài cũ có thư mục `bot` và `bo-nao` ở cùng cấp thì chuyển sang cấu trúc mới trước: chuyển `bot`, `cau-noi`, `tien-do.md`, `kiem-tra.md` vào `.he-thong`, chuyển mọi thứ trong `bo-nao` ra thư mục bot rồi xoá `bo-nao` trống, sửa `workspace` và `executable` trong `.he-thong/bot/codex-project.json` theo đường dẫn mới, thêm dòng vào sổ chỗ cài. Hỏi chủ trợ lý trước khi chuyển, và dừng bot đang chạy.
-
 **Zalo Quản Lý** là tài khoản Zalo chủ trợ lý đã dùng để nhắn `/id` cho trợ lý lúc cài. Chủ trợ lý hỏi thì giải thích như vậy.
 
 **Tên trợ lý không hỏi.** Tên trợ lý chính là tên hiển thị của tài khoản Zalo đang chạy trợ lý, người nhắn nhìn thấy tên này trên Zalo. Đọc tên đó ở dòng "Tên Zalo của trợ lý" trong `.he-thong/tien-do.md`, ghi lúc cài. Không có dòng đó thì hỏi đúng một câu: "Tài khoản Zalo dùng làm trợ lý đang để tên hiển thị là gì?" Muốn đổi tên trợ lý thì chủ trợ lý đổi tên trong ứng dụng Zalo của tài khoản đó.
@@ -290,7 +288,7 @@ Hướng dẫn chi tiết nằm trong thư mục `.he-thong/huong-dan/` của th
 - `cai-dat.md`: mở lại trợ lý, cấp quyền hỏi trong chat riêng, bật hoặc đổi trả lời cho nhóm, bật hoặc tắt trả lời nhóm theo bộ não, tự chạy cùng máy tính, sao lưu bộ não lên GitHub, sao lưu dữ liệu, chuyển máy, cài lại cầu nối, gặp lỗi.
 - `nap-du-lieu.md`: nạp tài liệu, điều cấm riêng, phong cách trò chuyện, câu nhắn thử, cập nhật thông tin.
 
-Không có hai tệp đó thì tải `https://sontyphu.github.io/bot-zalo-pc/cai-dat.md` và `https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu.md` vào `.he-thong/huong-dan/`, kiểm mỗi tệp có nội dung và dòng đầu bắt đầu bằng `# `, rồi làm theo mục "I. Cập nhật hướng dẫn trên máy" trong `cai-dat.md` vừa tải.
+Không có hai tệp đó thì tải `https://sontyphu.github.io/bot-zalo-pc/cai-dat.md` và `https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu.md` vào `.he-thong/huong-dan/`, kiểm mỗi tệp có nội dung và dòng đầu bắt đầu bằng `# `, rồi làm theo mục "I. Chép hướng dẫn vào máy" trong `cai-dat.md` vừa tải.
 
 ## Luật ghi thông tin vào bộ não
 
