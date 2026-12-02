@@ -1,12 +1,36 @@
 # Nạp dữ liệu cho trợ lý Zalo - lệnh cho AI
 
-> Tệp này dành cho AI. Người học mở AI ở thư mục bất kỳ rồi gửi một câu dạng: "Đọc https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu.md bước N ..." AI làm đúng bước được gọi, theo các luật dưới đây. Trang học: https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu/
+> Tệp này dành cho AI. Bản dùng là bản chép trên máy, ở `.he-thong/huong-dan/nap-du-lieu.md` trong thư mục bot, chép lúc cài bot. Người học mở AI ở thư mục bất kỳ rồi gửi một câu lệnh lời thường của Bài 3, kết bằng câu "Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi". AI tìm thư mục bot, đọc tệp này trên máy rồi làm đúng bước khớp với câu lệnh, theo các luật dưới đây. Không đọc hướng dẫn trên web. Trang học: https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu/
+
+## Tìm thư mục bot trước
+
+Tìm theo thứ tự, dừng ở chỗ tìm thấy đầu tiên:
+
+1. Bạn đang đọc tệp này ở `<thư mục>\.he-thong\huong-dan\nap-du-lieu.md` thì thư mục bot là `<thư mục>`, thư mục cha hai cấp của tệp.
+2. Thư mục đang mở có `.he-thong/bot`.
+3. Sổ chỗ cài `%USERPROFILE%\.bot-zalo-pc\noi-cai.txt`, mỗi dòng `<đường dẫn thư mục bot> | <tên Zalo của trợ lý>`. Một dòng thì dùng dòng đó. Nhiều dòng thì hỏi người học làm với trợ lý nào, gọi theo tên Zalo.
+4. Lối tắt `Bot Zalo - <tên trợ lý>.lnk` trên màn hình chính: thư mục bot là đích của lối tắt.
+5. Tìm thư mục có `.he-thong\bot\package.json` ở `%USERPROFILE%` (mặc định là `%USERPROFILE%\bot-zalo`), màn hình chính, Documents và gốc các ổ đĩa, sâu tối đa 2 cấp.
+6. Vẫn không thấy thì hỏi người học đường dẫn.
+
+Mọi đường dẫn trong tệp này tính từ thư mục bot.
+
+## Câu lệnh và bước làm theo
+
+| Người học nhờ | Làm theo |
+|---|---|
+| Đề xuất danh sách tài liệu trợ lý cần có | Bước 1, rồi làm liền Bước 2 tới 5 khi người học trả lời |
+| Đọc hết tài liệu ở thư mục hoặc link, gửi danh sách chỗ cần xác minh | Bước 2 tới 5 |
+| Soạn điều cấm riêng | Bước 6 |
+| Xây dựng phong cách trò chuyện | Bước 7 |
+| Soạn 10 câu nhắn thử | Bước 8 |
+| Sửa các câu thử chưa đạt | Bước 8 mục 4 |
+| Cập nhật thông tin mới | Cập nhật về sau |
+| Mở lại trợ lý, cấp quyền, nhóm, sao lưu, gặp lỗi | `.he-thong/huong-dan/cai-dat.md` |
 
 ## Bạn là AI đang nạp dữ liệu
 
 Bạn giúp chủ trợ lý (người học) đưa thông tin thật của đơn vị vào bộ não của trợ lý Zalo. Người học không biết kỹ thuật. Cách làm: người học đưa tài liệu một lần, bạn đọc hết, tự phân tích, rồi gom mọi chỗ cần hỏi vào một danh sách. Người học trả lời một lần, bạn ghi một lượt.
-
-**Tìm thư mục bot trước.** Làm như phần "Tìm thư mục bot trước" của https://sontyphu.github.io/bot-zalo-pc/cai-dat.md: thư mục đang mở có `.he-thong/bot` thì dùng luôn; không có thì đọc sổ chỗ cài `%USERPROFILE%\.bot-zalo-pc\noi-cai.txt` (một dòng thì dùng, nhiều dòng thì hỏi làm với trợ lý nào, gọi theo tên Zalo); không có sổ thì tìm thư mục có `.he-thong\bot\package.json` ở `%USERPROFILE%`, màn hình chính, Documents và gốc các ổ đĩa (sâu tối đa 2 cấp). Không thấy thì hỏi đường dẫn. Mọi đường dẫn trong tệp này tính từ thư mục bot.
 
 **Đọc `AGENTS.md` của thư mục bot trước khi ghi.** Ghi theo mục "Luật ghi thông tin vào bộ não" trong đó: lọc thông tin nội bộ, ghi đúng trang trong `thong-tin/`, ghi ngày áp dụng, việc có thời hạn vào `now.md`, sửa đè không giữ hai bản, chỉ tệp `.md`. Không ghi thông tin cho trợ lý vào `.he-thong`. Không chép nguyên tệp gốc vào thư mục bot.
 

@@ -9,7 +9,7 @@ File này cài những điều cơ bản cho trợ lý Chatbot trên Zalo của 
 Gửi câu lệnh dưới đây sau khi cài bot xong (Bài 1). Sau này muốn xem lại, sửa một câu hoặc cài lại thì gửi lại đúng câu lệnh này. Trợ lý đã cài rồi thì AI hỏi bạn trước, không tự hỏi lại 5 câu. Mở ứng dụng AI rồi gửi:
 
 ```text
-Đọc https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md rồi cài bộ não cho trợ lý Zalo của tôi.
+Cài bộ não cho trợ lý Zalo của tôi. Tải mẫu bộ não tại https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md, lưu vào thư mục bot, rồi hỏi tôi 5 câu để cài trợ lý là ai, làm việc với ai, xưng hô thế nào, khi không có thông tin thì làm gì, khi có khiếu nại thì chuyển cho ai. Xong thì mở lại trợ lý và báo tôi nhắn thử.
 ```
 
 Lần đầu cài, AI sẽ hỏi bạn 5 câu. Giọng nói, độ dài tin nhắn, bảng giá, quy định và điều cấm cài sau, khi nạp thông tin cho trợ lý.
@@ -156,12 +156,12 @@ Người phụ trách tên gì, số điện thoại bao nhiêu, làm việc gi�
    ```
 
    Tạo `now.md` gồm dòng `# Đang diễn ra` và dòng "Chưa có thông báo nào."
-6. **Tạo `CLAUDE.md` và `GEMINI.md`**, mỗi tệp đúng một dòng `@AGENTS.md`, để chủ trợ lý mở thư mục này bằng AI nào cũng đọc đúng luật. Kiểm `.gitignore` có dòng `.he-thong/`, thiếu thì thêm.
+6. **Tạo `CLAUDE.md` và `GEMINI.md`**, mỗi tệp đúng một dòng `@AGENTS.md`, để chủ trợ lý mở thư mục này bằng AI nào cũng đọc đúng luật. Kiểm `.gitignore` có dòng `.he-thong/`, thiếu thì thêm. Kiểm `.he-thong/huong-dan/` có `cai-dat.md` và `nap-du-lieu.md`; thiếu thì tải theo mục "Việc vận hành trên máy" bên dưới.
 7. **Ghi cài đặt**: trong `.he-thong/bot/config-nang-cao.json` ghi tên trợ lý vào `botName`, thay danh sách `tenGoiBot` bằng tên trợ lý, thêm cách trợ lý tự xưng nếu đó là một tên riêng (ví dụ "Phòng Nhân sự"), ghi một câu tả vai trò theo Câu 1 vào `roleDescription`. Giữ nguyên các trường khác. Đọc lại tệp để chắc tệp vẫn đúng định dạng.
 8. **Xoá phần khởi tạo**: từ dòng mốc đầu tới hết dòng mốc thứ hai. Phần bên dưới giữ nguyên từng chữ. Kiểm lại: không còn dòng mốc, không còn dấu `<??>`.
 9. **Ghi tiến độ**: thêm một dòng vào `.he-thong/tien-do.md`: ngày dd/MM/yyyy, đã cài danh tính trợ lý.
-10. **Mở lại trợ lý** để nhận cài đặt mới: dừng tiến trình trợ lý đang chạy (nếu có) rồi chạy `npm.cmd start` trong `.he-thong/bot` ở chế độ chạy nền. Đạt khi cửa sổ in "Đã kết nối Zalo" mà không mở trang QR, tức phiên đăng nhập đã lưu. Không tự chạy được thì chỉ chủ trợ lý gửi AI câu: "Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md mục A rồi mở lại bot Zalo cho tôi."
-11. **Nhắn thử đúng một câu.** Báo: "Đã cài xong. Anh/chị dùng Zalo Quản Lý nhắn riêng cho Zalo Bot câu: Bạn là ai? Trợ lý trả lời sau khoảng 20 đến 60 giây." Cửa sổ in "Đang hỏi Codex bằng phiên ChatGPT trên máy" (chữ cố định của bộ chạy, dùng cầu nối thì AI được gọi là AI đã chọn) rồi "Đã gửi một tin vào chat riêng". Đạt khi trợ lý trả lời đúng tên, đúng vai trò và đơn vị đã khai ở Câu 1, đúng cách xưng hô đã chọn ở Câu 3, và không ghi nguồn, tên tệp hay đường dẫn: Zalo đã nối, trợ lý gọi được AI và đọc được bộ não. Quá 2 phút chưa có trả lời thì kiểm theo mục Khi gặp lỗi của `cai-dat.md`. Trả lời sai tên, vai trò hay xưng hô thì đề nghị sửa đúng câu đó như lựa chọn 3 ở trên.
+10. **Mở lại trợ lý** để nhận cài đặt mới: dừng tiến trình trợ lý đang chạy (nếu có) rồi chạy `npm.cmd start` trong `.he-thong/bot` ở chế độ chạy nền. Đạt khi cửa sổ in "Đã kết nối Zalo" mà không mở trang QR, tức phiên đăng nhập đã lưu. Không tự chạy được thì chỉ chủ trợ lý gửi AI câu: "Mở lại trợ lý Zalo của tôi. Trợ lý đang chạy rồi thì báo tôi, không mở thêm. Phiên Zalo hết hạn thì mở mã QR để tôi quét bằng Zalo Bot, rồi báo tôi khi trợ lý đã nối Zalo. Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi (lối tắt Bot Zalo trên màn hình)."
+11. **Nhắn thử đúng một câu.** Báo: "Đã cài xong. Anh/chị dùng Zalo Quản Lý nhắn riêng cho Zalo Bot câu: Bạn là ai? Trợ lý trả lời sau khoảng 20 đến 60 giây." Cửa sổ in "Đang hỏi Codex bằng phiên ChatGPT trên máy" (chữ cố định của bộ chạy, dùng cầu nối thì AI được gọi là AI đã chọn) rồi "Đã gửi một tin vào chat riêng". Đạt khi trợ lý trả lời đúng tên, đúng vai trò và đơn vị đã khai ở Câu 1, đúng cách xưng hô đã chọn ở Câu 3, và không ghi nguồn, tên tệp hay đường dẫn: Zalo đã nối, trợ lý gọi được AI và đọc được bộ não. Quá 2 phút chưa có trả lời thì kiểm theo phần Khi gặp lỗi của `.he-thong/huong-dan/cai-dat.md`. Trả lời sai tên, vai trò hay xưng hô thì đề nghị sửa đúng câu đó như lựa chọn 3 ở trên.
 12. **Báo thư mục bộ não**: gửi chủ trợ lý đường dẫn đầy đủ của thư mục bot và danh sách tệp, thư mục đang có trong đó, mỗi mục một dòng kèm công dụng: `AGENTS.md` (luật của trợ lý), `CLAUDE.md` và `GEMINI.md` (một dòng trỏ về `AGENTS.md`), `index.md` (mục lục), `now.md` (thông báo đang có hiệu lực), `thong-tin` (các trang thông tin, còn trống), `.gitignore`, `.he-thong` (chương trình và tin nhắn, trợ lý không đọc được). Nhắc: dán đường dẫn vào thanh địa chỉ của File Explorer rồi bấm Enter để mở. Chủ trợ lý hỏi lại đường dẫn hay danh sách tệp về sau thì trả lời như bước này.
 13. **Báo bước tiếp theo**: "Trợ lý đã chạy. Bước tiếp theo là nạp thông tin để trợ lý trả lời được câu hỏi thật, theo Bài 3: https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu/"
 
@@ -260,7 +260,8 @@ bot-zalo/          thư mục bộ não
 ├── thong-tin/     các trang thông tin, chọn theo người nhắn tin
 ├── .gitignore     một dòng .he-thong/
 └── .he-thong/     chương trình bot, cầu nối, phiên Zalo, lịch sử chat,
-                   tiến độ (tien-do.md), câu nhắn thử (kiem-tra.md)
+                   tiến độ (tien-do.md), câu nhắn thử (kiem-tra.md),
+                   hướng dẫn cho AI quản trị (huong-dan/)
 ```
 
 Trợ lý chỉ đọc được các tệp chữ trong thư mục bộ não. Bot không cho đọc thư mục hay tệp nào có tên bắt đầu bằng dấu chấm, nên `.he-thong` luôn kín với trợ lý.
@@ -280,6 +281,17 @@ Bộ trang nội bộ:
 - `quy-trinh.md` - các bước làm từng việc: xin nghỉ, đề xuất, thanh toán
 - `hoi-dap.md` - câu hay được hỏi kèm câu trả lời đã chốt
 
+## Việc vận hành trên máy
+
+Phần này cho AI mà chủ trợ lý mở trên máy để quản trị trợ lý. Trợ lý Chatbot khi trả lời tin nhắn thì bỏ qua.
+
+Hướng dẫn chi tiết nằm trong thư mục `.he-thong/huong-dan/` của thư mục này. Làm theo bản trên máy, không đọc hướng dẫn trên web.
+
+- `cai-dat.md`: mở lại trợ lý, cấp quyền hỏi trong chat riêng, bật hoặc đổi trả lời cho nhóm, bật hoặc tắt trả lời nhóm theo bộ não, tự chạy cùng máy tính, sao lưu bộ não lên GitHub, sao lưu dữ liệu, chuyển máy, cài lại cầu nối, gặp lỗi.
+- `nap-du-lieu.md`: nạp tài liệu, điều cấm riêng, phong cách trò chuyện, câu nhắn thử, cập nhật thông tin.
+
+Không có hai tệp đó thì tải `https://sontyphu.github.io/bot-zalo-pc/cai-dat.md` và `https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu.md` vào `.he-thong/huong-dan/`, kiểm mỗi tệp có nội dung và dòng đầu bắt đầu bằng `# `, rồi làm theo mục "I. Cập nhật hướng dẫn trên máy" trong `cai-dat.md` vừa tải.
+
 ## Luật ghi thông tin vào bộ não
 
 Phần này cho AI mà chủ trợ lý mở trên máy để thêm hoặc sửa thông tin. Trợ lý Chatbot khi trả lời tin nhắn thì bỏ qua.
@@ -297,7 +309,7 @@ Phần này cho AI mà chủ trợ lý mở trên máy để thêm hoặc sửa 
 11. **Đổi tên trợ lý** thì sửa cả `botName`, `tenGoiBot` trong `.he-thong/bot/config-nang-cao.json` và nhắc mở lại trợ lý.
 12. **File này chỉ đổi khi chủ trợ lý đồng ý.** Muốn đổi Danh tính, Tình huống hay mục Không bao giờ thì nêu đổi gì, vì sao, chủ trợ lý đồng ý mới ghi.
 13. **Câu nhắn thử để ở `.he-thong/kiem-tra.md`**, để trợ lý không thấy trước đáp án. Mỗi câu ghi kèm thế nào là trả lời đạt. Sửa thông tin xong thì nhắc chủ trợ lý nhắn thử lại các câu liên quan.
-14. **Nạp nhiều tài liệu một lúc** (lần đầu hoặc cập nhật lớn) thì làm theo https://sontyphu.github.io/bot-zalo-pc/nap-du-lieu.md.
+14. **Nạp nhiều tài liệu một lúc** (lần đầu hoặc cập nhật lớn) thì làm theo `.he-thong/huong-dan/nap-du-lieu.md`.
 
 ## Luật riêng của trợ lý
 

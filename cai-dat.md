@@ -1,6 +1,21 @@
 # Cài bot Zalo PC - lệnh cài cho AI
 
-> Tệp này dành cho AI. Người học mở AI ở đâu cũng được rồi gửi một câu: "Đọc https://sontyphu.github.io/bot-zalo-pc/cai-dat.md rồi cài bot Zalo cho tôi." AI hỏi chỗ cài, cài bot và nối Zalo rồi dừng. Bộ não cho trợ lý cài ở Bài 2, bằng một câu lệnh riêng theo `goc-bot-zalo.md`. Trang học: https://sontyphu.github.io/bot-zalo-pc/
+> Tệp này dành cho AI. Lần cài đầu, người học gửi một câu lệnh lời thường kèm link tệp này: AI tải tệp về, hỏi chỗ cài, cài bot, nối Zalo rồi dừng. Bộ não cho trợ lý cài ở Bài 2, bằng một câu lệnh riêng theo `goc-bot-zalo.md`. Cài xong, bản chép của tệp này nằm ở `.he-thong/huong-dan/cai-dat.md` trong thư mục bot (Bước 7 mục 4). Về sau người học chỉ gửi câu lệnh lời thường như "Mở lại trợ lý Zalo của tôi..." kèm câu "Hướng dẫn chi tiết có sẵn trong thư mục trợ lý trên máy tôi": AI làm theo bản trên máy, không đọc hướng dẫn trên web. Trang học: https://sontyphu.github.io/bot-zalo-pc/
+
+## Tìm thư mục bot trước
+
+Làm phần này trước mọi việc ở "Phần dùng sau khi cài". Khi cài mới (Bước 1 tới Bước 7) thì chỉ đọc sổ chỗ cài để xét luật 2, chưa có thư mục bot để tìm.
+
+Tìm theo thứ tự, dừng ở chỗ tìm thấy đầu tiên:
+
+1. Bạn đang đọc tệp này ở `<thư mục>\.he-thong\huong-dan\cai-dat.md` thì thư mục bot là `<thư mục>`, thư mục cha hai cấp của tệp.
+2. Thư mục đang mở có `.he-thong/bot`.
+3. Sổ chỗ cài `%USERPROFILE%\.bot-zalo-pc\noi-cai.txt`, mỗi dòng `<đường dẫn thư mục bot> | <tên Zalo của trợ lý>`. Một dòng thì dùng dòng đó. Nhiều dòng thì hỏi người học làm với trợ lý nào, gọi theo tên Zalo.
+4. Lối tắt `Bot Zalo - <tên trợ lý>.lnk` trên màn hình chính: thư mục bot là đích của lối tắt (đọc bằng `(New-Object -ComObject WScript.Shell).CreateShortcut('<đường dẫn lối tắt>').TargetPath`).
+5. Tìm thư mục có `.he-thong\bot\package.json` ở `%USERPROFILE%` (mặc định là `%USERPROFILE%\bot-zalo`), màn hình chính, Documents và gốc các ổ đĩa, sâu tối đa 2 cấp.
+6. Vẫn không thấy thì hỏi người học đường dẫn.
+
+Tìm thấy bằng cách 4, 5 hoặc 6 mà sổ chưa có dòng đó thì ghi thêm vào sổ. Mọi đường dẫn trong tệp này tính từ thư mục bot, mọi lệnh npm chạy trong `.he-thong/bot` của thư mục đó. Đọc `AGENTS.md` của thư mục bot trước khi sửa gì trong bộ não. Thư mục bot không có `.he-thong/huong-dan/` thì làm mục I (Cập nhật hướng dẫn trên máy) trước.
 
 ## Bạn là AI đang cài bot
 
@@ -227,19 +242,35 @@ npm.cmd run tu-khoi-dong -- xem
    **Không thêm cờ `--nhom`**, kể cả khi đã bật trả lời nhóm. Cờ đó tạo một lối tắt khác (`...-nhom.lnk`) chạy chế độ `giam-sat-nhom`: chỉ chạy phần nhóm (`start-nhom-tu-dong`), không có chat riêng, và tranh khoá chạy với bot chính. `start-tu-dong` đã nghe cả nhóm.
 
    **Không chạy trùng.** Lõi khoá theo thư mục cài: mở thêm một bot trên cùng `.he-thong/bot` thì bản sau báo `RUN: Bản cài đang chạy hoặc cổng khóa đang bận. Không mở thêm bản này.` rồi thoát. Bot được mở lại ở bước 10 phần khởi tạo của `goc-bot-zalo.md`, khi người học cài bộ não. Tự khởi động chỉ có tác dụng từ lần đăng nhập Windows sau.
-4. Báo người học: "Đã nối Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Mình cũng đã bật chức năng tự chạy cùng máy tính: từ lần sau, mỗi khi bạn bật máy và đăng nhập Windows, trợ lý tự chạy, không cần nhờ AI mở. Phần cài bot đã xong. Bước tiếp theo là cài bộ não cho trợ lý ở Bài 2 (https://sontyphu.github.io/bot-zalo-pc/file-goc/): bạn gửi mình câu lệnh `Đọc https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md rồi cài bộ não cho trợ lý Zalo của tôi.`" Ghi tiến độ: đã xong phần cài bot, chờ cài bộ não. Rồi dừng. Không tự làm Bước 8, không tự tải `goc-bot-zalo.md`; chờ người học gửi câu lệnh đó.
+4. **Chép hướng dẫn vào máy.** Làm luôn, không hỏi người học. Chạy khối ở mục I (Cập nhật hướng dẫn trên máy) trong PowerShell tại thư mục bot: khối tải `cai-dat.md` và `nap-du-lieu.md` vào `.he-thong/huong-dan/` rồi kiểm tệp có nội dung. Từ đây mọi việc ở Bài 3, 4, 5 làm theo hai tệp trên máy. Ghi tiến độ: đã chép hướng dẫn, ngày dd/MM/yyyy. Tải lỗi thì ghi đúng lỗi vào tiến độ, báo người học, vẫn làm tiếp mục 5.
+5. Báo người học: "Đã nối Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Mình cũng đã bật chức năng tự chạy cùng máy tính: từ lần sau, mỗi khi bạn bật máy và đăng nhập Windows, trợ lý tự chạy, không cần nhờ AI mở. Phần cài bot đã xong. Bước tiếp theo là cài bộ não cho trợ lý: bạn gửi mình câu lệnh ở mục Bắt đầu cài đặt của Bài 2 (https://sontyphu.github.io/bot-zalo-pc/file-goc/)." Ghi tiến độ: đã xong phần cài bot, chờ cài bộ não. Rồi dừng. Không tự làm Bước 8, không tự tải `goc-bot-zalo.md`; chờ người học gửi câu lệnh đó.
 
 ## Bước 8. Cài bộ não (người học gửi câu lệnh riêng)
 
-Phần này không làm trong lượt cài bot. Người học gửi câu lệnh riêng ở Bài 2, khi đó AI làm theo phần khởi tạo của https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md: lưu tệp đó thành `AGENTS.md` trong thư mục bot, hỏi 5 câu, mở lại bot và nhờ người học nhắn thử.
+Phần này không làm trong lượt cài bot. Người học gửi câu lệnh riêng ở Bài 2, kèm link tải mẫu bộ não `goc-bot-zalo.md`. Khi đó AI làm theo phần khởi tạo của tệp đó: lưu tệp thành `AGENTS.md` trong thư mục bot, hỏi 5 câu, mở lại bot và nhờ người học nhắn thử.
 
 Chuyển máy (mục G) thì không tải file GỐC, vì bộ não lấy từ GitHub về. Lấy bộ não về xong thì chạy `npm.cmd start` trong `.he-thong/bot` và nhờ người học dùng Zalo Quản Lý nhắn thử "Bạn là ai?" như bước 11 phần khởi tạo của `goc-bot-zalo.md`.
 
 ## Phần dùng sau khi cài
 
-Các mục dưới đây làm khi người học tới Bài 4 và Bài 5 và gửi lệnh tương ứng. Một Zalo Bot chỉ chạy một tiến trình bot.
+Các mục dưới đây làm khi người học gửi câu lệnh lời thường ở Bài 2, 3, 4, 5. Tìm thư mục bot theo phần "Tìm thư mục bot trước" ở đầu tệp. Một Zalo Bot chỉ chạy một tiến trình bot.
 
-**Tìm thư mục bot trước.** Thư mục đang mở có `.he-thong/bot` thì dùng luôn. Không có thì đọc sổ chỗ cài `%USERPROFILE%\.bot-zalo-pc\noi-cai.txt`: một dòng thì dùng dòng đó, nhiều dòng thì hỏi người học làm với trợ lý nào (gọi theo tên Zalo). Không có sổ thì tìm thư mục có `.he-thong\bot\package.json` ở `%USERPROFILE%`, màn hình chính, Documents và gốc các ổ đĩa (sâu tối đa 2 cấp), tìm thấy thì ghi lại vào sổ. Không thấy thì hỏi người học đường dẫn. Mọi lệnh npm chạy trong `.he-thong/bot` của thư mục bot đó.
+**Câu người học gửi và mục làm theo:**
+
+| Người học nhờ | Làm theo |
+|---|---|
+| Mở hoặc mở lại trợ lý | Mục A |
+| Cấp quyền hỏi trong chat riêng cho người vừa nhắn | Mục B |
+| Bật trả lời cho một nhóm, đổi cài đặt một nhóm | Mục C |
+| Bật hoặc tắt trả lời nhóm theo bộ não | Mục C, đoạn cuối |
+| Xem, bật, tắt chức năng tự chạy cùng máy tính | Mục D |
+| Sao lưu bộ não lên GitHub, đẩy bản mới lên | Mục E |
+| Sao lưu dữ liệu bot | Mục F |
+| Chuyển trợ lý sang máy này | Mục G |
+| Cài lại cầu nối | Mục H |
+| Cập nhật hướng dẫn trên máy | Mục I |
+| Trợ lý không trả lời, trả lời sai, gặp lỗi | Phần Khi gặp lỗi |
+| Nạp tài liệu, điều cấm riêng, phong cách, câu nhắn thử, cập nhật thông tin | `.he-thong/huong-dan/nap-du-lieu.md` |
 
 **Tìm và dừng tiến trình bot.** Bot có thể do Windows tự mở (mục D), không phải do bạn mở, nên mỗi khi cần "dừng bot" thì tìm tiến trình:
 
@@ -347,7 +378,7 @@ Dữ liệu bot gồm tin nhóm, lịch nhắc, sổ việc. Dữ liệu này ch
 ### G. Chuyển sang máy khác
 
 1. Máy cũ: sao lưu bộ não (mục E) và dữ liệu bot (mục F). Tắt tự khởi động (mục D, `tat --xac-nhan`) rồi dừng bot ở máy cũ. Không tắt tự khởi động thì lần sau máy cũ đăng nhập Windows, bot lại chạy và tranh phiên Zalo với máy mới.
-2. Máy mới: cài lại bằng chính tệp này từ Bước 1 tới Bước 7, bỏ qua Bước 8. Ở Bước 7 mục 4, không nhắc người học sang Bài 2 cài bộ não, mà làm tiếp mục 3 dưới đây. Phiên Zalo không chép sang được, nên phải quét QR lại.
+2. Máy mới: cài lại bằng chính tệp này từ Bước 1 tới Bước 7, bỏ qua Bước 8. Làm cả Bước 7 mục 4 (chép hướng dẫn vào máy). Ở Bước 7 mục 5, không nhắc người học sang Bài 2 cài bộ não, mà làm tiếp mục 3 dưới đây. Phiên Zalo không chép sang được, nên phải quét QR lại.
 3. Lấy bộ não về: xoá tệp `.gitignore`. Chạy `gh repo clone bot-zalo-bo-nao .tam-bo-nao`, chuyển mọi thứ trong `.tam-bo-nao` (kể cả `.git` và `.gitignore`) ra thư mục bot, rồi xoá `.tam-bo-nao`. Không động vào `.he-thong`.
 4. Khôi phục dữ liệu: `npm.cmd run khoi-phuc -- "D:/sao-luu/bot-zalo.backup"` để xem trước, đúng rồi chạy lại kèm `--xac-nhan`. Nhóm bị tắt sau khôi phục: kiểm rồi bật lại bằng `/batnhom`. Chat riêng đang tắt thì chủ bot nhắn `/bat`.
 5. Dựng lại `codex-project.json` theo đường dẫn máy mới, giữ ID cũ.
@@ -366,7 +397,34 @@ Dùng khi người học cài bot trước ngày 01/12/2026 và muốn có chứ
 
 Báo người học: "Đã cài lại cầu nối. Chức năng trả lời trong nhóm theo bộ não đang bật. Các cài đặt khác giữ nguyên."
 
+### I. Cập nhật hướng dẫn trên máy
+
+Hai tệp hướng dẫn cho AI nằm trong `.he-thong/huong-dan/` của thư mục bot: `cai-dat.md` (tệp này) và `nap-du-lieu.md`. Trợ lý không đọc được chỗ này, người học không cần mở. Làm mục này khi cài (Bước 7 mục 4), khi người học nhờ cập nhật hướng dẫn trên máy (trang học có bản mới), và khi thư mục bot chưa có hai tệp đó (bản cài trước 02/12/2026). Tải lại thì ghi đè bản cũ, không đổi cài đặt hay bộ não.
+
+Chạy trong PowerShell tại thư mục bot:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$dich = Join-Path (Get-Location).Path '.he-thong\huong-dan'
+if (-not (Test-Path -LiteralPath (Join-Path (Get-Location).Path '.he-thong'))) { throw 'Chưa ở thư mục bot. Dừng.' }
+[IO.Directory]::CreateDirectory($dich) | Out-Null
+foreach ($ten in 'cai-dat.md', 'nap-du-lieu.md') {
+  $ra = Join-Path $dich $ten
+  Invoke-WebRequest -Uri "https://sontyphu.github.io/bot-zalo-pc/$ten" -OutFile $ra -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 60
+  if ((Get-Item -LiteralPath $ra).Length -lt 2000 -or -not (Get-Content -LiteralPath $ra -TotalCount 1).StartsWith('# ')) { throw "Tệp $ten tải về không đúng. Dừng." }
+}
+Get-ChildItem -LiteralPath $dich | Select-Object Name, Length
+```
+
+Đạt khi lệnh không báo lỗi và in đủ hai tệp.
+
+Bản cài trước 02/12/2026 thì `AGENTS.md` của thư mục bot chưa có mục "Việc vận hành trên máy". Tải `https://sontyphu.github.io/bot-zalo-pc/goc-bot-zalo.md` vào một tệp tạm trong `.he-thong`, chép nguyên mục đó (từ dòng tiêu đề tới trước mục kế tiếp) vào `AGENTS.md`, đặt ngay trước mục "Luật ghi thông tin vào bộ não", rồi xoá tệp tạm. Không sửa phần nào khác của `AGENTS.md`. Mục này chỉ dành cho AI quản trị, trợ lý bỏ qua khi trả lời.
+
+Ghi tiến độ: đã cập nhật hướng dẫn, ngày dd/MM/yyyy. Báo người học bằng lời thường: "Đã cập nhật hướng dẫn trên máy. Cài đặt và thông tin của trợ lý giữ nguyên."
+
 ## Khi gặp lỗi
+
+Đọc `.he-thong/tien-do.md` trước để biết bản cài và AI đang dùng. Kiểm từng chặng, sửa đúng chỗ hỏng, giữ phiên Zalo và cài đặt đang có.
 
 | Dấu hiệu | Cách xử lý |
 |---|---|
