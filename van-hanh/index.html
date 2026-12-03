@@ -31,7 +31,7 @@
         <section class="lesson">
           <span id="bai-6"></span>
           <h1>Bài 5 · Lưu ý khi vận hành</h1>
-          <p>Các phần trong bài độc lập với nhau, bạn cần phần nào thì làm phần đó. Mọi câu lệnh trong bài này đều gửi cho AI trên máy đang chạy bot.</p>
+          <p>Các phần trong bài độc lập với nhau, bạn cần phần nào thì làm phần đó. Các khung ghi "Gửi AI" trong bài này đều gửi cho AI trên máy đang chạy bot.</p>
 
           <h3 id="tu-mo">Quản lý chức năng tự chạy cùng máy tính</h3>
           <p>Chức năng này cho bot tự chạy mỗi khi bạn bật máy và đăng nhập Windows, nên bạn không phải nhờ AI mở bot mỗi ngày. Chức năng đã được bật sẵn từ lúc cài.</p>
@@ -144,6 +144,7 @@
             <tbody>
               <tr><td>Trợ lý không trả lời sau khi máy khởi động lại</td><td>Bạn kiểm máy đã đăng nhập Windows và không ngủ. Nếu vẫn im lặng, bạn xem chức năng tự chạy còn bật không (phần đầu bài). Nếu phiên Zalo hết hạn, bot tự dừng, khi đó bạn gửi AI câu mở lại bot ở phần sao lưu dữ liệu rồi quét mã QR khi AI nhờ.</td></tr>
               <tr><td>AI nhờ quét QR lại</td><td>Phiên Zalo của Zalo Bot đã hết hạn, hoặc Zalo Bot vừa đăng nhập ở máy khác. Quét QR bằng điện thoại của Zalo Bot. Không cần cài lại.</td></tr>
+              <tr><td>Zalo báo tài khoản Zalo Bot bị khoá</td><td>Bạn gửi yêu cầu cho Zalo xem xét lại, theo phần <a href="#khoa-tai-khoan">Khi Zalo Bot bị khoá tài khoản</a>.</td></tr>
               <tr><td>AI báo AI soạn câu trả lời chưa đăng nhập hoặc hết lượt</td><td>Bạn tự đăng nhập lại theo lệnh AI đưa. Nếu hết lượt, bạn chờ lượt mới, không tự chuyển sang dịch vụ tính phí.</td></tr>
               <tr><td>Một người nhắn riêng mà chỉ nhận được câu từ chối</td><td>Người đó chưa được cấp quyền. Cấp quyền theo Bài 4.</td></tr>
               <tr><td>Trợ lý trả lời sai hoặc nói chưa có thông tin</td><td>Bộ não thiếu trang hoặc trang ghi chưa rõ. Bổ sung theo phần cập nhật của Bài 3.</td></tr>
@@ -152,6 +153,30 @@
             </tbody>
           </table></div>
           <p>Có ba việc AI không làm thay được, bạn tự làm khi AI nhờ: đăng nhập lại AI soạn câu trả lời, quét QR lại bằng điện thoại của Zalo Bot, và nhập mật khẩu tệp sao lưu.</p>
+
+          <h3 id="khoa-tai-khoan">Khi Zalo Bot bị khoá tài khoản</h3>
+          <p>Khi Zalo Bot bị khoá, bạn tự gửi yêu cầu nhờ Zalo xem xét lại, vì Zalo là bên khoá và quyết định có mở lại tài khoản hay không.</p>
+          <ol>
+            <li>Bạn bấm vào thông báo tài khoản bị khoá trong Zalo.</li>
+            <li>Bạn chọn thiết bị đang đăng nhập tài khoản đó, điền địa chỉ email của bạn để nhận thư trả lời, rồi viết lý do ngắn gọn. Bạn có thể sao chép câu dưới đây:
+              <div class="khung khung-lenh" data-nhan="Gửi Zalo">
+                <pre><code id="lenh-mo-khoa-1">Tôi thấy tài khoản của tôi bị khoá. Tôi cho rằng đây là sự nhầm lẫn, nhờ Zalo xem xét lại giúp tôi.</code></pre>
+                <button type="button" data-copy="lenh-mo-khoa-1">Sao chép</button>
+              </div>
+              <p>Ảnh dưới là nội dung một yêu cầu đã gửi. Khung đỏ là phần lý do.</p>
+              <figure class="screenshot"><img src="../assets/anh/zalo-bi-khoa-noi-dung-yeu-cau.webp" width="1100" height="750" style="height:auto" loading="lazy" alt="Nội dung yêu cầu gửi Zalo gồm email, vấn đề tài khoản bị khoá, thiết bị và phần Chi tiết ghi lý do được khoanh đỏ"></figure>
+            </li>
+            <li>Bạn mở hộp thư của email đã điền và đọc thư của Zalo Hỗ Trợ. Thư này hỏi số điện thoại của tài khoản Zalo bị khoá. Bạn bấm trả lời ngay trong thư đó, sao chép câu dưới đây và thay phần trong ngoặc vuông bằng số điện thoại của Zalo Bot:
+              <div class="khung khung-lenh" data-nhan="Gửi Zalo">
+                <pre><code id="lenh-mo-khoa-2">Số điện thoại của tài khoản Zalo này là: [số điện thoại]</code></pre>
+                <button type="button" data-copy="lenh-mo-khoa-2">Sao chép</button>
+              </div>
+              <p>Trước khi trả lời, bạn xem địa chỉ người gửi có kết thúc bằng <code>@zalo.me</code> không, và không gửi mật khẩu hay mã OTP (mã xác nhận đăng nhập) qua thư, vì kẻ giả danh Zalo có thể dùng chúng để chiếm tài khoản.</p>
+              <p>Trong ảnh dưới, khung đỏ là câu trả lời có số điện thoại.</p>
+              <figure class="screenshot"><img src="../assets/anh/zalo-bi-khoa-tra-loi-thu.webp" width="1100" height="1109" style="height:auto" loading="lazy" alt="Thư trao đổi với Zalo Hỗ Trợ, câu trả lời có số điện thoại của tài khoản được khoanh đỏ, số điện thoại đã che"></figure>
+            </li>
+            <li>Bạn chờ thư trả lời tiếp theo của Zalo Hỗ Trợ và làm theo thư đó.</li>
+          </ol>
 
           <h3 id="an-toan">Giữ an toàn Zalo Bot</h3>
           <p>Bot nối Zalo qua thư viện mã nguồn mở <code>zca-js</code>. Đây là cách kết nối <strong>không chính thức</strong>, không phải công cụ do Zalo cung cấp. Tác giả thư viện cảnh báo tài khoản dùng nó có thể bị khoá. Vì vậy:</p>
