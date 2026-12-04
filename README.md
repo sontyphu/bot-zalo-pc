@@ -8,6 +8,7 @@ Tên gọi trên trang: Zalo Quản Lý (Zalo của chủ, ra lệnh cho bot), Z
 
 - Trang học 6 trang, mỗi mục menu một trang: `index.html` (Khái niệm), `cai-dat/` (Bài 1 · Cài đặt), `file-goc/` (Bài 2 · Cài đặt bộ não cho bot), `nap-du-lieu/` (Bài 3), `dung-tro-ly/` (Bài 4), `van-hanh/` (Bài 5). Sửa menu thì sửa đủ cả 6 tệp `index.html`. Link cũ dạng `#bai-3` được `assets/app.js` chuyển sang trang mới.
 - `cai-dat.md` - lệnh cài cho AI ở Bài 1 (cài bot, nối Zalo Bot, đăng ký Zalo Quản Lý bằng `/id`), gồm cả các mục dùng sau khi cài (chat riêng, nhóm, sao lưu, chuyển máy, lỗi). Học viên chỉ gửi đường link tệp này cho AI.
+- `thu-that.md` - danh sách thử trợ lý trên Zalo thật và máy Windows mới trước khi coi một bản sửa là xong. Bổ sung dòng mới mỗi lần sửa bot hoặc gặp tình huống mới.
 - `goc-bot-zalo.md` - file GỐC của bộ não bot (bot trả lời khách hoặc nội bộ, khác bộ não thứ 2 cá nhân), dùng ở Bài 2. Học viên gửi câu lệnh riêng của Bài 2 cho AI. AI lưu file thành `AGENTS.md` ngay trong thư mục `bot-zalo`, hỏi 5 câu (trợ lý là ai, làm việc với ai, xưng hô, khi không có câu trả lời, khi cần người thật) rồi dựng bộ não. Sau khi cài chỉ còn luật: hồ sơ trợ lý và luật ghi thông tin vào bộ não.
 
 Bộ chạy bot nằm ở `downloads/bot-zalo-pc-codex-48-5.zip`, phiên bản `0.1.0-pc-codex.preview.48.5`.
