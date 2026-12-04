@@ -10,7 +10,7 @@ Tên gọi trên trang: Zalo Quản Lý (Zalo của chủ, ra lệnh cho bot), Z
 - `cai-dat.md` - lệnh cài cho AI ở Bài 1 (cài bot, nối Zalo Bot, đăng ký Zalo Quản Lý bằng `/id`), gồm cả các mục dùng sau khi cài (chat riêng, nhóm, sao lưu, chuyển máy, lỗi). Học viên chỉ gửi đường link tệp này cho AI.
 - `goc-bot-zalo.md` - file GỐC của bộ não bot (bot trả lời khách hoặc nội bộ, khác bộ não thứ 2 cá nhân), dùng ở Bài 2. Học viên gửi câu lệnh riêng của Bài 2 cho AI. AI lưu file thành `AGENTS.md` ngay trong thư mục `bot-zalo`, hỏi 5 câu (trợ lý là ai, làm việc với ai, xưng hô, khi không có câu trả lời, khi cần người thật) rồi dựng bộ não. Sau khi cài chỉ còn luật: hồ sơ trợ lý và luật ghi thông tin vào bộ não.
 
-Bộ chạy bot nằm ở `downloads/bot-zalo-pc-codex-48-4.zip`, phiên bản `0.1.0-pc-codex.preview.48.4`.
+Bộ chạy bot nằm ở `downloads/bot-zalo-pc-codex-48-5.zip`, phiên bản `0.1.0-pc-codex.preview.48.5`.
 
 ## Cấu trúc trên máy học viên
 
@@ -19,6 +19,8 @@ Thư mục `bot-zalo` là bộ não, có một tệp luật `AGENTS.md`. Chươn
 ## Đổi bộ chạy
 
 Thay tệp zip thì sửa cùng lúc 3 chỗ trong `cai-dat.md`, Bước 3: địa chỉ tải, mã SHA256 và số phiên bản. Lệch một chỗ thì học viên bị chặn ở bước tải. Mỗi bản dùng một tên zip mới, để máy chủ không trả tệp cũ lệch mã.
+
+Phần đọc ảnh và tệp: `cong-cu/cai-bo-doc.ps1` đặt Python riêng vào `.he-thong/python`, bot dùng bản này trước. Đổi phiên bản gói thì sửa địa chỉ, mã SHA256 và `$phienBan` trong tệp đó, rồi sửa mã SHA256 của chính tệp đó trong `cai-dat.md` Bước 4. Sửa `cau-noi/cau-noi.mjs` thì sửa mã ở Bước 5.
 
 ## Đưa trang lên GitHub Pages
 

@@ -71,6 +71,7 @@ bot-zalo/              thư mục bot: bộ não của trợ lý
 ├── .gitignore         một dòng .he-thong/
 └── .he-thong/         trợ lý không đọc được thư mục này
     ├── bot/           bộ chạy bot, tải ở Bước 3
+    ├── python/        phần đọc ảnh và tệp, cài ở Bước 4
     ├── cau-noi/       cầu nối giữa bot và AI trả lời, cài ở Bước 5
     └── tien-do.md     tiến độ cài
 ```
@@ -110,8 +111,8 @@ if (Test-Path -LiteralPath $destination) { throw 'Đã có thư mục bot. Kiể
 $work = Join-Path $heThong ('.lay-bo-chay-' + [guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($work) | Out-Null
 $archive = Join-Path $work 'bo-chay.zip'
-$url = 'https://sontyphu.github.io/bot-zalo-pc/downloads/bot-zalo-pc-codex-48-4.zip'
-$sha256 = '6e9ccbd04b03ef8be74e51abff514ef73cd0f0cbfce89793f57841f5172a317c'
+$url = 'https://sontyphu.github.io/bot-zalo-pc/downloads/bot-zalo-pc-codex-48-5.zip'
+$sha256 = 'ad09731ce3a593afe71fe7cb923fb682b0b197652dc2ee826f9ed87c19af9420'
 Invoke-WebRequest -Uri $url -OutFile $archive -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 60
 $hasher = [Security.Cryptography.SHA256]::Create()
 $stream = [IO.File]::OpenRead($archive)
@@ -127,7 +128,7 @@ $staging = Join-Path $work 'bo-chay'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [IO.Compression.ZipFile]::ExtractToDirectory($archive, $staging)
 $version = (Get-Content -LiteralPath (Join-Path $staging 'package.json') -Raw | ConvertFrom-Json).version
-if ($version -ne '0.1.0-pc-codex.preview.48.4') { throw 'Sai phiên bản.' }
+if ($version -ne '0.1.0-pc-codex.preview.48.5') { throw 'Sai phiên bản.' }
 [IO.Directory]::Move($staging, $destination)
 [IO.File]::Delete($archive)
 [IO.Directory]::Delete($work)
@@ -135,7 +136,7 @@ if ($version -ne '0.1.0-pc-codex.preview.48.4') { throw 'Sai phiên bản.' }
 
 Đã có thư mục `.he-thong/bot`: chạy `node verify.mjs` trong đó, khớp thì dùng lại và sang Bước 4. Tải lỗi, mạng chặn hoặc mã kiểm không khớp: dừng, ghi đúng lỗi, không tìm gói ở nguồn khác.
 
-## Bước 4. Cài thư viện
+## Bước 4. Cài thư viện và phần đọc ảnh, tệp
 
 Trong `.he-thong/bot`:
 
@@ -147,6 +148,20 @@ npm.cmd run check
 ```
 
 Đạt khi `verify.mjs` báo file khớp manifest và `check` không báo lỗi.
+
+**Cài phần đọc ảnh và tệp.** Làm luôn, không hỏi người học. Bot cần Python kèm bộ đọc ảnh, PDF để đọc thứ người nhắn gửi qua Zalo. Khối dưới đây đặt một bản Python riêng vào `.he-thong/python`, chỉ bot dùng. Không cần quyền quản trị, không sửa PATH, không dùng Python có sẵn trên máy (lệnh `python` trên Windows thường chỉ là lối tắt rỗng mở Microsoft Store). Tải khoảng 40 MB, chiếm khoảng 80 MB. Không tự cài Python bằng `winget` hay `pip`.
+
+Chạy trong PowerShell tại thư mục bot:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$cc = Join-Path $env:TEMP 'cai-bo-doc.ps1'
+Invoke-WebRequest -Uri 'https://sontyphu.github.io/bot-zalo-pc/cong-cu/cai-bo-doc.ps1' -OutFile $cc -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 60
+if ((Get-FileHash -LiteralPath $cc -Algorithm SHA256).Hash -ne '3757431e04a823c5a10337a01f443695eb4187696315f02dde916722771acab2') { throw 'Mã kiểm công cụ cài phần đọc ảnh và tệp không khớp. Dừng.' }
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $cc -ThuMucBot (Get-Location).Path
+```
+
+Đạt khi in `Da cai bo doc anh va tep.` hoặc `Da co bo doc anh va tep, dung lai. Khong tai gi.`. Công cụ so mã kiểm từng gói trước khi giải nén và tự chạy thử. Rớt mạng giữa chừng thì chạy lại đúng khối này: gói đã tải đủ không tải lại. Chạy lại một lần vẫn lỗi thì ghi đúng lỗi vào tiến độ rồi làm tiếp Bước 5, không chặn phần nối Zalo. Bước 6 mục 7 sẽ báo người học.
 
 ## Bước 5. Chọn AI làm bộ não trả lời
 
@@ -177,7 +192,7 @@ $ErrorActionPreference = 'Stop'
 $dich = Join-Path (Get-Location).Path '.he-thong\cau-noi'
 [IO.Directory]::CreateDirectory($dich) | Out-Null
 $tep = @{
-  'cau-noi.mjs'     = 'c0b4aca374287aa77050f3e4f800c34fc38ee6e1af6e7de3ff77723cc567527b'
+  'cau-noi.mjs'     = 'd31298a4f44ba1a51a3e8bbc887197049c2cfaaf7dc695b0968452f200077bd5'
   'cau-noi.cs'      = 'b496fc4599a5feeb0793137231b3020edba3ffebf3c1ba1162c5c1658a36f9a3'
   'cai-cau-noi.ps1' = 'd028473911c59b440d300ddb3d7ab8613ddc2db8c7a2f33b6ce6d84172914de9'
 }
@@ -212,12 +227,17 @@ Bước này nối Zalo Bot với Zalo và ghi lại ai là chủ trợ lý. Ph�
 4. **Lấy mã của chủ trợ lý.** Đọc dòng `ID Zalo của "<tên>": <dãy số>` trên cửa sổ bot. Dãy số là mã chủ, tên là tên Zalo của tài khoản vừa nhắn. Hỏi người học: "Mình vừa nhận /id từ tài khoản [tên]. Đây là Zalo Quản Lý của bạn phải không?" Không thấy dòng đó sau 1 phút thì kiểm người học đã nhắn đúng `/id` (không dấu cách, không chữ khác) vào chat riêng với Zalo Bot, rồi nhờ nhắn lại.
 5. Hỏi người học đúng một câu: "Zalo Bot (tài khoản Zalo dùng làm trợ lý) đang để tên hiển thị là gì?" Tên này là tên trợ lý. Thay chữ "chưa có tên" trong sổ chỗ cài bằng tên này.
 6. Dừng tiến trình bot. Điền mã chủ vào `ownerId` trong `codex-project.json` và vào `quanLy[0].id` trong `config-nang-cao.json`. Đặt `enabled` là `true`.
+7. **Cho bot đọc thử một ảnh và một PDF.** Làm luôn, không hỏi người học. Chạy `npm.cmd run thu-doc` trong `.he-thong/bot`, chờ tối đa 3 phút. Lệnh tự tạo một PDF và một ảnh có số ngẫu nhiên, đọc bằng đúng đường bot dùng khi có người gửi tệp, gồm một lượt hỏi AI đã chọn, rồi xoá tệp thử. Đạt khi dòng cuối là `Đọc thử: đạt.`: ghi tiến độ "đọc ảnh và tệp: đạt". Chưa đạt thì xử lý theo dòng báo, rồi chạy lại lệnh một lần:
+   - `Đọc PDF: chưa đạt` hoặc `Xử lý ảnh trên máy: chưa đạt`: làm lại phần cài đọc ảnh và tệp ở Bước 4.
+   - `AI xem ảnh: chưa đạt` còn hai dòng kia đạt: với Claude và Codex, kiểm AI đã đăng nhập và còn lượt. Với Antigravity và Cursor thì đây là giới hạn của cầu nối: cầu nối chưa chuyển ảnh sang hai AI này. Không cài lại gì. Ghi tiến độ "đọc tệp: đạt, xem ảnh: chưa có với AI này".
+
+   Vẫn chưa đạt thì không chặn việc cài: ghi tiến độ "đọc ảnh và tệp: chưa đạt" kèm dòng báo, làm tiếp Bước 7 và báo người học ở Bước 7 mục 5.
 
 Không chạy bot khác bằng cùng Zalo Bot trong lúc cài.
 
 ## Bước 7. Ghi lại và tạo lối tắt
 
-1. Ghi tiến độ: đường dẫn thư mục bot, phiên bản `0.1.0-pc-codex.preview.48.4`, AI làm bộ não trả lời và đường dẫn ghi ở Bước 5, ID quản lý, một dòng riêng "Tên Zalo của trợ lý: [tên hiển thị]".
+1. Ghi tiến độ: đường dẫn thư mục bot, phiên bản `0.1.0-pc-codex.preview.48.5`, AI làm bộ não trả lời và đường dẫn ghi ở Bước 5, ID quản lý, một dòng riêng "Tên Zalo của trợ lý: [tên hiển thị]".
 2. Tạo lối tắt tên `Bot Zalo - [tên trợ lý]` trên màn hình chính, trỏ tới thư mục bot, để người học tìm lại thư mục khi cần mở AI ở đó:
 
 ```powershell
@@ -243,7 +263,7 @@ npm.cmd run tu-khoi-dong -- xem
 
    **Không chạy trùng.** Lõi khoá theo thư mục cài: mở thêm một bot trên cùng `.he-thong/bot` thì bản sau báo `RUN: Bản cài đang chạy hoặc cổng khóa đang bận. Không mở thêm bản này.` rồi thoát. Bot được mở lại ở bước 10 phần khởi tạo của `goc-bot-zalo.md`, khi người học cài bộ não. Tự khởi động chỉ có tác dụng từ lần đăng nhập Windows sau.
 4. **Chép hướng dẫn vào máy.** Làm luôn, không hỏi người học. Chạy khối ở mục I (Chép hướng dẫn vào máy) trong PowerShell tại thư mục bot: khối tải `cai-dat.md` và `nap-du-lieu.md` vào `.he-thong/huong-dan/` rồi kiểm tệp có nội dung. Từ đây mọi việc ở Bài 3, 4, 5 làm theo hai tệp trên máy. Ghi tiến độ: đã chép hướng dẫn, ngày dd/MM/yyyy. Tải lỗi thì ghi đúng lỗi vào tiến độ, báo người học, vẫn làm tiếp mục 5.
-5. Báo người học: "Đã nối Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Mình cũng đã bật chức năng tự chạy cùng máy tính: từ lần sau, mỗi khi bạn bật máy và đăng nhập Windows, trợ lý tự chạy, không cần nhờ AI mở. Phần cài bot đã xong. Bước tiếp theo là cài bộ não cho trợ lý: bạn gửi mình câu lệnh ở mục Bắt đầu cài đặt của Bài 2 (https://sontyphu.github.io/bot-zalo-pc/file-goc/)." Ghi tiến độ: đã xong phần cài bot, chờ cài bộ não. Rồi dừng. Không tự làm Bước 8, không tự tải `goc-bot-zalo.md`; chờ người học gửi câu lệnh đó.
+5. Báo người học: "Đã nối Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Mình cũng đã bật chức năng tự chạy cùng máy tính: từ lần sau, mỗi khi bạn bật máy và đăng nhập Windows, trợ lý tự chạy, không cần nhờ AI mở. [câu về đọc ảnh và tệp] Phần cài bot đã xong. Bước tiếp theo là cài bộ não cho trợ lý: bạn gửi mình câu lệnh ở mục Bắt đầu cài đặt của Bài 2 (https://sontyphu.github.io/bot-zalo-pc/file-goc/)." Câu về đọc ảnh và tệp lấy theo kết quả Bước 6 mục 7. Đạt: "Mình đã cho trợ lý đọc thử một ảnh và một tệp PDF, trợ lý đọc được." Chỉ phần xem ảnh chưa có (Antigravity, Cursor): "Trợ lý đọc được tệp, nhưng chưa xem được ảnh khi trả lời bằng AI bạn chọn." Chưa đạt: "Trợ lý trả lời được tin chữ nhưng chưa đọc được ảnh và tệp. Khi nào tiện, bạn nhắn mình: Cài lại phần đọc ảnh và tệp cho trợ lý Zalo của tôi." Chưa đạt thì không nói đã cài đủ. Ghi tiến độ: đã xong phần cài bot, chờ cài bộ não. Rồi dừng. Không tự làm Bước 8, không tự tải `goc-bot-zalo.md`; chờ người học gửi câu lệnh đó.
 
 ## Bước 8. Cài bộ não (người học gửi câu lệnh riêng)
 
@@ -268,6 +288,7 @@ Các mục dưới đây làm khi người học gửi câu lệnh lời thườ
 | Sao lưu dữ liệu bot | Mục F |
 | Chuyển trợ lý sang máy này | Mục G |
 | Cài lại cầu nối | Mục H |
+| Cài lại phần đọc ảnh và tệp, hoặc trợ lý không đọc được ảnh và tệp | Mục L |
 | Đổi câu từ chối nhắn cho người chưa được cấp quyền | Mục K |
 | Xoá tin nhắn trợ lý đã lưu trên máy | Mục J |
 | Trợ lý không trả lời, trả lời sai, gặp lỗi | Phần Khi gặp lỗi |
@@ -379,7 +400,7 @@ Dữ liệu bot gồm tin nhóm, lịch nhắc, sổ việc. Dữ liệu này ch
 ### G. Chuyển sang máy khác
 
 1. Máy cũ: sao lưu bộ não (mục E) và dữ liệu bot (mục F). Tắt tự khởi động (mục D, `tat --xac-nhan`) rồi dừng bot ở máy cũ. Không tắt tự khởi động thì lần sau máy cũ đăng nhập Windows, bot lại chạy và tranh phiên Zalo với máy mới.
-2. Máy mới: cài lại bằng chính tệp này từ Bước 1 tới Bước 7, bỏ qua Bước 8. Làm cả Bước 7 mục 4 (chép hướng dẫn vào máy). Ở Bước 7 mục 5, không nhắc người học sang Bài 2 cài bộ não, mà làm tiếp mục 3 dưới đây. Phiên Zalo không chép sang được, nên phải quét QR lại.
+2. Máy mới: cài lại bằng chính tệp này từ Bước 1 tới Bước 7, bỏ qua Bước 8. Làm cả phần đọc ảnh và tệp (Bước 4, Bước 6 mục 7) và Bước 7 mục 4 (chép hướng dẫn vào máy). Phần đọc ảnh và tệp cài mới trên máy mới, không chép từ máy cũ và không nằm trong bản sao lưu. Ở Bước 7 mục 5, không nhắc người học sang Bài 2 cài bộ não, mà làm tiếp mục 3 dưới đây. Phiên Zalo không chép sang được, nên phải quét QR lại.
 3. Lấy bộ não về: xoá tệp `.gitignore`. Chạy `gh repo clone bot-zalo-bo-nao .tam-bo-nao`, chuyển mọi thứ trong `.tam-bo-nao` (kể cả `.git` và `.gitignore`) ra thư mục bot, rồi xoá `.tam-bo-nao`. Không động vào `.he-thong`.
 4. Khôi phục dữ liệu: `npm.cmd run khoi-phuc -- "D:/sao-luu/bot-zalo.backup"` để xem trước, đúng rồi chạy lại kèm `--xac-nhan`. Câu từ chối riêng (mục K) nằm trong bản sao lưu nên về theo. Bản sao lưu làm trước khi đặt câu riêng thì không có câu đó, khôi phục xong làm lại mục K. Nhóm bị tắt sau khôi phục: kiểm rồi bật lại bằng `/batnhom`. Chat riêng đang tắt thì chủ bot nhắn `/bat`.
 5. Dựng lại `codex-project.json` theo đường dẫn máy mới, giữ ID cũ.
@@ -457,6 +478,16 @@ $cau = @'
 
 Cài lại cầu nối, đổi AI và lệnh `/xoadulieu` không đụng tệp này. Sao lưu dữ liệu bot (mục F) có kèm tệp này.
 
+### L. Cài lại phần đọc ảnh và tệp
+
+Phần này đọc được ảnh, PDF, Word, Excel, tệp chữ và đường dẫn trang web. Trợ lý chưa nghe được tin thoại, chưa xem được video: người học hỏi thì nói thẳng, không cài thêm gì.
+
+1. Làm lại phần cài đọc ảnh và tệp ở Bước 4. Bot đang chạy cũng làm được, không cần mở lại bot.
+2. Chạy `npm.cmd run thu-doc` và xử lý như Bước 6 mục 7.
+3. Đạt thì nhờ người học dùng Zalo Quản Lý gửi riêng cho Zalo Bot một ảnh có chữ và một tệp PDF. Đạt khi trợ lý trả lời đúng nội dung trong đó.
+
+Nhóm không đọc tệp thì kiểm thêm mục C: nhóm phải có `docTaiLieu` là `true` và người hỏi phải là chủ bot.
+
 ## Khi gặp lỗi
 
 Đọc `.he-thong/tien-do.md` trước để biết bản cài và AI đang dùng. Kiểm từng chặng, sửa đúng chỗ hỏng, giữ phiên Zalo và cài đặt đang có.
@@ -471,6 +502,7 @@ Cài lại cầu nối, đổi AI và lệnh `/xoadulieu` không đụng tệp n
 | Trợ lý trong nhóm không trả lời theo bộ não | Kiểm trong `.he-thong\cau-noi\cau-noi.json`: `nhomDungBoNao` là `true` (là `false` thì người học đã tắt chức năng này, hỏi lại trước khi bật), `thuMucBoNao` là đường dẫn tuyệt đối của thư mục bot và thư mục đó có `AGENTS.md`. Xem `cau-noi.log` có dòng `khong doc duoc bo nao` không |
 | Đổi AI làm bộ não trả lời | Dừng bot, làm Bước 5 mục 1, 2 và 3 với AI mới. `executable` trong `codex-project.json` giữ nguyên là `cau-noi.exe`. Mở lại bot. Công tắc trả lời nhóm theo bộ não giữ như trước khi đổi: báo người học đang bật hay tắt theo dòng cuối lệnh vừa in. Lệnh in `CANH BAO` thì báo như mục H bước 5 |
 | `codex login status` báo chưa đăng nhập hoặc hết lượt | Chạy lại `codex login` như Bước 5 mục 1, người học đăng nhập lại trong trình duyệt. Hết lượt thì chờ lượt mới, không tự chuyển sang dịch vụ tính phí |
+| Trợ lý báo chưa mở được, chưa xem được ảnh hoặc tệp người nhắn gửi | Làm mục L. Tệp nặng hơn 300 MB, tệp có mật khẩu hoặc đuôi lạ thì trợ lý không đọc được, không phải lỗi cài |
 | QR hết hạn | Chạy lại lệnh ở Bước 6 để lấy QR mới |
 | Phiên Zalo hết hạn sau một thời gian | Bot tự khởi động sẽ tự dừng, không mở QR. Làm mục A: `npm.cmd start` mở trang QR, người học quét lại bằng Zalo Bot. Không cần cài lại, không cần bật lại tự khởi động |
 | `tu-khoi-dong` báo `STARTUP: Không đọc hoặc thay được mục tự khởi động` | Thường do lối tắt cũ trỏ tới đường dẫn khác, ví dụ Node.js đã cài lại ở chỗ khác hoặc thư mục bot bị chuyển. Mở thư mục `[Environment]::GetFolderPath('Startup')`, tìm tệp `Winnet-Zalo-PC-*.lnk` có đường dẫn trỏ vào thư mục bot này (đọc bằng `WScript.Shell` `CreateShortcut(...).Arguments`), xoá tệp đó rồi chạy lại `bat --xac-nhan` |

@@ -230,15 +230,29 @@ const LOI_DAN = 'Ban la bo soan JSON cho mot tro ly tra loi tin nhan Zalo. Ban k
 
 // Moi AI mot cach goi. Moi cach deu tat cong cu hoac chay trong thu muc tam rong.
 const AI = {
-  async claude(c, loiNhac, schema, thoiGianMs) {
+  async claude(c, loiNhac, schema, thoiGianMs, anh) {
     // --tools "" tat cong cu co san; --strict-mcp-config khong nap ket noi MCP nao;
     // --setting-sources "" khong nap cai dat, hook, luat rieng cua may.
     const thamSo = ['-p', '--output-format', 'json', '--tools', '', '--strict-mcp-config',
       '--setting-sources', '', '--disable-slash-commands', '--system-prompt', LOI_DAN,
       '--json-schema', JSON.stringify(schema)];
     if (c.model) thamSo.push('--model', c.model);
-    const k = await chay(c.exe, thamSo, loiNhac, thoiGianMs);
-    const kq = tachJson(k.ra);
+    let dauVao = loiNhac;
+    if (anh.length) {
+      // Anh di kem ngay trong tin nhan (base64), Claude van khong co cong cu doc tep.
+      thamSo[2] = 'stream-json';
+      thamSo.push('--input-format', 'stream-json', '--verbose');
+      const noiDung = [{ type: 'text', text: loiNhac }, ...anh.map((p) => {
+        const d = readFileSync(p);
+        const loai = d[0] === 0x89 ? 'image/png' : d.subarray(0, 4).toString('latin1') === 'RIFF' ? 'image/webp' : 'image/jpeg';
+        return { type: 'image', source: { type: 'base64', media_type: loai, data: d.toString('base64') } };
+      })];
+      dauVao = JSON.stringify({ type: 'user', message: { role: 'user', content: noiDung } }) + '\n';
+    }
+    const k = await chay(c.exe, thamSo, dauVao, thoiGianMs);
+    const kq = anh.length
+      ? k.ra.split(/\r?\n/).map((d) => { try { return JSON.parse(d); } catch { return null; } }).findLast((d) => d?.type === 'result')
+      : tachJson(k.ra);
     if (!kq || kq.is_error) throw new Error('claude: ' + (kq?.result || k.loi || k.ra).slice(0, 300));
     const obj = kq.structured_output ?? tachJson(kq.result);
     return { obj, vao: kq.usage?.input_tokens ?? 0, ra: kq.usage?.output_tokens ?? 0 };
@@ -327,7 +341,8 @@ async function main() {
   const v = vietLaiLoiNhac(await docStdin(), c);
   for (const cb of v.canhBao) ghiNhatKy('canh bao: ' + cb);
   let loiNhac = v.chu;
-  if (layNhieuCo('--image').length) {
+  const anh = layNhieuCo('--image');
+  if (anh.length && c.agent !== 'claude') {
     loiNhac += '\n\nGhi chu: co anh dinh kem nhung cau noi chua chuyen anh sang AI nay. Noi ro la chua xem duoc anh.';
   }
   const thoiGianMs = (c.timeoutSeconds ?? 110) * 1000;
@@ -337,8 +352,10 @@ async function main() {
   in1({ type: 'thread.started', thread_id: randomUUID() });
   in1({ type: 'turn.started' });
   try {
-    const { obj, vao, ra } = await goi(c, loiNhac, schema, thoiGianMs);
+    const { obj, vao, ra } = await goi(c, loiNhac, schema, thoiGianMs, anh);
     if (!obj || typeof obj !== 'object') throw new Error('AI khong tra ve JSON dung khuon');
+    // Truong cho phep null ma AI dien chuoi rong thi doi ve null, vi bot chi nhan null.
+    for (const [k, p] of Object.entries(schema.properties ?? {})) if (obj[k] === '' && Array.isArray(p.type) && p.type.includes('null')) obj[k] = null;
     in1({ type: 'item.completed', item: { id: 'item_0', type: 'agent_message', text: JSON.stringify(obj) } });
     in1({ type: 'turn.completed', usage: { input_tokens: vao || 1, cached_input_tokens: 0, output_tokens: ra || 1 } });
     return 0;
