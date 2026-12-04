@@ -11,7 +11,7 @@ Tên gọi trên trang: Zalo Quản Lý (Zalo của chủ, ra lệnh cho bot), Z
 - `thu-that.md` - danh sách thử trợ lý trên Zalo thật và máy Windows mới trước khi coi một bản sửa là xong. Bổ sung dòng mới mỗi lần sửa bot hoặc gặp tình huống mới.
 - `goc-bot-zalo.md` - file GỐC của bộ não bot (bot trả lời khách hoặc nội bộ, khác bộ não thứ 2 cá nhân), dùng ở Bài 2. Học viên gửi câu lệnh riêng của Bài 2 cho AI. AI lưu file thành `AGENTS.md` ngay trong thư mục `bot-zalo`, hỏi 5 câu (trợ lý là ai, làm việc với ai, xưng hô, khi không có câu trả lời, khi cần người thật) rồi dựng bộ não. Sau khi cài chỉ còn luật: hồ sơ trợ lý và luật ghi thông tin vào bộ não.
 
-Bộ chạy bot nằm ở `downloads/bot-zalo-pc-codex-48-5.zip`, phiên bản `0.1.0-pc-codex.preview.48.5`.
+Bộ chạy bot nằm ở `downloads/bot-zalo-pc-codex-48-6.zip`, phiên bản `0.1.0-pc-codex.preview.48.6`.
 
 ## Cấu trúc trên máy học viên
 

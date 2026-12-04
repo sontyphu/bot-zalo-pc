@@ -111,8 +111,8 @@ if (Test-Path -LiteralPath $destination) { throw 'Đã có thư mục bot. Kiể
 $work = Join-Path $heThong ('.lay-bo-chay-' + [guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($work) | Out-Null
 $archive = Join-Path $work 'bo-chay.zip'
-$url = 'https://sontyphu.github.io/bot-zalo-pc/downloads/bot-zalo-pc-codex-48-5.zip'
-$sha256 = 'ad09731ce3a593afe71fe7cb923fb682b0b197652dc2ee826f9ed87c19af9420'
+$url = 'https://sontyphu.github.io/bot-zalo-pc/downloads/bot-zalo-pc-codex-48-6.zip'
+$sha256 = '3ab18ebbd2019e534e3a409514f528ad721090684e5f28a801b7f97f483670b5'
 Invoke-WebRequest -Uri $url -OutFile $archive -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 60
 $hasher = [Security.Cryptography.SHA256]::Create()
 $stream = [IO.File]::OpenRead($archive)
@@ -128,7 +128,7 @@ $staging = Join-Path $work 'bo-chay'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [IO.Compression.ZipFile]::ExtractToDirectory($archive, $staging)
 $version = (Get-Content -LiteralPath (Join-Path $staging 'package.json') -Raw | ConvertFrom-Json).version
-if ($version -ne '0.1.0-pc-codex.preview.48.5') { throw 'Sai phiên bản.' }
+if ($version -ne '0.1.0-pc-codex.preview.48.6') { throw 'Sai phiên bản.' }
 [IO.Directory]::Move($staging, $destination)
 [IO.File]::Delete($archive)
 [IO.Directory]::Delete($work)
@@ -235,7 +235,7 @@ Không chạy bot khác bằng cùng Zalo Bot trong lúc cài.
 
 ## Bước 7. Ghi lại và tạo lối tắt
 
-1. Ghi tiến độ: đường dẫn thư mục bot, phiên bản `0.1.0-pc-codex.preview.48.5`, AI làm bộ não trả lời và đường dẫn ghi ở Bước 5, ID quản lý, một dòng riêng "Tên Zalo của trợ lý: [tên hiển thị]".
+1. Ghi tiến độ: đường dẫn thư mục bot, phiên bản `0.1.0-pc-codex.preview.48.6`, AI làm bộ não trả lời và đường dẫn ghi ở Bước 5, ID quản lý, một dòng riêng "Tên Zalo của trợ lý: [tên hiển thị]".
 2. Tạo lối tắt tên `Bot Zalo - [tên trợ lý]` trên màn hình chính, trỏ tới thư mục bot, để người học tìm lại thư mục khi cần mở AI ở đó:
 
 ```powershell
