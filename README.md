@@ -1,6 +1,6 @@
 # Trang học Bot Zalo PC
 
-Trang học cài bot Zalo trả lời bằng AI trên máy Windows. Học viên dùng AI nào cũng cài được (Claude Code, Codex, Antigravity, Cursor). AI trả lời tin nhắn dùng được Codex trực tiếp, hoặc Claude Code, Antigravity, Cursor qua cầu nối trong thư mục `cau-noi/`.
+Trang học cài bot Zalo trả lời bằng AI trên máy Windows. Học viên cài bằng Claude Code hoặc Codex. AI trả lời tin nhắn là Codex hoặc Claude Code, gọi qua cầu nối trong thư mục `cau-noi/`. Gemini (Antigravity) và Cursor không dùng được, vì cầu nối không chuyển được ảnh sang hai AI này.
 
 Tên gọi trên trang: Zalo Quản Lý (Zalo của chủ, ra lệnh cho bot), Zalo Bot (tài khoản Zalo làm trợ lý), trợ lý, bộ não.
 

@@ -19,7 +19,7 @@ Tìm thấy bằng cách 4, 5 hoặc 6 mà sổ chưa có dòng đó thì ghi th
 
 ## Bạn là AI đang cài bot
 
-Bạn có thể là Claude Code, Codex, Antigravity, Cursor hoặc AI khác chạy được lệnh trên máy. Làm trọn các bước dưới đây, theo đúng thứ tự. Người học không cần biết kỹ thuật, cũng không cần biết thư mục nào nằm ở đâu.
+Bạn có thể là Claude Code, Codex hoặc AI khác chạy được lệnh trên máy. Bạn là AI khác thì vẫn cài được, nhưng trợ lý chỉ trả lời được bằng Claude hoặc ChatGPT (Codex), xem Bước 5. Làm trọn các bước dưới đây, theo đúng thứ tự. Người học không cần biết kỹ thuật, cũng không cần biết thư mục nào nằm ở đâu.
 
 **Thư mục bot** là thư mục người học chọn ở Bước 1. Nó vừa là chỗ cài bot, vừa là bộ não của trợ lý: thông tin trợ lý đọc để trả lời nằm thẳng trong đó. Mọi thứ không phải bộ não (chương trình bot, cầu nối, phiên Zalo, lịch sử chat, sổ tiến độ) nằm trong thư mục con `.he-thong`. Bot không đọc thư mục hay tệp nào có tên bắt đầu bằng dấu chấm, nên trợ lý không bao giờ đọc được `.he-thong`. Mọi đường dẫn trong tệp này tính từ thư mục bot. Thư mục bot khác thư mục bạn đang mở thì chạy lệnh và ghi tệp ở thư mục bot; AI hỏi quyền ghi ra ngoài thì nhờ người học bấm đồng ý.
 
@@ -167,7 +167,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File $cc -ThuMucBot (Get-Loca
 
 Bộ não trả lời là AI soạn câu trả lời cho từng tin nhắn Zalo. Bot gửi cho AI này câu hỏi kèm thông tin đọc được trong bộ não, AI trả lời, bot gửi lại qua Zalo. AI này chạy ở chế độ không có công cụ nào: không đọc tệp, không chạy lệnh, không lên mạng. Chính bot đọc tệp hộ nó.
 
-Hỏi người học: "Anh/chị muốn trợ lý trả lời bằng AI nào? Thường chọn chính AI anh/chị đang dùng. 1. Claude (Claude Code) 2. ChatGPT (Codex) 3. Gemini (Antigravity) 4. Cursor". Người học không rõ thì chọn AI bạn đang là.
+Hỏi người học: "Anh/chị muốn trợ lý trả lời bằng AI nào? Thường chọn chính AI anh/chị đang dùng. 1. Claude (Claude Code) 2. ChatGPT (Codex)". Người học không rõ thì chọn AI bạn đang là nếu bạn là Claude Code hoặc Codex; bạn là AI khác thì hỏi người học đang có tài khoản Claude hay ChatGPT. Người học muốn dùng Gemini (Antigravity) hay Cursor thì nói rõ: hai AI này không dùng được cho trợ lý, vì cầu nối không chuyển được ảnh sang hai AI này, nên khách gửi ảnh thì trợ lý không xem được. Mời người học chọn Claude hoặc ChatGPT.
 
 **Chọn AI nào cũng cài cầu nối.** Cầu nối là một chương trình nhỏ đứng ở chỗ của `codex.exe`: bot gọi nó như gọi Codex. Cầu nối làm ba việc:
 
@@ -181,10 +181,8 @@ Hỏi người học: "Anh/chị muốn trợ lý trả lời bằng AI nào? Th
 |---|---|---|---|---|
 | Codex | `codex.exe` | `(Get-Command codex.exe -ErrorAction SilentlyContinue).Source`, rồi các tệp `codex.exe` trong `%LOCALAPPDATA%\OpenAI\Codex\bin` (nơi ứng dụng Codex cài vào), rồi `%APPDATA%\npm\node_modules\@openai\codex\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\bin\codex.exe` | `npm.cmd install -g @openai/codex` rồi tìm lại | `codex login`, kiểm bằng `codex login status` ra `Logged in using ChatGPT` |
 | Claude | `claude.exe` | `(Get-Command claude.exe).Source`, rồi `%USERPROFILE%\.local\bin\claude.exe` | `irm https://claude.ai/install.ps1 \| iex` | `claude auth login`, kiểm bằng `claude auth status` ra `"loggedIn": true` |
-| Gemini | `agy.exe` | `(Get-Command agy.exe).Source`, rồi `%LOCALAPPDATA%\agy\bin\agy.exe` | `irm https://antigravity.google/cli/install.ps1 \| iex` | Chạy `agy` một lần, đăng nhập Google |
-| Cursor | `cursor-agent.exe` | `(Get-Command cursor-agent.exe).Source` | Theo hướng dẫn cài Cursor CLI trên cursor.com | `cursor-agent login` |
 
-   Lấy đúng tệp `.exe`, không lấy tệp `.cmd` hay `.ps1` cùng tên. Chưa đăng nhập thì tự chạy lệnh đăng nhập ở cột cuối, ở chế độ chạy nền. Lệnh mở trang đăng nhập trong trình duyệt; lệnh chỉ in địa chỉ thì mở địa chỉ đó trong trình duyệt. **Dừng chờ người học** đăng nhập tài khoản AI trong trình duyệt rồi quay lại chat. Lệnh không chạy được ở chế độ chạy nền (đòi bấm phím hay dán mã trong cửa sổ) thì mở lệnh đó trong một cửa sổ riêng bằng `Start-Process powershell -ArgumentList '-NoExit','-Command','<lệnh>'` và nói người học làm theo cửa sổ và trang đăng nhập vừa hiện. Không nhờ người học tự gõ lệnh. Xong thì kiểm lại bằng lệnh kiểm ở cột cuối. Ứng dụng máy tính (ứng dụng Codex, Claude Desktop, ứng dụng Antigravity, ứng dụng Cursor) không thay được chương trình dòng lệnh. Ứng dụng đã đăng nhập thì chương trình dòng lệnh vẫn phải đăng nhập riêng; nói với người học: "trợ lý cần đăng nhập riêng để tự soạn câu trả lời", không nói "dòng lệnh".
+   Lấy đúng tệp `.exe`, không lấy tệp `.cmd` hay `.ps1` cùng tên. Chưa đăng nhập thì tự chạy lệnh đăng nhập ở cột cuối, ở chế độ chạy nền. Lệnh mở trang đăng nhập trong trình duyệt; lệnh chỉ in địa chỉ thì mở địa chỉ đó trong trình duyệt. **Dừng chờ người học** đăng nhập tài khoản AI trong trình duyệt rồi quay lại chat. Lệnh không chạy được ở chế độ chạy nền (đòi bấm phím hay dán mã trong cửa sổ) thì mở lệnh đó trong một cửa sổ riêng bằng `Start-Process powershell -ArgumentList '-NoExit','-Command','<lệnh>'` và nói người học làm theo cửa sổ và trang đăng nhập vừa hiện. Không nhờ người học tự gõ lệnh. Xong thì kiểm lại bằng lệnh kiểm ở cột cuối. Ứng dụng máy tính (ứng dụng Codex, Claude Desktop) không thay được chương trình dòng lệnh. Ứng dụng đã đăng nhập thì chương trình dòng lệnh vẫn phải đăng nhập riêng; nói với người học: "trợ lý cần đăng nhập riêng để tự soạn câu trả lời", không nói "dòng lệnh".
 2. Tải 3 tệp cầu nối vào `.he-thong/cau-noi/` rồi so mã kiểm. Mã kiểm lệch thì dừng, không chạy.
 
 ```powershell
@@ -204,7 +202,7 @@ foreach ($ten in $tep.Keys) {
 ```
 
    Chạy khối này trong PowerShell tại thư mục bot.
-3. Cài cầu nối, thay `<ai>` bằng `codex`, `claude`, `agy` hoặc `cursor`, `<đường dẫn>` bằng đường dẫn tìm ở mục 1, `<thư mục bot>` bằng đường dẫn tuyệt đối của thư mục bot:
+3. Cài cầu nối, thay `<ai>` bằng `codex` hoặc `claude`, `<đường dẫn>` bằng đường dẫn tìm ở mục 1, `<thư mục bot>` bằng đường dẫn tuyệt đối của thư mục bot:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\.he-thong\cau-noi\cai-cau-noi.ps1 -Agent <ai> -Exe "<đường dẫn>" -ThuMucBot "<thư mục bot>"
@@ -229,7 +227,7 @@ Bước này nối Zalo Bot với Zalo và ghi lại ai là chủ trợ lý. Ph�
 6. Dừng tiến trình bot. Điền mã chủ vào `ownerId` trong `codex-project.json` và vào `quanLy[0].id` trong `config-nang-cao.json`. Đặt `enabled` là `true`.
 7. **Cho bot đọc thử một ảnh và một PDF.** Làm luôn, không hỏi người học. Chạy `npm.cmd run thu-doc` trong `.he-thong/bot`, chờ tối đa 3 phút. Lệnh tự tạo một PDF và một ảnh có số ngẫu nhiên, đọc bằng đúng đường bot dùng khi có người gửi tệp, gồm một lượt hỏi AI đã chọn, rồi xoá tệp thử. Đạt khi dòng cuối là `Đọc thử: đạt.`: ghi tiến độ "đọc ảnh và tệp: đạt". Chưa đạt thì xử lý theo dòng báo, rồi chạy lại lệnh một lần:
    - `Đọc PDF: chưa đạt` hoặc `Xử lý ảnh trên máy: chưa đạt`: làm lại phần cài đọc ảnh và tệp ở Bước 4.
-   - `AI xem ảnh: chưa đạt` còn hai dòng kia đạt: với Claude và Codex, kiểm AI đã đăng nhập và còn lượt. Với Antigravity và Cursor thì đây là giới hạn của cầu nối: cầu nối chưa chuyển ảnh sang hai AI này. Không cài lại gì. Ghi tiến độ "đọc tệp: đạt, xem ảnh: chưa có với AI này".
+   - `AI xem ảnh: chưa đạt` còn hai dòng kia đạt: kiểm AI đã đăng nhập và còn lượt.
 
    Vẫn chưa đạt thì không chặn việc cài: ghi tiến độ "đọc ảnh và tệp: chưa đạt" kèm dòng báo, làm tiếp Bước 7 và báo người học ở Bước 7 mục 5.
 
@@ -263,7 +261,7 @@ npm.cmd run tu-khoi-dong -- xem
 
    **Không chạy trùng.** Lõi khoá theo thư mục cài: mở thêm một bot trên cùng `.he-thong/bot` thì bản sau báo `RUN: Bản cài đang chạy hoặc cổng khóa đang bận. Không mở thêm bản này.` rồi thoát. Bot được mở lại ở bước 10 phần khởi tạo của `goc-bot-zalo.md`, khi người học cài bộ não. Tự khởi động chỉ có tác dụng từ lần đăng nhập Windows sau.
 4. **Chép hướng dẫn vào máy.** Làm luôn, không hỏi người học. Chạy khối ở mục I (Chép hướng dẫn vào máy) trong PowerShell tại thư mục bot: khối tải `cai-dat.md` và `nap-du-lieu.md` vào `.he-thong/huong-dan/` rồi kiểm tệp có nội dung. Từ đây mọi việc ở Bài 3, 4, 5 làm theo hai tệp trên máy. Ghi tiến độ: đã chép hướng dẫn, ngày dd/MM/yyyy. Tải lỗi thì ghi đúng lỗi vào tiến độ, báo người học, vẫn làm tiếp mục 5.
-5. Báo người học: "Đã nối Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Mình cũng đã bật chức năng tự chạy cùng máy tính: từ lần sau, mỗi khi bạn bật máy và đăng nhập Windows, trợ lý tự chạy, không cần nhờ AI mở. [câu về đọc ảnh và tệp] Phần cài bot đã xong. Bước tiếp theo là cài bộ não cho trợ lý: bạn gửi mình câu lệnh ở mục Bắt đầu cài đặt của Bài 2 (https://sontyphu.github.io/bot-zalo-pc/file-goc/)." Câu về đọc ảnh và tệp lấy theo kết quả Bước 6 mục 7. Đạt: "Mình đã cho trợ lý đọc thử một ảnh và một tệp PDF, trợ lý đọc được." Chỉ phần xem ảnh chưa có (Antigravity, Cursor): "Trợ lý đọc được tệp, nhưng chưa xem được ảnh khi trả lời bằng AI bạn chọn." Chưa đạt: "Trợ lý trả lời được tin chữ nhưng chưa đọc được ảnh và tệp. Khi nào tiện, bạn nhắn mình: Cài lại phần đọc ảnh và tệp cho trợ lý Zalo của tôi." Chưa đạt thì không nói đã cài đủ. Ghi tiến độ: đã xong phần cài bot, chờ cài bộ não. Rồi dừng. Không tự làm Bước 8, không tự tải `goc-bot-zalo.md`; chờ người học gửi câu lệnh đó.
+5. Báo người học: "Đã nối Zalo. Bot nằm ở [đường dẫn thư mục bot], trên màn hình có lối tắt Bot Zalo. Mình cũng đã bật chức năng tự chạy cùng máy tính: từ lần sau, mỗi khi bạn bật máy và đăng nhập Windows, trợ lý tự chạy, không cần nhờ AI mở. [câu về đọc ảnh và tệp] Phần cài bot đã xong. Bước tiếp theo là cài bộ não cho trợ lý: bạn gửi mình câu lệnh ở mục Bắt đầu cài đặt của Bài 2 (https://sontyphu.github.io/bot-zalo-pc/file-goc/)." Câu về đọc ảnh và tệp lấy theo kết quả Bước 6 mục 7. Đạt: "Mình đã cho trợ lý đọc thử một ảnh và một tệp PDF, trợ lý đọc được." Chưa đạt: "Trợ lý trả lời được tin chữ nhưng chưa đọc được ảnh và tệp. Khi nào tiện, bạn nhắn mình: Cài lại phần đọc ảnh và tệp cho trợ lý Zalo của tôi." Chưa đạt thì không nói đã cài đủ. Ghi tiến độ: đã xong phần cài bot, chờ cài bộ não. Rồi dừng. Không tự làm Bước 8, không tự tải `goc-bot-zalo.md`; chờ người học gửi câu lệnh đó.
 
 ## Bước 8. Cài bộ não (người học gửi câu lệnh riêng)
 
@@ -341,7 +339,7 @@ Thêm Zalo Bot vào nhóm chưa làm bot trả lời trong nhóm đó: bot chỉ
 }
 ```
 
-   `ai` luôn là `"codex"`, kể cả khi trợ lý trả lời bằng Claude, Antigravity hay Cursor, vì bot gọi mọi AI qua cầu nối. `baoCao` là `false` thì không cần `thuMucBaoCao`. Mỗi nhóm sau thêm một mục vào `nhomThem`: `{ "tenNhom": "Nhóm 2", "nguoiDuocHoi": ["..."], "choThanhVienHoi": false, "docTaiLieu": false }`. Mã người là chuỗi chữ số trong ngoặc kép. Hai nhóm không được trùng tên.
+   `ai` luôn là `"codex"`, kể cả khi trợ lý trả lời bằng Claude, vì bot gọi mọi AI qua cầu nối. `baoCao` là `false` thì không cần `thuMucBaoCao`. Mỗi nhóm sau thêm một mục vào `nhomThem`: `{ "tenNhom": "Nhóm 2", "nguoiDuocHoi": ["..."], "choThanhVienHoi": false, "docTaiLieu": false }`. Mã người là chuỗi chữ số trong ngoặc kép. Hai nhóm không được trùng tên.
 4. **Đọc lại tệp vừa ghi** bằng `Get-Content -LiteralPath .\du-lieu\tong-hop-nhom.json -Raw | ConvertFrom-Json` trong `.he-thong/bot`: lệnh không báo lỗi, `bat` là `true`, `ai` là `codex`, mỗi nhóm có ít nhất một mã trong `nguoiDuocHoi` hoặc `choThanhVienHoi` là `true`.
 5. **Mở lại bot** bằng `npm.cmd start` trong `.he-thong/bot`. Xem cửa sổ bot không có dòng báo lỗi bắt đầu bằng `CONFIG:`. Có thì sửa tệp theo dòng báo, dừng bot, mở lại.
 6. **Thử trong nhóm.** Nhờ chủ bot vào nhóm, chọn đúng Zalo Bot trong danh sách @ rồi hỏi một câu có trong bộ não, hoặc bấm Trả lời dưới một tin của bot. Bot trả lời ngay dưới tin hỏi. Khi chức năng trả lời nhóm theo bộ não đang bật (mặc định), bot trả lời dựa trên bộ não và tối đa 24 tin chữ gần nhất của nhóm. Khi chức năng này tắt, bot chỉ dựa trên tin trong nhóm và tệp được gửi.
@@ -444,16 +442,16 @@ Ghi tiến độ: đã chép hướng dẫn, ngày dd/MM/yyyy.
 
 ### J. Xoá tin đã lưu
 
-Tin chat riêng và tin của nhóm chưa bật trả lời nằm chung ở `.he-thong/bot/du-lieu/hoi-thoai`. Tin của nhóm đã bật nằm ở `.he-thong/bot/du-lieu/tin-nhom`, mỗi nhóm một thư mục `<mã nhóm>`. Làm lần lượt:
+Tin chat riêng và tin của nhóm chưa bật trả lời nằm chung ở `.he-thong/bot/du-lieu/hoi-thoai`. Tin của nhóm đã bật nằm ở `.he-thong/bot/du-lieu/tin-nhom`, mỗi nhóm một thư mục `<mã nhóm>`. Bản sao ảnh và tệp người nhắn đã gửi nằm ở `.he-thong/bot/du-lieu/nguon-codex`, mỗi cuộc trò chuyện một thư mục, giữ tối đa 30 ngày. Làm lần lượt:
 
 1. **Hỏi.** Người học muốn xoá tin chat riêng, tin trong nhóm hay cả hai. Nói rõ: xoá tin chat riêng thì tin của nhóm chưa bật lưu cùng chỗ cũng mất.
-2. **Xác nhận.** Báo sẽ xoá bao nhiêu tệp, trợ lý không còn nhớ các cuộc trò chuyện đó, tin đã xoá không lấy lại được, tin trên ứng dụng Zalo vẫn còn. **Dừng chờ** người học đồng ý.
+2. **Xác nhận.** Báo sẽ xoá bao nhiêu tệp, trợ lý không còn nhớ các cuộc trò chuyện đó, tin đã xoá không lấy lại được, ảnh và tệp người nhắn đã gửi cũng bị xoá khỏi máy nên trợ lý không đọc lại được, tin trên ứng dụng Zalo vẫn còn. **Dừng chờ** người học đồng ý.
 3. **Dừng đúng bot này** (tìm tiến trình như đầu phần này). Không phân biệt được bot nào thì hỏi, không dừng bừa. Kiểm bot đã dừng rồi mới làm tiếp.
-4. **Kiểm đường dẫn.** Lấy đường dẫn tuyệt đối của từng thư mục và tệp sắp xoá: phải nằm trong thư mục bot, không phải lối tắt hay thư mục nối sang chỗ khác. Sai thì dừng, không xoá.
-5. **Xoá nội dung đã chọn.** Tin chat riêng: chỉ xoá tệp bên trong `hoi-thoai`. Tin nhóm: trong từng `tin-nhom/<mã nhóm>` chỉ xoá tệp tên dạng `YYYY-MM-DD.json`, ví dụ `2026-01-31.json`, và **giữ** tệp `bat-dau.txt`. Giữ mọi thư mục. Không đụng tệp khác trong `du-lieu`, bộ não, phiên Zalo hay cài đặt.
+4. **Kiểm đường dẫn.** Lấy đường dẫn tuyệt đối của từng thư mục và tệp sắp xoá, kể cả các thư mục con trong `nguon-codex`: phải nằm trong thư mục bot, không phải lối tắt hay thư mục nối sang chỗ khác. Sai thì dừng, không xoá.
+5. **Xoá nội dung đã chọn.** Tin chat riêng: chỉ xoá tệp bên trong `hoi-thoai`. Tin nhóm: trong từng `tin-nhom/<mã nhóm>` chỉ xoá tệp tên dạng `YYYY-MM-DD.json`, ví dụ `2026-01-31.json`, và **giữ** tệp `bat-dau.txt`. Bản sao ảnh và tệp: xoá mọi thư mục con bên trong `nguon-codex/<mã>`, giữ chính thư mục `<mã>`. Giữ mọi thư mục khác. Không đụng tệp khác trong `du-lieu`, bộ não, phiên Zalo hay cài đặt.
 6. **Mở lại bot** theo mục A và kiểm bot chạy: cửa sổ in "Đã kết nối Zalo".
 
-Đạt khi các tệp đã chọn không còn, mỗi `bat-dau.txt` có trước khi xoá vẫn còn và bot đang chạy. Báo người học đã xoá loại tin nào, bao nhiêu tệp.
+Đạt khi các tệp đã chọn không còn, các thư mục con trong `nguon-codex` không còn, mỗi `bat-dau.txt` có trước khi xoá vẫn còn và bot đang chạy. Báo người học đã xoá loại tin nào, bao nhiêu tệp.
 
 ### K. Đổi câu từ chối
 
